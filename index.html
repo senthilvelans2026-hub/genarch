@@ -653,6 +653,30 @@ input[type="range"] {
 .sk-start{border:0;background:transparent;color:var(--ink-soft);font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px}
 .sk-start:hover{color:var(--ink)}
 #mode-bar #mb-sketch.on{background:var(--ink);color:var(--paper)}
+/* ===== v4.1 sketch tools, bars, reference pictures ===== */
+.sk-row2{align-items:center}.sk-sizes{display:flex;gap:2px;flex:0 0 auto}
+.sk-sizes button{flex:0 0 22px!important;height:24px;padding:0!important;display:flex;align-items:center;justify-content:center}
+.sk-sizes i{display:block;border-radius:50%;background:currentColor}
+.sk-bar{position:fixed;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,36,60,.16);font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.sk-bar.hidden{display:none}
+.sk-bar button{border:1px solid var(--line);background:#fff;border-radius:7px;min-width:26px;height:24px;font-size:12px;cursor:pointer;color:var(--ink)}
+.sk-bar button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sk-bar #sk-wt{font-size:10.5px;padding:0 6px}
+#sk-selname{padding:0 4px;color:var(--ink)}
+#sk-wlen{width:62px;height:24px;border:1px solid var(--line);border-radius:7px;padding:0 6px;font-size:12px}
+#dock-refs{right:62px;top:12%;width:236px;max-height:76vh}
+#dock-refs .dk-title{display:flex;align-items:center}#dock-refs .sp{flex:1}
+.refs-lead{font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin:0}
+#refs-list{display:flex;flex-direction:column;gap:5px;overflow:auto;max-height:52vh}
+.ref-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:5px 6px;cursor:pointer;background:#fff;font-size:12px}
+.ref-row:hover,.ref-row.over{border-color:var(--ink-faint)}.ref-row.gone{opacity:.55}
+.ref-thumb{flex:0 0 38px;height:38px;border-radius:7px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:16px;overflow:hidden}
+.ref-row.has .ref-thumb{border-style:solid}.ref-thumb img{width:100%;height:100%;object-fit:cover}
+.ref-name{flex:1}.ref-name small{color:var(--ink-faint)}
+.ref-x{border:0;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:12px}
+.refs-empty{font-size:11px;color:var(--ink-faint)}
+#mode-bar #mb-refs.on{background:var(--ink);color:var(--paper)}
+#mode-bar #mb-refs.has::before{content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 /* v3.9 crop to one room */
 #crop-modal{position:fixed;inset:0;z-index:80;background:rgba(24,26,34,.55);display:flex;align-items:center;justify-content:center}
 #crop-modal.hidden{display:none}
@@ -710,13 +734,13 @@ input[type="range"] {
     <div id="mode-bar" class="glass-panel"><small>Edit</small>
         <button data-mode="plan">Plan</button><button data-mode="cam">Camera</button>
         <button data-mode="labels" title="Available once your plan has been read">Labels</button><button data-mode="go">Prompt</button>
-        <button id="mb-sketch" data-tip="Sketch a plan"></button>
+        <button id="mb-sketch" data-tip="Sketch a plan"></button><button id="mb-refs" data-tip="Reference pictures"></button>
         <button id="mb-help" title="Show the tips for this step">?</button>
     </div>
     <div id="tip" class="hidden"></div>
     <div id="lab-banner" class="hidden"><span id="lab-banner-text">Labels are ready</span><button id="lab-banner-go">Review labels</button><button class="x" id="lab-banner-x" title="Dismiss">✕</button></div>
     <aside id="chat">
-        <div class="chat-head"><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v4.0</span></div><span class="sp"></span>
+        <div class="chat-head"><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v4.1</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button></div>
         <div id="chat-list"></div>
 <div id="rerender-chip" class="hidden"><span id="rerender-text">Re-rendering in 10 s</span><button id="rerender-now">Now</button><button id="rerender-cancel">Cancel</button></div>
@@ -741,12 +765,21 @@ input[type="range"] {
     <div id="chat-grip" title="Drag to resize the panel · double-click to reset"></div>
 
     <div id="dock-sketch" class="dock"><div class="dk-title">Sketch <span class="sp"></span><button id="sk-close" class="sk-x" title="Done (Esc)">Done</button></div>
-        <div class="sk-tools"><button data-tool="brush" class="on" title="Brush (B)">✎ Brush</button><button data-tool="eraser" title="Eraser (E)">⌫ Eraser</button>
+        <div class="sk-tools"><button data-tool="brush" class="on" title="Brush (B) · hold Shift for straight lines">✎ Brush</button><button data-tool="eraser" title="Eraser (E)">⌫ Eraser</button>
             <button id="sk-undo" title="Undo (Ctrl+Z)" disabled>↶</button><button id="sk-redo" title="Redo (Ctrl+Y)" disabled>↷</button></div>
+        <div class="sk-tools sk-row2"><span class="sk-sizes" title="Brush size"><button data-size="0.65"><i style="width:4px;height:4px"></i></button><button data-size="1" class="on"><i style="width:6px;height:6px"></i></button><button data-size="1.6"><i style="width:9px;height:9px"></i></button></span>
+            <button id="sk-snap" title="Snap to the grid (G)">⌗ Snap</button><button id="sk-fit" title="Show the sketch and the clean plan">⤢</button><button id="sk-clear" title="Clear the sketch (Ctrl+Z brings it back)">Clear</button></div>
         <div id="sk-assets"></div>
         <button id="sk-clean" class="btn btn-accent">Clean up</button>
-        <div class="sk-note">Drag doors and furniture onto the grid · R turns 90° (Shift = free) · Space-drag moves around · the clean plan appears on the right</div>
+        <div class="sk-note">Shift = straight lines in 45° steps · drag doors and furniture onto the grid · click a clean wall to set its length · Space-drag moves around</div>
     </div>
+    <div id="sk-selbar" class="sk-bar hidden"><span id="sk-selname"></span><button id="sk-rot" title="Turn 90° (R)">⟳</button><button id="sk-flip" title="Flip (F)">⇋</button><button id="sk-dup" title="Copy (Ctrl+D)">⧉</button><button id="sk-del" title="Delete">🗑</button></div>
+    <div id="sk-wallbar" class="sk-bar hidden"><span>Wall</span><input id="sk-wlen" type="number" step="0.05" min="0.3" title="Type the length, then Enter"><span>m</span>
+        <button id="sk-grow-a" title="Grow / shrink at this end">◀</button><button id="sk-grow-b" class="on" title="Grow / shrink at this end">▶</button>
+        <button id="sk-wt" title="Outside 230 mm / inside 115 mm">230 mm</button><button id="sk-wdel" title="Delete this wall">🗑</button></div>
+    <div id="dock-refs" class="dock"><div class="dk-title">Reference pictures <span class="sp"></span><button id="refs-close" class="sk-x">Done</button></div>
+        <p class="refs-lead">Got a look in mind? Add a picture for any item — the render copies its design and finish, but keeps its place and size from your plan.</p>
+        <div id="refs-list"></div><div id="refs-count" class="sk-note"></div></div>
     <div id="dock-upload" class="dock on"><div class="dk-title" id="upload-title">Start with your floor plan</div>
         <div id="upload-container" class="file-upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="file-upload-text">Click or drop your plan: image, PDF, DXF or DWG</span><span class="file-upload-sub">Most accurate: a DXF / DWG with walls, doors and windows on their own layers. With an image or PDF, label the objects as fully as you can.</span><input type="file" id="image-loader" accept="image/*,.pdf,.dxf,.dwg"></div>
         <button id="btn-start-sketch" class="sk-start">No plan? Sketch it on the grid ✎</button></div>
@@ -1972,7 +2005,7 @@ input[type="range"] {
             showCredits();
         } catch (_) {}
     }
-    const PAGE_VERSION = '4.0';
+    const PAGE_VERSION = '4.1';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -3330,6 +3363,12 @@ input[type="range"] {
             const fd = new FormData();
             fd.append('spec', JSON.stringify(spec));
             refFiles.forEach((file, i) => fd.append('references', file, file.name || `ref_${i}.png`));
+            const irefs = refsForRender();                          // v4.1: one picture per kind of object
+            if (irefs.length) {
+                spec.item_refs = irefs.map((r, k) => ({ name: r.name, k }));
+                fd.set('spec', JSON.stringify(spec));
+                irefs.forEach((r, k) => fd.append('item_refs', r.blob, `item_${k}.jpg`));
+            }
             gen.status = 'Starting the render'; updateStatus('Starting the render…', '#c89b4c');
             setTimeout(refreshMe, 1500);
             const r = await fetch(`${BASE()}/render`, { method: 'POST', body: fd });
@@ -3403,7 +3442,7 @@ input[type="range"] {
     function renderSig() {                       // what a re-render depends on: scale, camera, labels
         const f = state.floors[0], c = state.camera;
         return JSON.stringify([+f.scale.toFixed(6), Math.round(c.x), Math.round(c.y), Math.round(c.rotation), c.fov, c.height,
-            f.labelItems ? labelPayload(f.labelItems) : null]);
+            f.labelItems ? labelPayload(f.labelItems) : null, Object.values(state.itemRefs || {}).map((r) => r.name + r.blob.size)]);
     }
     async function runAuto() {
         const f = state.floors[0];
@@ -3517,9 +3556,10 @@ input[type="range"] {
     E('btn-auto').addEventListener('click', runAuto);
     function syncAutoBtn() { E('btn-auto').title = `Auto: finds the scale, places the camera, writes the brief and renders · ${credStr(acct.costs.auto)}`; }
     syncAutoBtn(); setTimeout(syncAutoBtn, 2500);
-    // ================= v4.0 SKETCH MODE =================
-    // Brush + Eraser (+ undo) on the grid, clip-art assets with real sizes, and "Clean up", which turns
-    // the sketch into a neat plan spawned next to it. The sketch itself stays exactly as drawn.
+    // ================= v4.0 / v4.1 SKETCH MODE =================
+    // Brush + Eraser (+ undo) on the grid, Shift for straight 45° lines, grid snap, clip-art assets with real sizes,
+    // and "Clean up", which turns the sketch into a neat plan spawned next to it -- its walls can then be resized,
+    // moved, thickened or removed. The sketch itself stays exactly as drawn.
     const SK_M = PIXELS_PER_METER;                               // world px per metre
     // key = genarch_asset_rules key (one-to-one with the Blender library); cls = the plan-read class
     const SK_ASSETS = [
@@ -3551,34 +3591,68 @@ input[type="range"] {
     ];
     const SK_BY = Object.fromEntries(SK_ASSETS.map((a) => [a.key, a]));
     const SK_OPEN = (a) => !!SK_BY[a.key] && !!SK_BY[a.key].kind;
-    // CLEAN-UP RULES (GENARCH_RULES v4.0, S-rules)
+    // CLEAN-UP RULES (GENARCH_RULES v4.1, SK-rules)
     const SKR = { SMALL_M: 0.6, RDP_M: 0.08, MIN_SEG_M: 0.25, SNAP_DEG: 12, ANG_TOL_DEG: 3, OFFSET_M: 0.25, GAP_M: 0.30,
-        GRID_M: 0.05, JOIN_M: 0.35, CLOSE_M: 0.5, FLAG_M: 1.5, EXT_T: 0.23, INT_T: 0.115, SNAP_WALL_M: 0.6, PPM: 100, MARGIN_M: 0.6 };
+        GRID_M: 0.05, JOIN_M: 0.35, CLOSE_M: 0.5, FLAG_M: 1.5, EXT_T: 0.23, INT_T: 0.115, SNAP_WALL_M: 0.6, PPM: 100, MARGIN_M: 0.6,
+        CHAIN_M: 0.3, EDIT_STEP_M: 0.05 };
+    const SK_SIZES = [0.65, 1, 1.6];                            // thin / normal / bold brush
+    // var: draw() and updateDock() read it before this line has run
     var sk = { on: false, tool: 'brush', strokes: [], assets: [], hist: [], redo: [], cur: null, sel: null, drag: null,
-        space: false, flags: [], seq: 1, busy: false };
-    const skSave = () => JSON.stringify({ s: sk.strokes, a: sk.assets });
-    function skPush() { sk.hist.push(skSave()); if (sk.hist.length > 120) sk.hist.shift(); sk.redo = []; skSync(); }
-    function skLoad(s) { const o = JSON.parse(s); sk.strokes = o.s; sk.assets = o.a; sk.sel = null; skSync(); }
+        space: false, flags: [], seq: 1, busy: false, snap: false, size: 1, line: null, wsel: -1, grow: 'b' };
+    const skVec = () => { const f = state.floors[0]; return f && f.fromSketch && f.sketchVec ? f.sketchVec : null; };
+    const skSave = () => JSON.stringify({ s: sk.strokes, a: sk.assets, v: skVec() });
+    function skPush() { sk.hist.push(skSave()); if (sk.hist.length > 120) sk.hist.shift(); sk.redo = []; skSync(); skStore(); }
+    function skLoad(s) {
+        const o = JSON.parse(s), cur = JSON.stringify(skVec());
+        sk.strokes = o.s; sk.assets = o.a; sk.sel = null;
+        if (o.v && JSON.stringify(o.v) !== cur && state.floors[0].fromSketch) { sk.wsel = -1; skBuildPlan(o.v, false); }
+        skSync(); skStore();
+    }
     function skUndo() { if (!sk.hist.length) return false; sk.redo.push(skSave()); skLoad(sk.hist.pop()); return true; }
     function skRedo() { if (!sk.redo.length) return false; sk.hist.push(skSave()); skLoad(sk.redo.pop()); return true; }
+    // the sketch survives a page refresh (this browser only)
+    function skStore() {
+        clearTimeout(skStore.t);
+        skStore.t = setTimeout(() => {
+            try {
+                const r = (v) => Math.round(v * 10) / 10;
+                localStorage.setItem('genarch_sketch', JSON.stringify({ s: sk.strokes.map((q) => ({ id: q.id, pts: q.pts.map((p) => ({ x: r(p.x), y: r(p.y), w: Math.round(p.w * 100) / 100 })) })),
+                    a: sk.assets, snap: sk.snap, size: sk.size, seq: sk.seq }));
+            } catch (_) { /* storage full or blocked: the sketch still works */ }
+        }, 400);
+    }
+    function skRestore() {
+        try {
+            const o = JSON.parse(localStorage.getItem('genarch_sketch') || 'null');
+            if (!o || (!o.s.length && !o.a.length)) return;
+            sk.strokes = o.s; sk.assets = o.a; sk.snap = !!o.snap; sk.size = o.size || 1; sk.seq = o.seq || 1000;
+        } catch (_) {}
+    }
     function skSync() {
         const u = E('sk-undo'), r = E('sk-redo');
         if (u) u.disabled = !sk.hist.length;
         if (r) r.disabled = !sk.redo.length;
         document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === sk.tool));
+        document.querySelectorAll('#dock-sketch [data-size]').forEach((b) => b.classList.toggle('on', +b.dataset.size === sk.size));
+        const sn = E('sk-snap'); if (sn) sn.classList.toggle('on', sk.snap);
         const c = E('sk-clean');
         if (c) { c.disabled = sk.busy || !sk.strokes.length; c.textContent = sk.busy ? 'Cleaning up…' : `Clean up · ${credStr(acct.costs.cleanup)}`; }
+        const cl = E('sk-clear'); if (cl) cl.disabled = !sk.strokes.length && !sk.assets.length;
     }
     function skOpen(on) {
         sk.on = on === undefined ? !sk.on : !!on;
         E('dock-sketch').classList.toggle('on', sk.on);
         E('mb-sketch').classList.toggle('on', sk.on);
-        if (!sk.on) sk.sel = null;
-        if (sk.on) updateStatus('Sketch: draw the walls · drag furniture and doors from the panel', '#c89b4c');
-        skSync();
+        if (sk.on) refsOpen(false);
+        if (!sk.on) { sk.sel = null; sk.wsel = -1; sk.line = null; }
+        viewportEl.style.touchAction = sk.on ? 'none' : '';
+        if (sk.on) updateStatus('Sketch: draw the walls · Shift = straight lines · drag furniture and doors from the panel', '#c89b4c');
+        skSync(); skBars();
         try { updateDock(); } catch (_) {}
     }
-
+    // grid snapping (the grid's minor step, 0.1 m)
+    const skStep = () => state.grid.metersPerMinor * SK_M;
+    const skGrid = (p) => ({ x: Math.round(p.x / skStep()) * skStep(), y: Math.round(p.y / skStep()) * skStep() });
     // ---------- the pencil: width from pressure (pen) or speed (mouse), a textured grain ----------
     function skHash(a, b) { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
     function drawPencil(c, pts, toS, zoom, seed, col) {
@@ -3613,7 +3687,8 @@ input[type="range"] {
     }
 
     // ---------- clip-art (local metres, centred, the FRONT faces +y = down the screen at rot 0) ----------
-    function skArt(c, key, w, d, u) {          // u = px per metre on this canvas
+    function skArt(c, key, w, d, u, flip) {    // u = px per metre on this canvas; flip = mirrored (door hinge side)
+        if (flip) { c.save(); c.scale(-1, 1); skArt(c, key, w, d, u, false); c.restore(); return; }
         const W = w * u, D = d * u, x0 = -W / 2, y0 = -D / 2;
         const R = (x, y, ww, hh, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, ww, hh, r || 0); else c.rect(x, y, ww, hh); c.stroke(); };
         const L = (pts) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
@@ -3670,9 +3745,9 @@ input[type="range"] {
     function skLocal(a, wx, wy) { const r = -a.rot * Math.PI / 180, dx = wx - a.x, dy = wy - a.y; return { x: dx * Math.cos(r) - dy * Math.sin(r), y: dx * Math.sin(r) + dy * Math.cos(r) }; }
     function skWorld(a, lx, ly) { const r = a.rot * Math.PI / 180; return { x: a.x + lx * Math.cos(r) - ly * Math.sin(r), y: a.y + lx * Math.sin(r) + ly * Math.cos(r) }; }
     function skHandles(a) {
-        const { w, d } = skSize(a), z = state.viewport.zoom, off = 22 / z;
-        const hs = [{ t: 'w+', ...skWorld(a, w / 2, 0) }, { t: 'w-', ...skWorld(a, -w / 2, 0) }];
-        if (!SK_OPEN(a)) hs.push({ t: 'd+', ...skWorld(a, 0, d / 2) }, { t: 'd-', ...skWorld(a, 0, -d / 2) }, { t: 'rot', ...skWorld(a, 0, -d / 2 - off) });
+        const { w, d } = skSize(a), z = state.viewport.zoom, off = 22 / z, dd = Math.max(d, 0.3 * SK_M);
+        const hs = [{ t: 'w+', ...skWorld(a, w / 2, 0) }, { t: 'w-', ...skWorld(a, -w / 2, 0) }, { t: 'rot', ...skWorld(a, 0, -dd / 2 - off) }];
+        if (!SK_OPEN(a)) hs.push({ t: 'd+', ...skWorld(a, 0, d / 2) }, { t: 'd-', ...skWorld(a, 0, -d / 2) });
         return hs;
     }
     function skHitAsset(wx, wy) {
@@ -3683,44 +3758,124 @@ input[type="range"] {
         }
         return null;
     }
+    // ---------- the clean plan as editable walls (v4.1) ----------
+    function skCleanFrame() {                                   // local metres of the clean plan <-> grid world
+        const f = state.floors[0], v = skVec();
+        if (!v || !f.element || !f.cleanPB) return null;
+        const P = SKR.PPM, ok = Math.abs(f.rotation) < 0.01 && Math.abs(f.scale - SK_M / P) < 1e-6;
+        const ax = f.x - (f.cleanPB.x0 + f.width / (2 * P)) * SK_M, ay = f.y - (f.cleanPB.y0 + f.height / (2 * P)) * SK_M;
+        return { ok, v, W: (p) => ({ x: ax + p.x * SK_M, y: ay + p.y * SK_M }), L: (w) => ({ x: (w.x - ax) / SK_M, y: (w.y - ay) / SK_M }) };
+    }
+    function skHitWall(wx, wy) {
+        const F = skCleanFrame();
+        if (!F || !F.ok) return -1;
+        const p = F.L({ x: wx, y: wy }), tol = 7 / state.viewport.zoom / SK_M;
+        let best = -1, bd = Infinity;
+        F.v.walls.forEach((w, i) => {
+            const dx = w.b.x - w.a.x, dy = w.b.y - w.a.y, L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p.x - w.a.x) * dx + (p.y - w.a.y) * dy) / L2));
+            const d = Math.hypot(w.a.x + t * dx - p.x, w.a.y + t * dy - p.y);
+            if (d <= w.t / 2 + tol && d < bd) { bd = d; best = i; }
+        });
+        return best;
+    }
+    const skLen = (w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
+    const skFmt = (m) => (m >= 10 ? m.toFixed(1) : m.toFixed(2)) + ' m';
 
     function drawSketch() {
-        if (!sk || (!sk.strokes.length && !sk.assets.length && !sk.cur)) return;
+        if (!sk) return;
         const z = state.viewport.zoom, toS = (p) => worldToScreen(p.x, p.y);
         sk.strokes.forEach((s) => drawPencil(ctx, s.pts, toS, z, s.id));
         if (sk.cur) drawPencil(ctx, sk.cur.pts, toS, z, sk.cur.id);
+        if (sk.line) {                                              // straight line in progress, with its length
+            const L = sk.line, a = toS(L.a), b = toS(L.b);
+            drawPencil(ctx, skLinePts(L.a, L.b, L.w, L.id), toS, z, L.id);
+            const m = Math.hypot(L.b.x - L.a.x, L.b.y - L.a.y) / SK_M, ang = Math.round(((Math.atan2(L.a.y - L.b.y, L.b.x - L.a.x) * 180 / Math.PI) + 360) % 360);
+            ctx.save(); ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center';
+            ctx.fillText(`${skFmt(m)} · ${ang}°`, (a.x + b.x) / 2, (a.y + b.y) / 2 - 10); ctx.restore();
+        }
         sk.assets.forEach((a) => {
             const p = worldToScreen(a.x, a.y);
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a.rot * Math.PI / 180);
             ctx.strokeStyle = '#2b2f3a'; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
             if (SK_OPEN(a)) { ctx.fillStyle = 'rgba(255,255,255,.9)'; const { w, d } = skSize(a); ctx.fillRect(-w * z / 2, -d * z / 2, w * z, d * z); }
-            skArt(ctx, a.key, a.w, a.d, SK_M * z);
+            skArt(ctx, a.key, a.w, a.d, SK_M * z, a.flip);
             ctx.restore();
             if (sk.on && sk.sel === a) {
-                const { w, d } = skSize(a);
+                const { w, d } = skSize(a), dd = Math.max(d, 0.3 * SK_M);
                 ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a.rot * Math.PI / 180);
                 ctx.setLineDash([4, 3]); ctx.strokeStyle = '#c0503f'; ctx.lineWidth = 1;
-                ctx.strokeRect(-w * z / 2 - 3, -Math.max(d, 0.3 * SK_M) * z / 2 - 3, w * z + 6, Math.max(d, 0.3 * SK_M) * z + 6);
+                ctx.strokeRect(-w * z / 2 - 3, -dd * z / 2 - 3, w * z + 6, dd * z + 6);
                 ctx.restore();
                 ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c0503f'; ctx.lineWidth = 1.5;
                 skHandles(a).forEach((h) => { const q = worldToScreen(h.x, h.y); ctx.beginPath(); ctx.arc(q.x, q.y, h.t === 'rot' ? 5.5 : 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-                ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center';
-                const lab = worldToScreen(a.x, a.y + Math.max(d, 0.3 * SK_M) / 2 + 14 / z);
-                ctx.fillText(`${(SK_BY[a.key] || {}).name || a.key} · ${a.w.toFixed(2)}${SK_OPEN(a) ? '' : ' × ' + a.d.toFixed(2)} m`, lab.x, lab.y);
                 ctx.restore();
             }
         });
+        // the clean plan's walls: lengths, and the selected one
+        const F = sk.on ? skCleanFrame() : null;
+        if (F && F.ok) {
+            ctx.save(); ctx.font = '600 10px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            F.v.walls.forEach((w, i) => {
+                const a = toS(F.W(w.a)), b = toS(F.W(w.b)), sel = i === sk.wsel;
+                if (sel) { ctx.strokeStyle = 'rgba(192,80,63,.85)'; ctx.lineWidth = Math.max(3, w.t * SK_M * z); ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+                const len = Math.hypot(b.x - a.x, b.y - a.y);
+                if (len < 40 && !sel) return;
+                let ang = Math.atan2(b.y - a.y, b.x - a.x);
+                if (ang > Math.PI / 2 || ang < -Math.PI / 2) ang += Math.PI;
+                const off = (w.t * SK_M * z) / 2 + 9, nx = -Math.sin(ang) * off, ny = Math.cos(ang) * off;
+                ctx.save(); ctx.translate((a.x + b.x) / 2 - nx, (a.y + b.y) / 2 - ny); ctx.rotate(ang);
+                ctx.fillStyle = sel ? '#c0503f' : 'rgba(60,64,76,.75)'; ctx.fillText(skFmt(skLen(w)), 0, 0); ctx.restore();
+            });
+            ctx.restore();
+        }
         sk.flags.forEach((f) => {                                    // gaps the clean-up left open
             const p = worldToScreen(f.x, f.y);
             ctx.save(); ctx.strokeStyle = '#d23b2a'; ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
             ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(9, 0.25 * SK_M * z), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         });
-        if (sk.on && sk.tool === 'eraser' && state.mouse && state.mouse.x > -999 && !sk.drag) {
+        if (sk.on && sk.snap && !sk.drag && sk.tool === 'brush') {   // where the next line would start
+            const g = worldToScreen(...Object.values(skGrid(screenToWorld(mouseLast.x, mouseLast.y))));
+            ctx.save(); ctx.fillStyle = 'rgba(192,80,63,.7)'; ctx.beginPath(); ctx.arc(g.x, g.y, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        if (sk.on && sk.tool === 'eraser' && !sk.drag) {
             ctx.save(); ctx.strokeStyle = 'rgba(60,60,70,.55)'; ctx.lineWidth = 1;
             ctx.beginPath(); ctx.arc(mouseLast.x, mouseLast.y, 11, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
+        skBars();
     }
-
+    // a straight line drawn with the same pencil (slight width change along it)
+    function skLinePts(a, b, w, id) {
+        const L = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.ceil(L / 3));
+        const out = [];
+        for (let i = 0; i <= n; i++) { const t = i / n; out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: w * (0.85 + 0.3 * skHash(id, i)) }); }
+        return out;
+    }
+    // the floating bars: selected asset (turn / flip / copy / delete) and selected clean wall (length / thickness / delete)
+    function skBars() {
+        const ab = E('sk-selbar'), wb = E('sk-wallbar');
+        if (!ab || !wb) return;
+        const a = sk.on && sk.sel && !sk.drag ? sk.sel : null;
+        ab.classList.toggle('hidden', !a);
+        if (a) {
+            const { d } = skSize(a), q = worldToScreen(a.x, a.y + Math.max(d, 0.3 * SK_M) / 2), z = state.viewport.zoom;
+            ab.style.left = Math.round(q.x) + 'px'; ab.style.top = Math.round(q.y + 14 / Math.max(z, 0.5) + 8) + 'px';
+            const t = `${(SK_BY[a.key] || {}).name || a.key} · ${a.w.toFixed(2)}${SK_OPEN(a) ? '' : ' × ' + a.d.toFixed(2)} m`;
+            if (E('sk-selname').textContent !== t) E('sk-selname').textContent = t;
+            E('sk-flip').title = SK_OPEN(a) ? 'Flip the hinge side (F)' : 'Mirror (F)';
+        }
+        const F = sk.on && sk.wsel >= 0 && !(sk.drag && sk.drag.kind === 'wall') ? skCleanFrame() : null, w = F && F.ok ? F.v.walls[sk.wsel] : null;
+        wb.classList.toggle('hidden', !w);
+        if (w) {
+            const m = worldToScreen(...Object.values(F.W({ x: (w.a.x + w.b.x) / 2, y: (w.a.y + w.b.y) / 2 })));
+            wb.style.left = Math.round(m.x) + 'px'; wb.style.top = Math.round(m.y + 16) + 'px';
+            const inp = E('sk-wlen');
+            if (document.activeElement !== inp) inp.value = skLen(w).toFixed(2);
+            E('sk-wt').textContent = w.t > 0.17 ? '230 mm' : '115 mm';
+            const dx = Math.abs(w.b.x - w.a.x) >= Math.abs(w.b.y - w.a.y);
+            E('sk-grow-a').textContent = dx ? '◀' : '▲'; E('sk-grow-b').textContent = dx ? '▶' : '▼';
+            E('sk-grow-a').classList.toggle('on', sk.grow === 'a'); E('sk-grow-b').classList.toggle('on', sk.grow === 'b');
+        }
+    }
     // ---------- pointer input (runs before the grid's own mouse handlers) ----------
     let skOwn = false;
     const skWidth = (e, last) => {
@@ -3732,7 +3887,7 @@ input[type="range"] {
             w = Math.max(1.4, Math.min(4.6, 4.6 - v * 2.4));
             w = last.ws * 0.65 + w * 0.35;
         } else w = 3.2;
-        return { screen: w, world: w / z };
+        return { screen: w * sk.size, world: (w * sk.size) / z };
     };
     function skEraseAt(wx, wy) {
         const r = 11 / state.viewport.zoom;
@@ -3759,31 +3914,57 @@ input[type="range"] {
         if (a) { sk.assets = sk.assets.filter((q) => q !== a); if (sk.sel === a) sk.sel = null; changed = true; }
         return changed;
     }
+    // Shift: a straight line in 45° steps (0 / 45 / 90 ...), its length in grid steps when Snap is on
+    function skLineEnd(a, p) {
+        const dx = p.x - a.x, dy = p.y - a.y, L = Math.hypot(dx, dy);
+        const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
+        const len = sk.snap ? Math.round(L / skStep()) * skStep() : L;
+        return { x: a.x + Math.cos(ang) * len, y: a.y + Math.sin(ang) * len };
+    }
+    function skLineStart(p) {                                   // pick up from the end of a line already drawn
+        let best = null;
+        sk.strokes.forEach((s) => [s.pts[0], s.pts[s.pts.length - 1]].forEach((q) => {
+            const d = Math.hypot(q.x - p.x, q.y - p.y);
+            if (d <= SKR.CHAIN_M * SK_M && (!best || d < best.d)) best = { d, x: q.x, y: q.y };
+        }));
+        return best ? { x: best.x, y: best.y } : (sk.snap ? skGrid(p) : p);
+    }
     viewportEl.addEventListener('pointerdown', (e) => {
         skOwn = false;
         if (!sk.on || e.button !== 0 || sk.space || state.align || state.scale.picking || (state.labels && state.labels.adding)) return;
         const w = screenToWorld(e.clientX, e.clientY);
-        // the selected asset's handles first, then any asset, then the tool
+        // the selected asset's handles first, then any asset, then a clean-plan wall, then the tool
         if (sk.sel) {
             const h = skHandles(sk.sel).find((q) => { const s = worldToScreen(q.x, q.y); return Math.hypot(s.x - e.clientX, s.y - e.clientY) < 9; });
             if (h) { skPush(); sk.drag = { kind: h.t, a: sk.sel }; skOwn = true; e.preventDefault(); return; }
         }
         const hit = skHitAsset(w.x, w.y);
         if (hit && sk.tool !== 'eraser') {
-            skPush(); sk.sel = hit; sk.drag = { kind: 'move', a: hit, gx: w.x - hit.x, gy: w.y - hit.y };
+            skPush(); sk.sel = hit; sk.wsel = -1; sk.drag = { kind: 'move', a: hit, gx: w.x - hit.x, gy: w.y - hit.y, moved: false };
             skOwn = true; e.preventDefault(); return;
         }
         sk.sel = null;
+        const wi = skHitWall(w.x, w.y);
+        if (wi >= 0 && sk.tool !== 'eraser') {                      // pick a clean wall: drag moves it, the bar sets its length
+            const F = skCleanFrame();
+            sk.wsel = wi; sk.drag = { kind: 'wall', i: wi, start: F.L(w), orig: JSON.stringify(F.v), moved: false };
+            skOwn = true; e.preventDefault(); return;
+        }
+        sk.wsel = -1;
         if (sk.tool === 'eraser') { skPush(); if (!skEraseAt(w.x, w.y)) sk.hist.pop(); sk.drag = { kind: 'erase', any: false }; skSync(); }
-        else {
-            const wd = skWidth(e, null);
-            sk.cur = { id: sk.seq++, pts: [{ x: w.x, y: w.y, w: wd.world }], last: { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen } };
+        else if (e.shiftKey) {
+            const a = skLineStart(w), wd = skWidth(e, null);
+            sk.line = { a, b: a, w: wd.world, id: sk.seq++ };
+        } else {
+            const wd = skWidth(e, null), p0 = sk.snap ? skGrid(w) : w;
+            sk.cur = { id: sk.seq++, pts: [{ x: p0.x, y: p0.y, w: wd.world }], last: { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen } };
         }
         skOwn = true; e.preventDefault();
     });
     window.addEventListener('pointermove', (e) => {
         if (!sk.on) return;
         const w = screenToWorld(e.clientX, e.clientY);
+        if (sk.line) { sk.line.b = skLineEnd(sk.line.a, w); return; }
         if (sk.cur) {
             const L = sk.cur.last;
             if (Math.hypot(e.clientX - L.sx, e.clientY - L.sy) < 1.6) return;
@@ -3795,8 +3976,16 @@ input[type="range"] {
         const D = sk.drag;
         if (!D) return;
         if (D.kind === 'erase') { if (skEraseAt(w.x, w.y)) D.any = true; return; }
+        if (D.kind === 'wall') { skWallDrag(D, w, e.shiftKey); return; }
         const a = D.a;
-        if (D.kind === 'move') { a.x = w.x - D.gx; a.y = w.y - D.gy; if (SK_OPEN(a)) skSnapOpening(a, e.shiftKey); return; }
+        if (D.kind === 'move') {
+            D.moved = true;
+            let p = { x: w.x - D.gx, y: w.y - D.gy };
+            if (sk.snap && !SK_OPEN(a)) p = { x: Math.round(p.x / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M, y: Math.round(p.y / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M };
+            a.x = p.x; a.y = p.y;
+            if (SK_OPEN(a)) skSnapOpening(a, e.shiftKey);
+            return;
+        }
         if (D.kind === 'rot') {
             let ang = Math.atan2(w.y - a.y, w.x - a.x) * 180 / Math.PI + 90;             // handle sits on the back side
             if (!e.shiftKey) ang = Math.round(ang / 90) * 90;                              // 90° steps, Shift = free
@@ -3807,33 +3996,62 @@ input[type="range"] {
         if (D.kind === 'd+' || D.kind === 'd-') a.d = Math.max(0.2, Math.round(Math.abs(l.y) * 2 / SK_M * 20) / 20);
     });
     window.addEventListener('pointerup', () => {
-        if (sk.cur) {
+        if (sk.line) {
+            const L = sk.line; sk.line = null;
+            if (Math.hypot(L.b.x - L.a.x, L.b.y - L.a.y) > 4) { skPush(); sk.strokes.push({ id: L.id, pts: skLinePts(L.a, L.b, L.w, L.id) }); sk.flags = []; }
+        } else if (sk.cur) {
             const s = sk.cur; sk.cur = null;
-            if (s.pts.length >= 2) { skPush(); sk.strokes.push({ id: s.id, pts: s.pts }); }
+            if (s.pts.length >= 2) {
+                if (sk.snap) { const e1 = skGrid(s.pts[s.pts.length - 1]); s.pts[s.pts.length - 1].x = e1.x; s.pts[s.pts.length - 1].y = e1.y; }
+                skPush(); sk.strokes.push({ id: s.id, pts: s.pts });
+            }
             sk.flags = [];
         } else if (sk.drag) {
-            if (sk.drag.kind === 'erase' && !sk.drag.any && sk.hist.length && sk.hist[sk.hist.length - 1] === skSave()) sk.hist.pop();
+            const D = sk.drag;
+            if (D.kind === 'erase' && !D.any && sk.hist.length && sk.hist[sk.hist.length - 1] === skSave()) sk.hist.pop();
+            if (D.kind === 'rot' && SK_OPEN(D.a)) skSnapOpening(D.a, false);          // a turned door stays on its wall, swing kept
+            if (D.kind === 'move' && !D.moved && sk.hist.length) sk.hist.pop();
             sk.drag = null;
+            if (D.kind === 'wall' && D.moved) skWallCommit(D);
         }
-        skSync();
+        skSync(); skStore();
     });
     // the grid's own handlers leave the press alone when the sketch took it
     viewportEl.addEventListener('mousedown', (e) => { if (skOwn) { e.stopImmediatePropagation(); dragMode = null; } }, true);
-    viewportEl.addEventListener('mousemove', () => { if (sk.on && !dragMode && !sk.space) viewportEl.style.cursor = sk.drag && sk.drag.kind === 'move' ? 'move' : (sk.tool === 'eraser' ? 'none' : 'crosshair'); });
+    viewportEl.addEventListener('mousemove', (e) => {
+        if (!sk.on || dragMode || sk.space) return;
+        const w = screenToWorld(e.clientX, e.clientY);
+        viewportEl.style.cursor = sk.drag && sk.drag.kind === 'move' ? 'move' : sk.tool === 'eraser' ? 'none'
+            : (skHitAsset(w.x, w.y) ? 'move' : skHitWall(w.x, w.y) >= 0 ? 'pointer' : 'crosshair');
+    });
     window.addEventListener('keydown', (e) => {
         if (!sk.on || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
         if (e.code === 'Space') { sk.space = true; viewportEl.style.cursor = 'grab'; e.preventDefault(); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && sk.sel) { e.preventDefault(); skDuplicate(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const k = e.key.toLowerCase();
         if (k === 'b') { sk.tool = 'brush'; skSync(); }
         else if (k === 'e') { sk.tool = 'eraser'; skSync(); }
-        else if (sk.sel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); e.stopImmediatePropagation(); skPush(); sk.assets = sk.assets.filter((q) => q !== sk.sel); sk.sel = null; skSync(); }
-        else if (sk.sel && k === 'r') { skPush(); sk.sel.rot = ((sk.sel.rot + (e.shiftKey ? -90 : 90)) % 360 + 360) % 360; if (SK_OPEN(sk.sel)) skSnapOpening(sk.sel, false); }
-        else if (e.key === 'Escape') { if (sk.sel) sk.sel = null; else skOpen(false); }
+        else if (k === 'g') { sk.snap = !sk.snap; skSync(); skStore(); toast(sk.snap ? 'Snap to grid on' : 'Snap to grid off'); }
+        else if ((e.key === 'Delete' || e.key === 'Backspace') && (sk.sel || sk.wsel >= 0)) { e.preventDefault(); e.stopImmediatePropagation(); sk.sel ? skDeleteSel() : skWallDelete(); }
+        else if (sk.sel && k === 'r') skTurn(e.shiftKey ? -90 : 90);
+        else if (sk.sel && k === 'f') skFlip();
+        else if (e.key === 'Escape') { if (sk.sel || sk.wsel >= 0) { sk.sel = null; sk.wsel = -1; } else skOpen(false); }
     }, true);
     window.addEventListener('keyup', (e) => { if (e.code === 'Space') sk.space = false; });
 
-    // doors / windows / ventilators sit on the nearest wall line (sketch strokes, or the cleaned walls)
+    // ---------- asset actions ----------
+    function skTurn(deg) { const a = sk.sel; if (!a) return; skPush(); a.rot = ((a.rot + deg) % 360 + 360) % 360; if (SK_OPEN(a)) skSnapOpening(a, false); }
+    function skFlip() { const a = sk.sel; if (!a) return; skPush(); a.flip = !a.flip; }
+    function skDeleteSel() { if (!sk.sel) return; skPush(); sk.assets = sk.assets.filter((q) => q !== sk.sel); sk.sel = null; skSync(); }
+    function skDuplicate() {
+        const a = sk.sel; if (!a) return;
+        skPush();
+        const b = Object.assign({}, a, { id: 'a' + (sk.seq++), x: a.x + 0.3 * SK_M, y: a.y + 0.3 * SK_M });
+        if (SK_OPEN(b)) skSnapOpening(b, false);
+        sk.assets.push(b); sk.sel = b;
+    }
+    // doors / windows / ventilators sit on the nearest wall line (sketch strokes) and turn with it
     function skSnapOpening(a, free) {
         let best = null;
         const lim = SKR.SNAP_WALL_M * SK_M;
@@ -3847,22 +4065,23 @@ input[type="range"] {
         });
         if (!best) return false;
         a.x = best.x; a.y = best.y;
-        let ang = free ? best.ang : Math.round(best.ang / 90) * 90;
-        if (!free && Math.abs(((best.ang % 45) + 45) % 45) < 1e-6) ang = best.ang;
-        // keep the swing side the user had (a door opening into the room stays that way)
+        let ang = free ? best.ang : Math.round(best.ang / 45) * 45;
+        // keep the swing side the user chose (turning a door 180° swings it the other way)
         const cur = ((a.rot % 360) + 360) % 360, opts = [ang, ang + 180].map((v) => ((v % 360) + 360) % 360);
-        a.rot = opts.sort((u, v) => Math.min(Math.abs(u - cur), 360 - Math.abs(u - cur)) - Math.min(Math.abs(v - cur), 360 - Math.abs(v - cur)))[0];
+        const dist = (u) => Math.min(Math.abs(u - cur), 360 - Math.abs(u - cur));
+        a.rot = opts.sort((u, v) => dist(u) - dist(v))[0];
         return true;
     }
     function skAddAsset(key, wx, wy) {
         const t = SK_BY[key];
         if (!t) return;
         skPush();
-        const a = { id: 'a' + (sk.seq++), key, x: wx, y: wy, w: t.w, d: t.d, rot: 0 };
+        const a = { id: 'a' + (sk.seq++), key, x: wx, y: wy, w: t.w, d: t.d, rot: 0, flip: false };
         sk.assets.push(a);
         if (t.kind) skSnapOpening(a, false);
-        sk.sel = a;
+        sk.sel = a; sk.wsel = -1;
         if (!sk.on) skOpen(true);
+        skSync();
     }
     viewportEl.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('text/sk-asset')) e.preventDefault(); });
     viewportEl.addEventListener('drop', (e) => {
@@ -4026,7 +4245,7 @@ input[type="range"] {
         const f0 = state.floors[0];
         if (f0.element && !f0.fromSketch) { chatNote('This plan already has an uploaded floor plan. Remove it first (the bin in the Plan panel), then Clean up the sketch.', [], null, '✎'); return; }
         if (state.floorIdx !== 0) setFloor(0);
-        sk.busy = true; skSync(); sk.flags = [];
+        sk.busy = true; skSync(); sk.flags = []; sk.wsel = -1;
         try {
             // e) the handwriting (small strokes) is read with one reasoning call; the clean-up itself is charged here
             const all = sk.strokes.flatMap((s) => s.pts.map(skM)), bb = skBBox(all);
@@ -4046,7 +4265,6 @@ input[type="range"] {
             const { walls, flags } = skCleanWalls(wallStrokes, opens);
             if (!walls.length) throw new Error('No walls found in the sketch — draw them as longer lines');
             // a written dimension overrides the grid scale (the sizes of dropped assets stay real)
-            const len = (w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
             const factors = texts.filter((t) => t.kind === 'dimension' && t.value_m > 0).map((t) => {
                 const c = t.b ? { x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 } : null;
                 const s0 = t.start && toW(t.start), s1 = t.end && toW(t.end);
@@ -4056,7 +4274,7 @@ input[type="range"] {
                     const m = { x: (w.a.x + w.b.x) / 2, y: (w.a.y + w.b.y) / 2 }, dd = Math.hypot(m.x - c.x, m.y - c.y);
                     const wa = Math.atan2(w.b.y - w.a.y, w.b.x - w.a.x);
                     const okDir = dir === null || Math.abs(Math.sin(wa - dir)) < 0.35;
-                    if (okDir && dd < 1.5 && (!best || dd < best.d)) best = { d: dd, L: len(w) };
+                    if (okDir && dd < 1.5 && (!best || dd < best.d)) best = { d: dd, L: skLen(w) };
                 });
                 const L = best ? best.L : (s0 && s1 ? Math.hypot(s1.x - s0.x, s1.y - s0.y) : 0);
                 return L > 0.2 ? t.value_m / L : null;
@@ -4064,91 +4282,162 @@ input[type="range"] {
             const k = factors.length ? factors[Math.floor(factors.length / 2)] : 1;
             const o = { x: bb.x0, y: bb.y0 }, S = (p) => ({ x: o.x + (p.x - o.x) * k, y: o.y + (p.y - o.y) * k });
             walls.forEach((w) => { w.a = S(w.a); w.b = S(w.b); });
-            // openings onto the cleaned walls; furniture at its spot (scaled position, real size)
-            const onWall = (p) => {
-                let best = null;
-                walls.forEach((w) => {
-                    const dx = w.b.x - w.a.x, dy = w.b.y - w.a.y, L2 = dx * dx + dy * dy, t = Math.max(0, Math.min(1, ((p.x - w.a.x) * dx + (p.y - w.a.y) * dy) / L2));
-                    const x = w.a.x + t * dx, y = w.a.y + t * dy, dd = Math.hypot(p.x - x, p.y - y);
-                    if (!best || dd < best.d) best = { d: dd, x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI, t: w.t };
-                });
-                return best && best.d <= SKR.SNAP_WALL_M * Math.max(1, k) ? best : null;
-            };
-            const openings = [], furniture = [];
+            const vec = { walls: walls.map((w) => ({ a: w.a, b: w.b, t: w.t })), openings: [], furniture: [], rooms: [], north: rd.north_deg };
             sk.assets.forEach((a) => {
                 const t = SK_BY[a.key], p = S(skM(a));
                 if (t.kind) {
-                    const w = onWall(p);
+                    const w = skOnWall(vec.walls, p, SKR.SNAP_WALL_M * Math.max(1, k));
                     if (!w) return;
-                    const flip = Math.cos((a.rot - w.ang) * Math.PI / 180) < 0;
-                    openings.push({ kind: t.kind, key: a.key, x: w.x, y: w.y, w: a.w, ang: w.ang + (flip ? 180 : 0), t: w.t });
-                } else furniture.push({ key: a.key, rule: t.rule || a.key, name: t.name, cls: t.cls, x: p.x, y: p.y, w: a.w, d: a.d, rot: a.rot });
+                    const flipSide = Math.cos((a.rot - w.ang) * Math.PI / 180) < 0;
+                    vec.openings.push({ kind: t.kind, key: a.key, x: w.x, y: w.y, w: a.w, ang: w.ang + (flipSide ? 180 : 0), t: w.t, flip: !!a.flip });
+                } else vec.furniture.push({ key: a.key, rule: t.rule || a.key, name: t.name, cls: t.cls, x: p.x, y: p.y, w: a.w, d: a.d, rot: a.rot, flip: !!a.flip });
             });
-            const rooms = texts.filter((t) => t.kind === 'room' && t.b && t.text).map((t) => ({ text: t.text, ...S({ x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 }) }));
-            // the neat plan picture
-            const pb = skBBox(walls.flatMap((w) => [w.a, w.b]).concat(furniture.map((q) => ({ x: q.x, y: q.y }))));
-            pb.x0 -= SKR.MARGIN_M; pb.y0 -= SKR.MARGIN_M; pb.x1 += SKR.MARGIN_M; pb.y1 += SKR.MARGIN_M;
-            const P = SKR.PPM, W = Math.round((pb.x1 - pb.x0) * P), H = Math.round((pb.y1 - pb.y0) * P);
-            const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-            const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-            const X = (p) => ({ x: (p.x - pb.x0) * P, y: (p.y - pb.y0) * P });
-            c.fillStyle = '#1d1f25';
-            walls.forEach((w) => {
-                const a = X(w.a), b = X(w.b), L = Math.hypot(b.x - a.x, b.y - a.y), d = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, h = w.t * P / 2;
-                c.beginPath();
-                [[-h, h], [L + h, h], [L + h, -h], [-h, -h]].forEach(([s, nn], i) => { const x = a.x + d.x * s - d.y * nn, y = a.y + d.y * s + d.x * nn; i ? c.lineTo(x, y) : c.moveTo(x, y); });
-                c.closePath(); c.fill();
-            });
-            const toPx = (p) => [+(X(p).x).toFixed(1), +(X(p).y).toFixed(1)];
-            openings.forEach((q) => {
-                const p = X(q);
-                c.save(); c.translate(p.x, p.y); c.rotate(q.ang * Math.PI / 180);
-                c.fillStyle = '#fff'; c.fillRect(-q.w * P / 2, -q.t * P / 2 - 1, q.w * P, q.t * P + 2);
-                c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.t, P); c.restore();
-            });
-            furniture.forEach((q) => { const p = X(q); c.save(); c.translate(p.x, p.y); c.rotate(q.rot * Math.PI / 180); c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.d, P); c.restore(); });
-            c.fillStyle = '#6b6f7a'; c.font = `600 ${Math.round(0.22 * P)}px Inter, system-ui, sans-serif`; c.textAlign = 'center';
-            rooms.forEach((rr) => { const p = X(rr); c.fillText(rr.text.toUpperCase(), p.x, p.y); });
-            const sketchData = { plan_w: W, plan_h: H, px_per_m: P,
-                walls: walls.map((w) => ({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) })),
-                openings: openings.map((q) => ({ kind: q.kind, c: toPx(q), w: +(q.w * P).toFixed(1), ang: +q.ang.toFixed(2), t: +(q.t * P).toFixed(1) })),
-                furniture: furniture.map((q) => ({ key: q.rule, name: q.name, cls: q.cls, c: toPx(q), w: +(q.w * P).toFixed(1), d: +(q.d * P).toFixed(1), rot: q.rot })),
-                rooms: rooms.map((rr) => ({ text: rr.text, c: toPx(rr) })), north_deg: rd.north_deg };
-            // spawn it next to the sketch (1 m to the right); the sketch is left as drawn
-            const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
-            const file = new File([blob], `sketch_${Date.now()}.png`, { type: 'image/png' });
-            const img = new Image();
-            await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(blob); });
-            if (state.labels) setMode('plan');
-            const f = state.floors[0];
-            planLoaded(img, file, { px_per_m: P, sketch: true, units: 'sketch' });
-            const sb = skBBox(sk.strokes.flatMap((s) => s.pts).concat(sk.assets.map((a) => ({ x: a.x, y: a.y }))));
-            f.scale = SK_M / P; f.rotation = 0; f.isLocked = false;
-            f.x = sb.x1 + 1 * SK_M + W * f.scale / 2; f.y = (sb.y0 + sb.y1) / 2;
-            Object.assign(f, { fromSketch: true, sketchData, sketchRooms: rooms.map((rr) => rr.text), sketchNorth: rd.north_deg,
-                traceId: null, traceSig: null, labelModel: null, labelItems: null, labelsSeen: false, walls: null });
-            // flags back on the sketch (in its own coordinates)
+            vec.rooms = texts.filter((t) => t.kind === 'room' && t.b && t.text).map((t) => ({ text: t.text, ...S({ x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 }) }));
+            if (f0.fromSketch && f0.sketchVec) sk.hist.push(skSave());          // undo brings back the previous clean plan
+            await skBuildPlan(vec, true);
             sk.flags = flags.map((p) => ({ x: p.x * SK_M, y: p.y * SK_M }));
-            lastSnap = null; checkpoint();
-            const bits = [`${walls.length} wall${walls.length > 1 ? 's' : ''}`];
-            if (openings.length) bits.push(`${openings.length} opening${openings.length > 1 ? 's' : ''}`);
-            if (furniture.length) bits.push(`${furniture.length} item${furniture.length > 1 ? 's' : ''}`);
+            const bits = [`${vec.walls.length} wall${vec.walls.length > 1 ? 's' : ''}`];
+            if (vec.openings.length) bits.push(`${vec.openings.length} opening${vec.openings.length > 1 ? 's' : ''}`);
+            if (vec.furniture.length) bits.push(`${vec.furniture.length} item${vec.furniture.length > 1 ? 's' : ''}`);
             if (k !== 1) bits.push(`scaled to your written size (×${k.toFixed(2)})`);
-            if (rooms.length) bits.push('rooms: ' + rooms.map((rr) => rr.text).join(', '));
-            updateStatus('Clean plan ready on the right — confirm it, or keep sketching and clean up again', '#2f9e5b');
-            chatNote(`Clean plan ready · ${bits.join(' · ')}.` + (flags.length ? ` ${flags.length} open gap${flags.length > 1 ? 's are' : ' is'} ringed in red on your sketch — close ${flags.length > 1 ? 'them' : 'it'} and clean up again, or keep it open.` : ''), [], null, '✎');
-            // bring the sketch and the clean plan into view, clear of the chat and the sketch panel
-            const zv = state.viewport, L0 = 480, R0 = innerWidth - 330, T0 = 100, B0 = innerHeight - 50;
-            const wx0 = sb.x0, wx1 = f.x + W * f.scale / 2, wy0 = Math.min(sb.y0, f.y - H * f.scale / 2), wy1 = Math.max(sb.y1, f.y + H * f.scale / 2);
-            zv.zoom = Math.max(zv.minZoom, Math.min(zv.zoom, (R0 - L0) / (wx1 - wx0), (B0 - T0) / (wy1 - wy0)));
-            zv.x = (L0 + R0) / 2 - ((wx0 + wx1) / 2) * zv.zoom; zv.y = (T0 + B0) / 2 - ((wy0 + wy1) / 2) * zv.zoom;
+            if (vec.rooms.length) bits.push('rooms: ' + vec.rooms.map((rr) => rr.text).join(', '));
+            updateStatus('Clean plan ready on the right — click a wall to change its length, or keep sketching and clean up again', '#2f9e5b');
+            chatNote(`Clean plan ready · ${bits.join(' · ')}. Click any wall of it to type its length, drag it, or change its thickness.`
+                + (flags.length ? ` ${flags.length} open gap${flags.length > 1 ? 's are' : ' is'} ringed in red on your sketch — close ${flags.length > 1 ? 'them' : 'it'} and clean up again, or keep it open.` : '')
+                + ' Got a look in mind for the sofa, wardrobe or chairs? Add a reference picture for each.',
+                [{ v: 'refs', label: 'Add reference pictures' }], (v) => { if (v === 'refs') refsOpen(true); }, '✎');
+            skFit();
         } catch (err) {
             toast(err.message || 'Clean up did not run');
         } finally { sk.busy = false; skSync(); }
     }
+    function skOnWall(walls, p, lim) {
+        let best = null;
+        walls.forEach((w, i) => {
+            const dx = w.b.x - w.a.x, dy = w.b.y - w.a.y, L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p.x - w.a.x) * dx + (p.y - w.a.y) * dy) / L2));
+            const x = w.a.x + t * dx, y = w.a.y + t * dy, dd = Math.hypot(p.x - x, p.y - y);
+            if (!best || dd < best.d) best = { d: dd, x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI, t: w.t, i };
+        });
+        return best && best.d <= lim ? best : null;
+    }
+    // draws the neat plan from its walls / openings / furniture (local metres) and puts it on the grid
+    async function skBuildPlan(vec, isNew) {
+        vec.walls.forEach((w) => { if (w.a.x > w.b.x + 1e-6 || (Math.abs(w.a.x - w.b.x) < 1e-6 && w.a.y > w.b.y)) { const t = w.a; w.a = w.b; w.b = t; } });
+        const f = state.floors[0], oldFrame = !isNew ? skCleanFrame() : null, oldOpacity = f.opacity;
+        const pb = skBBox(vec.walls.flatMap((w) => [w.a, w.b]).concat(vec.furniture.map((q) => ({ x: q.x, y: q.y }))));
+        pb.x0 -= SKR.MARGIN_M; pb.y0 -= SKR.MARGIN_M; pb.x1 += SKR.MARGIN_M; pb.y1 += SKR.MARGIN_M;
+        const P = SKR.PPM, W = Math.round((pb.x1 - pb.x0) * P), H = Math.round((pb.y1 - pb.y0) * P);
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+        const X = (p) => ({ x: (p.x - pb.x0) * P, y: (p.y - pb.y0) * P });
+        c.fillStyle = '#1d1f25';
+        vec.walls.forEach((w) => {
+            const a = X(w.a), b = X(w.b), L = Math.hypot(b.x - a.x, b.y - a.y) || 1, d = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, h = w.t * P / 2;
+            c.beginPath();
+            [[-h, h], [L + h, h], [L + h, -h], [-h, -h]].forEach(([s, nn], i) => { const x = a.x + d.x * s - d.y * nn, y = a.y + d.y * s + d.x * nn; i ? c.lineTo(x, y) : c.moveTo(x, y); });
+            c.closePath(); c.fill();
+        });
+        const toPx = (p) => [+(X(p).x).toFixed(1), +(X(p).y).toFixed(1)];
+        vec.openings.forEach((q) => {
+            const p = X(q);
+            c.save(); c.translate(p.x, p.y); c.rotate(q.ang * Math.PI / 180);
+            c.fillStyle = '#fff'; c.fillRect(-q.w * P / 2, -q.t * P / 2 - 1, q.w * P, q.t * P + 2);
+            c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.t, P, q.flip); c.restore();
+        });
+        vec.furniture.forEach((q) => { const p = X(q); c.save(); c.translate(p.x, p.y); c.rotate(q.rot * Math.PI / 180); c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.d, P, q.flip); c.restore(); });
+        c.fillStyle = '#6b6f7a'; c.font = `600 ${Math.round(0.22 * P)}px Inter, system-ui, sans-serif`; c.textAlign = 'center';
+        vec.rooms.forEach((rr) => { const p = X(rr); c.fillText(rr.text.toUpperCase(), p.x, p.y); });
+        const sketchData = { plan_w: W, plan_h: H, px_per_m: P,
+            walls: vec.walls.map((w) => ({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) })),
+            openings: vec.openings.map((q) => ({ kind: q.kind, c: toPx(q), w: +(q.w * P).toFixed(1), ang: +q.ang.toFixed(2), t: +(q.t * P).toFixed(1) })),
+            furniture: vec.furniture.map((q) => ({ key: q.rule, name: q.name, cls: q.cls, c: toPx(q), w: +(q.w * P).toFixed(1), d: +(q.d * P).toFixed(1), rot: q.rot })),
+            rooms: vec.rooms.map((rr) => ({ text: rr.text, c: toPx(rr) })), north_deg: vec.north };
+        const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+        const file = new File([blob], `sketch_${Date.now()}.png`, { type: 'image/png' });
+        const img = new Image();
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(blob); });
+        if (state.labels) setMode('plan');
+        if (state.floorIdx !== 0) setFloor(0);
+        planLoaded(img, file, { px_per_m: P, sketch: true, units: 'sketch' });
+        f.scale = SK_M / P; f.rotation = 0; f.isLocked = false;
+        let A;
+        if (oldFrame && oldFrame.ok) A = oldFrame.W({ x: 0, y: 0 });          // edits keep the plan where it was
+        else {
+            const sb = skBBox(sk.strokes.flatMap((s) => s.pts).concat(sk.assets.map((a) => ({ x: a.x, y: a.y }))));
+            A = { x: sb.x1 + 1 * SK_M - pb.x0 * SK_M, y: (sb.y0 + sb.y1) / 2 - ((pb.y0 + pb.y1) / 2) * SK_M };
+        }
+        f.x = A.x + (pb.x0 + W / (2 * P)) * SK_M; f.y = A.y + (pb.y0 + H / (2 * P)) * SK_M;
+        if (!isNew) { f.opacity = oldOpacity; E('img-opacity').value = oldOpacity; }
+        Object.assign(f, { fromSketch: true, sketchVec: vec, cleanPB: pb, sketchData, sketchRooms: vec.rooms.map((rr) => rr.text), sketchNorth: vec.north,
+            traceId: null, traceSig: null, labelModel: null, labelItems: null, labelsSeen: false, walls: null });
+        lastSnap = null; checkpoint();
+        refsRender();
+    }
+    function skFit() {                      // the sketch and the clean plan in view, clear of the chat and the panel
+        const f = state.floors[0], pts = sk.strokes.flatMap((s) => [s.pts[0], s.pts[s.pts.length - 1]]).concat(sk.assets.map((a) => ({ x: a.x, y: a.y })));
+        if (f.element && f.fromSketch) { const w = f.width * f.scale / 2, h = f.height * f.scale / 2; pts.push({ x: f.x - w, y: f.y - h }, { x: f.x + w, y: f.y + h }); }
+        if (!pts.length) return;
+        const b = skBBox(pts), zv = state.viewport, L0 = 480, R0 = innerWidth - (sk.on ? 330 : 80), T0 = 100, B0 = innerHeight - 50;
+        zv.zoom = Math.max(zv.minZoom, Math.min(zv.maxZoom, (R0 - L0) / Math.max(1, b.x1 - b.x0), (B0 - T0) / Math.max(1, b.y1 - b.y0)));
+        zv.x = (L0 + R0) / 2 - ((b.x0 + b.x1) / 2) * zv.zoom; zv.y = (T0 + B0) / 2 - ((b.y0 + b.y1) / 2) * zv.zoom;
+    }
+
+    // ---------- v4.1: change the clean plan's walls ----------
+    const skOnThisWall = (v, i, p) => { const w = skOnWall([v.walls[i]], p, 0.16); return !!w; };
+    function skWallDrag(D, wpt, free) {                         // moves the wall square to itself; walls joined to it stretch
+        const F = skCleanFrame(); if (!F) return;
+        const orig = JSON.parse(D.orig), w = orig.walls[D.i], p = F.L(wpt);
+        const L = skLen(w) || 1, n = { x: -(w.b.y - w.a.y) / L, y: (w.b.x - w.a.x) / L };
+        let dn = (p.x - D.start.x) * n.x + (p.y - D.start.y) * n.y;
+        if (!free) dn = Math.round(dn / SKR.EDIT_STEP_M) * SKR.EDIT_STEP_M;
+        const mv = { x: n.x * dn, y: n.y * dn }, ends = [w.a, w.b];
+        const same = (q) => ends.some((e2) => Math.hypot(q.x - e2.x, q.y - e2.y) < 0.02);
+        const v = JSON.parse(D.orig);
+        v.walls.forEach((x, j) => { ['a', 'b'].forEach((k) => { if (j === D.i || same(x[k])) { x[k] = { x: x[k].x + mv.x, y: x[k].y + mv.y }; } }); });
+        v.openings.forEach((o) => { if (skOnThisWall(orig, D.i, o)) { o.x += mv.x; o.y += mv.y; } });
+        state.floors[0].sketchVec = v;
+        D.moved = Math.abs(dn) > 1e-6; D.dn = dn;
+        updateStatus(`Wall moved ${Math.abs(dn * 100).toFixed(0)} cm (Shift = free)`, '#c89b4c');
+    }
+    function skWallCommit(D) {
+        sk.hist.push(JSON.stringify({ s: sk.strokes, a: sk.assets, v: JSON.parse(D.orig) })); sk.redo = [];
+        skBuildPlan(state.floors[0].sketchVec, false); skSync();
+    }
+    function skWallSetLength(newL) {
+        const v0 = skVec(); if (!v0 || sk.wsel < 0) return;
+        const w = v0.walls[sk.wsel], L = skLen(w);
+        if (!(newL >= 0.3 && newL <= 60) || Math.abs(newL - L) < 0.005) return;
+        skPush();
+        const v = JSON.parse(JSON.stringify(v0)), d = { x: (w.b.x - w.a.x) / L, y: (w.b.y - w.a.y) / L }, pr = (q) => q.x * d.x + q.y * d.y;
+        // stretch: everything at or beyond the moving end shifts with it, the rest stays
+        const growB = sk.grow === 'b', pivot = pr(growB ? w.b : w.a), sh = (newL - L) * (growB ? 1 : -1), mv = { x: d.x * sh, y: d.y * sh };
+        const beyond = (q) => (growB ? pr(q) >= pivot - 0.01 : pr(q) <= pivot + 0.01);
+        const move = (q) => { if (beyond(q)) { q.x += mv.x; q.y += mv.y; } };
+        v.walls.forEach((x) => { move(x.a); move(x.b); });
+        v.openings.forEach(move); v.furniture.forEach(move); v.rooms.forEach(move);
+        skBuildPlan(v, false);
+    }
+    function skWallThickness() {
+        const v0 = skVec(); if (!v0 || sk.wsel < 0) return;
+        skPush();
+        const v = JSON.parse(JSON.stringify(v0)), w = v.walls[sk.wsel];
+        w.t = w.t > 0.17 ? SKR.INT_T : SKR.EXT_T;
+        v.openings.forEach((o) => { if (skOnThisWall(v0, sk.wsel, o)) o.t = w.t; });
+        skBuildPlan(v, false);
+    }
+    function skWallDelete() {
+        const v0 = skVec(); if (!v0 || sk.wsel < 0) return;
+        if (v0.walls.length < 2) { toast('A plan needs at least one wall'); return; }
+        skPush();
+        const v = JSON.parse(JSON.stringify(v0));
+        v.openings = v.openings.filter((o) => !skOnThisWall(v0, sk.wsel, o));
+        v.walls.splice(sk.wsel, 1); sk.wsel = -1;
+        skBuildPlan(v, false);
+    }
 
     // ---------- the panel ----------
     (function buildSketchPanel() {
+        skRestore();
         const list = E('sk-assets');
         let grp = '';
         SK_ASSETS.forEach((t) => {
@@ -4161,18 +4450,119 @@ input[type="range"] {
             b.className = 'sk-asset'; b.draggable = true; b.title = `${t.name} · ${t.w.toFixed(2)}${t.kind ? '' : ' × ' + t.d.toFixed(2)} m — drag onto the grid`;
             b.innerHTML = `<img alt="" src="${cv.toDataURL()}"><span>${t.name}</span>`;
             b.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/sk-asset', t.key); e.dataTransfer.effectAllowed = 'copy'; });
-            b.addEventListener('click', () => { const w = screenToWorld((430 + innerWidth) / 2, innerHeight / 2); skAddAsset(t.key, w.x, w.y); });
+            b.addEventListener('click', () => { const w = screenToWorld((480 + innerWidth - 330) / 2, innerHeight / 2); skAddAsset(t.key, w.x, w.y); });
             list.appendChild(b);
         });
         document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.addEventListener('click', () => { sk.tool = b.dataset.tool; skSync(); }));
+        document.querySelectorAll('#dock-sketch [data-size]').forEach((b) => b.addEventListener('click', () => { sk.size = +b.dataset.size; skSync(); skStore(); }));
+        E('sk-snap').addEventListener('click', () => { sk.snap = !sk.snap; skSync(); skStore(); });
         E('sk-undo').addEventListener('click', () => skUndo());
         E('sk-redo').addEventListener('click', () => skRedo());
+        E('sk-fit').addEventListener('click', skFit);
+        E('sk-clear').addEventListener('click', () => { if (!sk.strokes.length && !sk.assets.length) return; skPush(); sk.strokes = []; sk.assets = []; sk.sel = null; sk.flags = []; skSync(); toast('Sketch cleared — Ctrl+Z brings it back'); });
         E('sk-clean').addEventListener('click', skCleanUp);
         E('sk-close').addEventListener('click', () => skOpen(false));
+        // floating bars
+        E('sk-rot').addEventListener('click', () => skTurn(90));
+        E('sk-flip').addEventListener('click', skFlip);
+        E('sk-dup').addEventListener('click', skDuplicate);
+        E('sk-del').addEventListener('click', skDeleteSel);
+        const wl = E('sk-wlen');
+        wl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); skWallSetLength(parseFloat(wl.value)); wl.blur(); } if (e.key === 'Escape') wl.blur(); e.stopPropagation(); });
+        wl.addEventListener('change', () => skWallSetLength(parseFloat(wl.value)));
+        E('sk-grow-a').addEventListener('click', () => { sk.grow = 'a'; });
+        E('sk-grow-b').addEventListener('click', () => { sk.grow = 'b'; });
+        E('sk-wt').addEventListener('click', skWallThickness);
+        E('sk-wdel').addEventListener('click', skWallDelete);
+        ['sk-selbar', 'sk-wallbar'].forEach((id) => E(id).addEventListener('pointerdown', (e) => e.stopPropagation()));
         E('mb-sketch').innerHTML = MI('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>');
         E('mb-sketch').addEventListener('click', () => skOpen());
         E('btn-start-sketch').addEventListener('click', () => skOpen(true));
+        if (sk.strokes.length || sk.assets.length) E('btn-start-sketch').textContent = 'Continue your sketch ✎';
         skSync();
+    })();
+
+    // ================= v4.1 REFERENCE PICTURES PER OBJECT =================
+    // One picture per kind of object on the plan ("Sofa", "Wardrobe", "Chair" ×4 ...). Every render sends them;
+    // the render keeps each piece's place and size from the plan and takes its look from the picture.
+    const MAX_ITEM_REFS = 6;
+    state.itemRefs = {};                                          // lower-case name -> { name, blob, url }
+    const REF_SKIP = /^(wall|column|stairs?|object)$/i;
+    function refsGroups() {
+        const f = state.floors[0], counts = new Map();
+        const add = (n) => { n = String(n || '').trim(); if (!n || REF_SKIP.test(n)) return; const k = n.toLowerCase(); const g = counts.get(k) || { name: n, n: 0 }; g.n++; counts.set(k, g); };
+        if (f.labelItems) f.labelItems.filter((o) => !o.deleted).forEach((o) => add(o.name));
+        else if (f.labelModel && f.labelModel.length) f.labelModel.forEach((o) => add(o.name));
+        else if (f.fromSketch && f.sketchVec) { f.sketchVec.furniture.forEach((o) => add(o.name)); f.sketchVec.openings.forEach((o) => add((SK_BY[o.key] || {}).name)); }
+        else sk.assets.forEach((a) => add((SK_BY[a.key] || {}).name));
+        Object.values(state.itemRefs).forEach((r) => { if (!counts.has(r.name.toLowerCase())) counts.set(r.name.toLowerCase(), { name: r.name, n: 0 }); });
+        return [...counts.values()];
+    }
+    function refsOpen(on) {
+        const d = E('dock-refs'); if (!d) return;
+        const v = on === undefined ? !d.classList.contains('on') : !!on;
+        if (v && sk.on) skOpen(false);
+        d.classList.toggle('on', v); E('mb-refs').classList.toggle('on', v);
+        if (v) refsRender();
+    }
+    function refsRender() {
+        const box = E('refs-list'); if (!box) return;
+        const groups = refsGroups();
+        box.innerHTML = groups.length ? '' : '<p class="refs-empty">Your plan’s furniture shows up here once it is drawn or read.</p>';
+        groups.forEach((g) => {
+            const r = state.itemRefs[g.name.toLowerCase()];
+            const row = document.createElement('label');
+            row.className = 'ref-row' + (r ? ' has' : '') + (g.n ? '' : ' gone');
+            row.title = r ? 'Click to change the picture' : `Add a picture of the ${g.name.toLowerCase()} you have in mind`;
+            row.innerHTML = `<span class="ref-thumb">${r ? `<img alt="" src="${r.url}">` : '+'}</span><span class="ref-name">${escapeHtml(g.name)}${g.n > 1 ? ` <small>×${g.n}</small>` : ''}${g.n ? '' : ' <small>(not on the plan)</small>'}</span>`
+                + (r ? '<button class="ref-x" title="Remove the picture">✕</button>' : '') + '<input type="file" accept="image/*" hidden>';
+            const inp = row.querySelector('input');
+            inp.addEventListener('change', () => { if (inp.files[0]) refsSet(g.name, inp.files[0]); inp.value = ''; });
+            const x = row.querySelector('.ref-x');
+            if (x) x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); refsDrop(g.name); });
+            row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('over'); });
+            row.addEventListener('dragleave', () => row.classList.remove('over'));
+            row.addEventListener('drop', (e) => { e.preventDefault(); row.classList.remove('over'); const fl = e.dataTransfer.files && e.dataTransfer.files[0]; if (fl && /^image\//.test(fl.type)) refsSet(g.name, fl); });
+            box.appendChild(row);
+        });
+        const n = Object.keys(state.itemRefs).length;
+        E('refs-count').textContent = n ? `${n} of ${MAX_ITEM_REFS} pictures · sent with every render` : `Up to ${MAX_ITEM_REFS} pictures · optional`;
+        E('mb-refs').classList.toggle('has', n > 0);
+    }
+    function refsSet(name, file) {
+        const k = name.toLowerCase();
+        if (!state.itemRefs[k] && Object.keys(state.itemRefs).length >= MAX_ITEM_REFS) { toast(`Up to ${MAX_ITEM_REFS} reference pictures — remove one first`); return; }
+        const img = new Image(), url0 = URL.createObjectURL(file);
+        img.onload = () => {                                       // kept small: long side 1024 px
+            const s = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+            c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url0);
+            c.toBlob((blob) => {
+                if (state.itemRefs[k]) URL.revokeObjectURL(state.itemRefs[k].url);
+                state.itemRefs[k] = { name, blob, url: URL.createObjectURL(blob) };
+                refsRender(); toast(`Reference set for ${name} — your next render uses it`);
+                try { maybeRerender(); } catch (_) {}
+            }, 'image/jpeg', 0.88);
+        };
+        img.onerror = () => { toast('That picture could not be opened'); URL.revokeObjectURL(url0); };
+        img.src = url0;
+    }
+    function refsDrop(name) {
+        const k = name.toLowerCase(), r = state.itemRefs[k];
+        if (r) URL.revokeObjectURL(r.url);
+        delete state.itemRefs[k]; refsRender();
+        try { maybeRerender(); } catch (_) {}
+    }
+    function refsForRender() {                                     // only kinds still on the plan
+        const on = new Set(refsGroups().filter((g) => g.n).map((g) => g.name.toLowerCase()));
+        return Object.entries(state.itemRefs).filter(([k]) => on.has(k)).map(([, r]) => r);
+    }
+    (function buildRefsPanel() {
+        E('mb-refs').innerHTML = MI('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>');
+        E('mb-refs').addEventListener('click', () => refsOpen());
+        E('refs-close').addEventListener('click', () => refsOpen(false));
+        refsRender();
     })();
 
     function drawAutoOverlay() {                  // the scale Auto found, labelled on the plan
