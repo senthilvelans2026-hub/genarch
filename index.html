@@ -341,6 +341,14 @@ input[type="range"] {
 #ref-preview-container{margin:0 0 6px}
 .crow{display:flex;align-items:center;gap:4px}.crow .sp{flex:1}
 .ref-add{position:relative;cursor:pointer}.ref-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.auto-btn{height:34px;padding:0 13px;border-radius:99px;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink,#8a6a2f);font-size:12.5px;font-weight:600;cursor:pointer;margin-right:6px;transition:.15s}
+.auto-btn:hover{background:var(--accent);color:#fff}.auto-btn:disabled{opacity:.5;cursor:default}
+.auto-btn.busy{background:linear-gradient(90deg,#fff,rgba(200,155,76,.25),#fff);background-size:200% 100%;animation:autobusy 1.4s linear infinite}
+@keyframes autobusy{to{background-position:-200% 0}}
+#rerender-chip{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:rgba(27,28,31,.9);color:#fff;border-radius:99px;padding:7px 8px 7px 14px;font-size:12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+#rerender-chip.hidden{display:none}#rerender-chip button{border:0;border-radius:99px;padding:4px 10px;font-size:11.5px;cursor:pointer;background:#fff;color:#1b1c1f}
+.bubble.note{display:flex;gap:9px;align-items:flex-start}.bubble.note .ic{flex:0 0 18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.bubble.note .nb{display:flex;gap:6px;margin-top:7px}
 .send{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.15s;box-shadow:0 6px 16px rgba(200,155,76,.4)}
 .send:hover:not(:disabled){transform:scale(1.07)}.send:disabled{background:var(--line);box-shadow:none;cursor:not-allowed;color:var(--ink-faint)}
 .hintline{font-size:11px;color:var(--ink-faint);padding:7px 6px 0;display:flex;gap:6px;align-items:center}
@@ -421,6 +429,10 @@ input[type="range"] {
 #gate .warn{color:#a2471f;background:#fdeee6;border-radius:10px;padding:7px 10px;font-size:12px}
 #credits-pill{font-size:11.5px;padding:7px 12px;border-radius:99px;color:var(--ink-soft);white-space:nowrap}
 #credits-pill.low{color:#a2471f}
+#credits-pill{cursor:pointer}
+#cost-pop{position:fixed;z-index:90;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.14);font-size:12px;min-width:250px}
+#cost-pop b{display:block;margin-bottom:6px}#cost-pop div{display:flex;justify-content:space-between;gap:14px;padding:2px 0;color:var(--ink-soft)}
+#cost-pop div span:last-child{color:var(--ink);font-weight:500;white-space:nowrap}#cost-pop small{display:block;margin-top:6px;color:var(--ink-faint)}
 /* ---------- edit-mode bar ---------- */
 #topleft{position:absolute;top:64px;left:calc(var(--chat-w) + 32px);z-index:19;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #topleft #floors-bar{position:static}
@@ -585,7 +597,7 @@ input[type="range"] {
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-/* ===== v3.8 compact layout: the grid and the chat lead, everything else is small ===== */
+/* ===== v3.9 compact layout: the grid and the chat lead, everything else is small ===== */
 #hint-overlay{display:none!important}
 #steps{display:none!important}
 #status-pill{padding:5px 11px;font-size:11px;gap:7px}
@@ -624,7 +636,24 @@ input[type="range"] {
 #dock-labels p{font-size:10.5px;line-height:1.4}
 #dock-labels p:last-of-type{display:none}
 .file-upload-sub{display:block;font-size:10.5px;color:var(--ink-faint);max-width:250px;text-align:center;line-height:1.4;margin-top:4px}
-/* v3.8 crop to one room */
+/* ===== v4.0 sketch ===== */
+#dock-sketch{right:62px;top:12%;width:236px;max-height:76vh}
+#dock-sketch .dk-title{display:flex;align-items:center}#dock-sketch .sp{flex:1}
+.sk-x{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:10.5px;padding:3px 9px;cursor:pointer;color:var(--ink-soft)}
+.sk-tools{display:flex;gap:4px}
+.sk-tools button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11px;padding:5px 0;cursor:pointer;color:var(--ink-soft)}
+.sk-tools button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sk-tools #sk-undo,.sk-tools #sk-redo{flex:0 0 30px}.sk-tools button:disabled{opacity:.35;cursor:default}
+#sk-assets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:auto;max-height:44vh;padding-right:2px}
+.sk-grp{grid-column:1/-1;font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.sk-asset{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:3px 1px;cursor:grab;font-size:8.5px;color:var(--ink-soft);line-height:1.1}
+.sk-asset:hover{border-color:var(--ink-faint)}.sk-asset img{width:36px;height:36px;pointer-events:none}
+.sk-asset span{max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-note{font-size:10px;color:var(--ink-faint);line-height:1.4}
+.sk-start{border:0;background:transparent;color:var(--ink-soft);font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px}
+.sk-start:hover{color:var(--ink)}
+#mode-bar #mb-sketch.on{background:var(--ink);color:var(--paper)}
+/* v3.9 crop to one room */
 #crop-modal{position:fixed;inset:0;z-index:80;background:rgba(24,26,34,.55);display:flex;align-items:center;justify-content:center}
 #crop-modal.hidden{display:none}
 #owner-health{position:fixed;right:14px;bottom:14px;z-index:70;max-width:380px;background:#fff8ec;border:1px solid #e3c48f;border-radius:12px;padding:9px 12px;font-size:11.5px;color:#6b4e1c;box-shadow:0 8px 24px rgba(0,0,0,.12);cursor:pointer;line-height:1.45}
@@ -681,14 +710,16 @@ input[type="range"] {
     <div id="mode-bar" class="glass-panel"><small>Edit</small>
         <button data-mode="plan">Plan</button><button data-mode="cam">Camera</button>
         <button data-mode="labels" title="Available once your plan has been read">Labels</button><button data-mode="go">Prompt</button>
+        <button id="mb-sketch" data-tip="Sketch a plan"></button>
         <button id="mb-help" title="Show the tips for this step">?</button>
     </div>
     <div id="tip" class="hidden"></div>
     <div id="lab-banner" class="hidden"><span id="lab-banner-text">Labels are ready</span><button id="lab-banner-go">Review labels</button><button class="x" id="lab-banner-x" title="Dismiss">✕</button></div>
     <aside id="chat">
-        <div class="chat-head"><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v3.8</span></div><span class="sp"></span>
+        <div class="chat-head"><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v4.0</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button></div>
         <div id="chat-list"></div>
+<div id="rerender-chip" class="hidden"><span id="rerender-text">Re-rendering in 10 s</span><button id="rerender-now">Now</button><button id="rerender-cancel">Cancel</button></div>
         <div id="composer">
             <div id="steps"><span class="st" data-s="plan"><i>1</i>Plan</span><span class="st" data-s="cam"><i>2</i>Camera</span><span class="st" data-s="go"><i>3</i>Prompt</span></div>
             <div class="cbox">
@@ -701,6 +732,7 @@ input[type="range"] {
                     <div class="ratios" id="resolution-controls"><button class="btn res-btn active" data-res="16:9">16:9</button><button class="btn res-btn" data-res="1:1">1:1</button><button class="btn res-btn" data-res="9:16">9:16</button><button class="btn res-btn" data-res="4:3">4:3</button></div>
                     <span class="sp"></span>
                     <button id="btn-build3d" class="owner-btn hidden" title="Owner: build the 3D room only (no render, no credit). Open payloads/&lt;id&gt;/scene.blend to check it.">3D only</button>
+                    <button id="btn-auto" class="auto-btn" title="Auto: finds the scale, places the camera, writes the brief and renders">Auto</button>
                     <button id="btn-generate" class="send" disabled title="Generate scene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 </div>
             </div>
@@ -708,8 +740,16 @@ input[type="range"] {
     </aside>
     <div id="chat-grip" title="Drag to resize the panel · double-click to reset"></div>
 
+    <div id="dock-sketch" class="dock"><div class="dk-title">Sketch <span class="sp"></span><button id="sk-close" class="sk-x" title="Done (Esc)">Done</button></div>
+        <div class="sk-tools"><button data-tool="brush" class="on" title="Brush (B)">✎ Brush</button><button data-tool="eraser" title="Eraser (E)">⌫ Eraser</button>
+            <button id="sk-undo" title="Undo (Ctrl+Z)" disabled>↶</button><button id="sk-redo" title="Redo (Ctrl+Y)" disabled>↷</button></div>
+        <div id="sk-assets"></div>
+        <button id="sk-clean" class="btn btn-accent">Clean up</button>
+        <div class="sk-note">Drag doors and furniture onto the grid · R turns 90° (Shift = free) · Space-drag moves around · the clean plan appears on the right</div>
+    </div>
     <div id="dock-upload" class="dock on"><div class="dk-title" id="upload-title">Start with your floor plan</div>
-        <div id="upload-container" class="file-upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="file-upload-text">Click or drop your plan: image, PDF, DXF or DWG</span><span class="file-upload-sub">Most accurate: a DXF / DWG with walls, doors and windows on their own layers. With an image or PDF, label the objects as fully as you can.</span><input type="file" id="image-loader" accept="image/*,.pdf,.dxf,.dwg"></div></div>
+        <div id="upload-container" class="file-upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="file-upload-text">Click or drop your plan: image, PDF, DXF or DWG</span><span class="file-upload-sub">Most accurate: a DXF / DWG with walls, doors and windows on their own layers. With an image or PDF, label the objects as fully as you can.</span><input type="file" id="image-loader" accept="image/*,.pdf,.dxf,.dwg"></div>
+        <button id="btn-start-sketch" class="sk-start">No plan? Sketch it on the grid ✎</button></div>
     <div id="dock-plan" class="dock"><div class="dk-title">1 · Fit the plan <small>drag edges to scale, top knob to rotate</small></div>
         <div id="image-controls" class="hidden" style="display:flex;flex-direction:column;gap:11px">
             <div id="plan-note" class="hidden">This plan has shading or textures. Walls read most reliably from a clean black-and-white line plan.</div>
@@ -1075,11 +1115,13 @@ input[type="range"] {
         drawGrid();
         drawOtherFloors();
         if (state.image.element) drawFloorPlan();
+        drawSketch();
         drawAlign();
         if (state.image.element) { if (!state.image.isLocked) drawScaleLine(); updateScaleReadout(); }
         if (state.camera.active) drawCamera();
         if (state.labels) drawLabelBoxes();
         drawPlanRead();
+        drawAutoOverlay();
         drawScaleBar();
         syncTransformInputs();
         requestAnimationFrame(draw);
@@ -1585,7 +1627,7 @@ input[type="range"] {
 
         if (state.labels && state.image.element) {
             const L = state.labels, p = screenToU(ms.x, ms.y), tol = 11 / labUnit().px;
-            if (L.shaping) {                                     // v3.8: polygon in progress
+            if (L.shaping) {                                     // v3.9: polygon in progress
                 const it = L.shaping, f = it.pts[0];
                 if (it.pts.length >= 3 && Math.hypot(p.x - f.x, p.y - f.y) < tol) finishShape();
                 else { it.pts.push({ x: p.x, y: p.y }); syncPolyBox(it); }
@@ -1836,7 +1878,12 @@ input[type="range"] {
     });
 
     // ---------------- Accounts: invite link, sign-in, renders left ----------------
-    const acct = { session: null, user: null, requireInvite: false, free: 10 };
+    const acct = { session: null, user: null, requireInvite: false, free: 10,
+        costs: { render: 1, auto: 1.5, rerender: 1, cleanup: 0.5, export: 2, edit: 1, refund_on_failure: 0 } };
+    // v4.0: what each task costs, from the server's credit_costs.json
+    const COST_NAMES = { render: 'Render', auto: 'Auto (scale, camera, prompt + its render)', rerender: 'Re-render after an edit',
+        cleanup: 'Sketch clean-up', export: '3D model download', edit: 'Edit a picture' };
+    const credStr = (n) => `${n} credit${n === 1 ? '' : 's'}`;
     const store = {
         get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } },
         set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} },
@@ -1873,9 +1920,10 @@ input[type="range"] {
         pill.classList.toggle('hidden', !u);
         if (!u) return;
         updateOwnerUi();
-        pill.textContent = u.unlimited ? 'Unlimited · owner' : `${u.credits} render${u.credits === 1 ? '' : 's'} left`;
+        pill.textContent = u.unlimited ? 'Unlimited · owner' : `${credStr(u.credits)} left`;
+        pill.title = 'What each task costs';
         pill.classList.toggle('low', !u.unlimited && u.credits <= 2);
-        document.getElementById('credit-label').textContent = `${u.credits} free render${u.credits === 1 ? '' : 's'} left`;
+        document.getElementById('credit-label').textContent = `${credStr(u.credits)} left`;
         document.getElementById('credit-fill').style.width = Math.max(0, Math.min(100, (u.credits / acct.free) * 100)) + '%';
         document.getElementById('btn-signout').classList.remove('hidden');
     }
@@ -1924,7 +1972,7 @@ input[type="range"] {
             showCredits();
         } catch (_) {}
     }
-    const PAGE_VERSION = '3.8';
+    const PAGE_VERSION = '4.0';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -1932,9 +1980,10 @@ input[type="range"] {
             const r = await rawFetch(`${serverBase()}/api/config`);
             const j = await r.json();
             acct.requireInvite = !!j.require_invite; acct.free = j.free_renders || 10;
-            // v3.8: say plainly when this page and the server are different versions
+            if (j.costs) Object.assign(acct.costs, j.costs);
+            // v3.9: say plainly when this page and the server are different versions
             if (j.version !== PAGE_VERSION) {
-                const msg = `Version mismatch: this page is v${PAGE_VERSION}, the server is v${j.version || 'older than 3.8'}. ` +
+                const msg = `Version mismatch: this page is v${PAGE_VERSION}, the server is v${j.version || 'older than 3.9'}. ` +
                     (j.version && j.version > PAGE_VERSION ? 'Upload the new index.html to GitHub, then press Ctrl+Shift+R.' : 'Copy the new server files into your project folder and restart start_server.bat.');
                 updateStatus(msg, '#c0503f'); setTimeout(() => toast(msg), 800);
             }
@@ -2018,7 +2067,7 @@ input[type="range"] {
     }
 
     // ---------------- Handlers ----------------
-    // v3.8: PDF / DXF / DWG go to the server first and come back as a clean plan picture
+    // v3.9: PDF / DXF / DWG go to the server first and come back as a clean plan picture
     async function importPlanFile(file) {
         const baseUrl = API_BASE_URL || 'http://localhost:5000';
         updateStatus(`Reading ${file.name}…`, '#c89b4c');
@@ -2050,7 +2099,10 @@ input[type="range"] {
         document.getElementById('img-opacity').value = 0.5;
         document.getElementById('image-controls').classList.remove('hidden');
         document.getElementById('upload-container').classList.add('hidden');
-        if (meta && meta.px_per_m) {                       // DXF / DWG: exact scale from the file
+        if (meta && meta.sketch) {                         // v4.0: the cleaned sketch, drawn at a known scale
+            state.image.scale = PIXELS_PER_METER / meta.px_per_m;
+            state.scale.calibrated = true;
+        } else if (meta && meta.px_per_m) {                       // DXF / DWG: exact scale from the file
             state.image.scale = PIXELS_PER_METER / meta.px_per_m;
             state.scale.calibrated = true;
             updateStatus(`Scale read from the drawing (${meta.units})`, '#2f9e5b');
@@ -2138,7 +2190,7 @@ input[type="range"] {
 
     document.getElementById('cam-height').addEventListener('input', (e) => state.camera.height = parseFloat(e.target.value));
     document.getElementById('cam-fov').addEventListener('input', (e) => { state.camera.fov = parseInt(e.target.value); syncLens(); });
-    // v3.8 lens presets: horizontal FOV of a full-frame (36 mm wide) lens
+    // v3.9 lens presets: horizontal FOV of a full-frame (36 mm wide) lens
     const LENS = { 16: 97, 24: 74, 35: 54, 50: 40 };
     function syncLens() {
         document.querySelectorAll('#lens-row button').forEach((b) => b.classList.toggle('on', Math.abs(LENS[b.dataset.mm] - state.camera.fov) <= 1));
@@ -2196,7 +2248,7 @@ input[type="range"] {
         if (e.target.id === 'modal') document.getElementById('modal').style.display = 'none';
     });
 
-    // v3.8: regular users never see technical errors (404s, model names, "Failed to fetch"); the owner does
+    // v3.9: regular users never see technical errors (404s, model names, "Failed to fetch"); the owner does
     const TECH_RE = /(\b[45]\d\d\b|NOT_FOUND|Traceback|JSON|Unexpected token|undefined|Exception|Error:|models\/|gemini|https?:|\.py\b|errno|stack)/i;
     function plainMsg(m) {
         if (!m || (typeof ownerView === 'function' && ownerView())) return m;
@@ -2225,7 +2277,7 @@ input[type="range"] {
      reuse:I('<path d="M4 4v5h5M20 20v-5h-5"/><path d="M20 9a8 8 0 0 0-14.6-4.6M4 15a8 8 0 0 0 14.6 4.6"/>'),del:I('<path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/>'),cube:I('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),plus:I('<path d="M12 5v14M5 12h14"/>')};
     state.collections=['Living rooms','Kitchens'];
     function toast(m){m=plainMsg(m);const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2200)}
-    // v3.8: downloads never leave the page. Files from the server (another origin) are
+    // v3.9: downloads never leave the page. Files from the server (another origin) are
     // fetched as a blob first -- a plain link would just open the picture and lose your work.
     async function dl(url,name){
         const save=(href)=>{const a=document.createElement('a');a.href=href;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
@@ -2241,6 +2293,7 @@ input[type="range"] {
         let h=`<div class="msg bot"><div class="bubble">Hi! Set up your <b>plan</b> and <b>camera</b> with the icons on the right, describe the room, and I’ll render it. Every image gets a ⋯ menu for likes, collections, downloads and edits.</div></div>`;
         [...state.generations].reverse().forEach(g=>{
             const i=state.generations.indexOf(g);
+            if(g.kind==='note'){h+=`<div class="msg bot" data-i="${i}"><div class="bubble note"><i class="ic">${g.icon||'?'}</i><span>${escapeHtml(g.text)}${g.buttons&&g.buttons.length?`<span class="nb">${g.buttons.map(b=>`<button class="btn btn-small" data-act="note" data-v="${b.v}">${escapeHtml(b.label)}</button>`).join('')}</span>`:''}</span></div></div>`;return}
             if(g.kind==='labels')h+=`<div class="msg user" data-i="${i}"><div class="bubble edit-in" data-act="relabel" title="Edit these labels"><span>${escapeHtml(g.prompt)}<small>Labels · ${g.time} · click to edit again</small></span></div></div>`;
             else if(g.kind==='edit')h+=`<div class="msg user" data-i="${i}"><div class="bubble edit-in" data-act="reopen" title="Open in the editor"><img src="${g.thumb}"><span>${escapeHtml(g.prompt)}<small>Edit · ${g.time} · click to edit again</small></span></div></div>`;
             else h+=`<div class="msg user"><div class="bubble">${escapeHtml(g.prompt||'(no prompt)')}<small>${g.resolution} · ${g.time}</small>${g.refs&&g.refs.length?`<div class="rt">${g.refs.map(s=>`<img src="${s}">`).join('')}</div>`:''}</div></div>`;
@@ -2250,9 +2303,9 @@ input[type="range"] {
               ${g.variants&&g.variants.length>1?`<div class="opts">${g.variants.map((u,k)=>`<button class="${k===g.variant?'on':''}" data-act="pick" data-k="${k}" title="Use option ${k+1}"><img src="${u}" style="aspect-ratio:${aspect(g.resolution)}"><span>${k+1}</span></button>`).join('')}<small>Two takes of the same room — pick the one that got it right. The 3D model and edits use the one you pick.</small></div>`:''}
               ${g.collections&&g.collections.length?`<div class="tags">${g.collections.map(c=>`<span class="tag">${escapeHtml(c)}</span>`).join('')}</div>`:''}
               <button class="opt" data-act="menu" title="Options">${ICONS.dots}</button>
-              <div class="bar"><button class="icon-btn ${g.liked?'on':''}" data-act="like" title="Like">${g.liked?ICONS.likeOn:ICONS.like}</button><button class="icon-btn" data-act="download" title="Download">${ICONS.download}</button><button class="icon-btn" data-act="coll" title="Add to collection">${ICONS.collection}</button>${g.variants&&g.variants.length>1?`<button class="icon-btn" data-act="other" title="Show the other option (free)">${ICONS.reuse}</button><span class="alt-n">${g.variant+1}/${g.variants.length}</span>`:''}${g.payloadId&&g.finalUrl&&!g.buildOnly?`<button class="icon-btn" data-act="glb" title="Download this room as a 3D model with its textures (.glb + maps) · uses 2 renders">${ICONS.cube}</button>`:''}<span class="sp"></span><span class="mt">${g.label||g.resolution}${g.took?' · '+fmtTime(g.took):''}</span></div></div>${g.glbMsg||g.glbUrl?`<div class="glb-row">${g.glbMsg?escapeHtml(plainMsg(g.glbMsg)):''}${g.glbUrl&&!g.glbMsg?`3D model ready · ${g.zipUrl?`<a href="${g.zipUrl}" target="_blank" rel="noopener" download>download model + textures (.zip)</a> · `:''}<a href="${g.glbUrl}" target="_blank" rel="noopener" download>.glb only</a>`:''}</div>`:''}${ownerView()?juryHtml(g)+texHtml(g):''}${qHtml(g)}</div>`;
+              <div class="bar"><button class="icon-btn ${g.liked?'on':''}" data-act="like" title="Like">${g.liked?ICONS.likeOn:ICONS.like}</button><button class="icon-btn" data-act="download" title="Download">${ICONS.download}</button><button class="icon-btn" data-act="coll" title="Add to collection">${ICONS.collection}</button>${g.variants&&g.variants.length>1?`<button class="icon-btn" data-act="other" title="Show the other option (free)">${ICONS.reuse}</button><span class="alt-n">${g.variant+1}/${g.variants.length}</span>`:''}${g.payloadId&&g.finalUrl&&!g.buildOnly?`<button class="icon-btn" data-act="glb" title="Download this room as a 3D model with its textures (.glb + maps)">${ICONS.cube}</button>`:''}<span class="sp"></span><span class="mt">${g.label||g.resolution}${g.took?' · '+fmtTime(g.took):''}</span></div></div>${g.glbMsg||g.glbUrl?`<div class="glb-row">${g.glbMsg?escapeHtml(plainMsg(g.glbMsg)):''}${g.glbUrl&&!g.glbMsg?`3D model ready · ${g.zipUrl?`<a href="${g.zipUrl}" target="_blank" rel="noopener" download>download model + textures (.zip)</a> · `:''}<a href="${g.glbUrl}" target="_blank" rel="noopener" download>.glb only</a>`:''}</div>`:''}${ownerView()?juryHtml(g)+texHtml(g):''}${qHtml(g)}</div>`;
         });
-        // v3.8: do not yank the chat to the bottom on every update -- the user may be looking at an older image
+        // v3.9: do not yank the chat to the bottom on every update -- the user may be looking at an older image
         const keep=list.scrollTop,atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<90;
         list.innerHTML=h;
         list.scrollTop=(atBottom||renderGenerations.stick)?list.scrollHeight:keep;
@@ -2263,7 +2316,7 @@ input[type="range"] {
     function pendTick(g){return fmtTime(Math.floor((Date.now()-(g.t0||Date.now()))/5000)*5)}
     setInterval(()=>{document.querySelectorAll('#chat-list .msg[data-i]').forEach(m=>{const g=state.generations[+m.dataset.i],t=m.querySelector('.pend-time');if(g&&g.pending&&t){const v=pendTick(g);if(t.textContent!==v)t.textContent=v}})},1000);
     // Quick questions: shown under the loading card until answered or timed out.
-    // v3.8: the questions stay in the chat (? card) -- answer or change them any time. An answer
+    // v3.9: the questions stay in the chat (? card) -- answer or change them any time. An answer
     // reaches the running render while it is still at that step, otherwise it is saved for the next ones.
     function qHtml(g){
         if(!g.questions||!g.questions.length)return '';
@@ -2284,14 +2337,14 @@ input[type="range"] {
         if(!g.labelMilestone)return piHtml(g);
         return piHtml(g)+`<div class="bubble mile"><i class="ic">✓</i><span>Plan read — ${g.labelMilestone} object${g.labelMilestone===1?'':'s'} labelled<small>Check them now; the render carries on meanwhile.</small></span><button class="btn btn-small" data-act="labels-open">Review</button></div>`;
     }
-    // v3.8: each loading card shows its own progress (two renders can run at once)
+    // v3.9: each loading card shows its own progress (two renders can run at once)
     function updatePending(){document.querySelectorAll('#chat-list .msg[data-i]').forEach(m=>{const g=state.generations[+m.dataset.i],t=m.querySelector('.pend-text');if(g&&g.pending&&t){const v=plainMsg(g.status||'Working…');if(t.textContent!==v)t.textContent=v}})}
     const menu=document.getElementById('menu');
     function openMenu(btn,i,sub){
         const g=state.generations[i],r=btn.getBoundingClientRect();
         let h='';
         if(sub){h=`<div class="lbl">Add to collection</div>`+state.collections.map(c=>`<button data-act="addc" data-c="${escapeHtml(c)}">${ICONS.collection} ${escapeHtml(c)}${(g.collections||[]).includes(c)?' ✓':''}</button>`).join('')+`<button data-act="newc">${ICONS.plus} New collection…</button>`}
-        else h=`<button data-act="like">${g.liked?ICONS.likeOn:ICONS.like} ${g.liked?'Unlike':'Like'}</button><button data-act="coll">${ICONS.collection} Add to collection</button><button data-act="download" ${g.finalUrl?'':'disabled'}>${ICONS.download} Download image</button><button data-act="edit">${ICONS.edit} Edit with this image</button>${g.labelRoot&&g.labelModel?`<button data-act="relabel">${ICONS.plus} Edit labels</button>`:''}<button data-act="reuse">${ICONS.reuse} Reuse prompt</button><button data-act="glb">${ICONS.cube} Download 3D model (.glb) · 2 renders</button><hr><button class="dng" data-act="del">${ICONS.del} Delete</button>`;
+        else h=`<button data-act="like">${g.liked?ICONS.likeOn:ICONS.like} ${g.liked?'Unlike':'Like'}</button><button data-act="coll">${ICONS.collection} Add to collection</button><button data-act="download" ${g.finalUrl?'':'disabled'}>${ICONS.download} Download image</button><button data-act="edit">${ICONS.edit} Edit with this image</button>${g.labelRoot&&g.labelModel?`<button data-act="relabel">${ICONS.plus} Edit labels</button>`:''}<button data-act="reuse">${ICONS.reuse} Reuse prompt</button><button data-act="glb">${ICONS.cube} Download 3D model · ${credStr(acct.costs.export)}</button><hr><button class="dng" data-act="del">${ICONS.del} Delete</button>`;
         menu.innerHTML=h;menu.dataset.i=i;menu.classList.remove('hidden');
         menu.style.top=Math.min(r.bottom+6,innerHeight-menu.offsetHeight-10)+'px';menu.style.left=Math.min(r.left,innerWidth-230)+'px';
     }
@@ -2302,6 +2355,8 @@ input[type="range"] {
         if(a==='coll')return openMenu(el,i,true);
         menu.classList.add('hidden');
         if(a==='labels-open'){setMode('labels');return}
+        if(a==='note'){if(g.onButton)g.onButton(el.dataset.v);return}
+        if(a==='answer'&&String(el.dataset.q).startsWith('auto_')){const q=(g.questions||[]).find(x=>x.id===el.dataset.q);if(q){q.answer=el.dataset.v;state.project.answers[q.id]=q.answer;q.used='next';autoAnswer(g,q);renderGenerations()}return}
         if(a==='answer'){const q=(g.questions||[]).find(x=>x.id===el.dataset.q);if(q){
             q.answer=el.dataset.v;state.project.answers[q.id]=q.answer;state.project.asked=true;
             const live=g.pending&&Date.now()<g.qUntil;q.used=live?'now':'next';renderGenerations();
@@ -2359,7 +2414,7 @@ input[type="range"] {
         viewportEl.style.cursor = c;
     });
     let hist = [], redoSt = [], lastSnap = null;
-    // v3.8: undo covers the plan's position / scale / measuring, the camera, crops
+    // v3.9: undo covers the plan's position / scale / measuring, the camera, crops
     // (each crop is a saved version of the plan picture) and label edits.
     const labelState = () => (state.labels ? labelPayload(state.labels.items) : null);
     const snap = () => JSON.stringify({ i: [state.image.x, state.image.y, state.image.scale, state.image.rotation, state.image.opacity], c: [state.camera.x, state.camera.y, state.camera.height, state.camera.fov, state.camera.rotation],
@@ -2388,14 +2443,18 @@ input[type="range"] {
         if (!state.image.element) return;
         const cur = snap();
         if (lastSnap === null) { lastSnap = cur; return; }
-        if (cur !== lastSnap) { hist.push(lastSnap); if (hist.length > 100) hist.shift(); redoSt = []; lastSnap = cur; }
+        if (cur !== lastSnap) {
+            hist.push(lastSnap); if (hist.length > 100) hist.shift(); redoSt = []; lastSnap = cur;
+            try { maybeRerender(); } catch (_) { /* Auto not set up yet */ }
+        }
         updUR();
     }
-    // v3.8: remove the plan (Delete key on the selected plan, or the button) to start on another one
+    // v3.9: remove the plan (Delete key on the selected plan, or the button) to start on another one
     // without resetting everything. Ctrl+Z brings it back.
     let planBin = null;
     const PLAN_KEYS = ['element', 'file', 'width', 'height', 'importId', 'importMeta', 'importCrop', 'importSub', 'versions', 'ver',
-        'scale', 'x', 'y', 'rotation', 'opacity', 'traceId', 'traceSig', 'labelModel', 'labelItems', 'labelsSeen', 'snap', 'isLocked'];
+        'scale', 'x', 'y', 'rotation', 'opacity', 'traceId', 'traceSig', 'labelModel', 'labelItems', 'labelsSeen', 'snap', 'isLocked',
+        'fromSketch', 'sketchData', 'sketchRooms', 'sketchNorth'];
     function removePlan() {
         const f = state.image;
         if (!f.element) return;
@@ -2426,8 +2485,8 @@ input[type="range"] {
         const f = state.image;
         if (f.element && f.selected && !f.isLocked) { e.preventDefault(); removePlan(); }
     });
-    function doUndo() { if (!state.image.element && restorePlan()) { updUR(); return; } checkpoint(); if (!hist.length) return; redoSt.push(lastSnap); lastSnap = hist.pop(); applySnap(lastSnap); updUR(); }
-    function doRedo() { if (!redoSt.length) return; hist.push(lastSnap); lastSnap = redoSt.pop(); applySnap(lastSnap); updUR(); }
+    function doUndo() { if (sk && sk.on && skUndo()) return; if (!state.image.element && restorePlan()) { updUR(); return; } checkpoint(); if (!hist.length) return; redoSt.push(lastSnap); lastSnap = hist.pop(); applySnap(lastSnap); updUR(); }
+    function doRedo() { if (sk && sk.on && skRedo()) return; if (!redoSt.length) return; hist.push(lastSnap); lastSnap = redoSt.pop(); applySnap(lastSnap); updUR(); }
     function updUR() {
         document.querySelectorAll('.js-undo').forEach(b => b.disabled = !hist.length && !(planBin && !state.image.element));
         document.querySelectorAll('.js-redo').forEach(b => b.disabled = !redoSt.length);
@@ -2556,7 +2615,7 @@ input[type="range"] {
         announceLabels.t = setTimeout(() => E('lab-banner').classList.add('hidden'), 12000);
         updateStatus('Labels are ready — check them on the plan', '#c89b4c');
     }
-    // v3.8: the plan is read as soon as it is confirmed, so the labels and walls the AI found are on
+    // v3.9: the plan is read as soon as it is confirmed, so the labels and walls the AI found are on
     // the plan by the time the user has set the camera and written the prompt
     function startEarlyRead() {
         const f = state.floors[0];
@@ -2606,13 +2665,13 @@ input[type="range"] {
         if (ut.textContent !== utx) ut.textContent = utx;
         const lb = E('btn-lock-image');
         if (!im.isLocked && lb.textContent !== 'Confirm plan ✓') { lb.textContent = 'Confirm plan ✓'; lb.classList.remove('btn-primary'); }
-        E('dock-upload').classList.toggle('on', !im.element);
-        pl.classList.toggle('on', !!im.element && !im.isLocked);
+        E('dock-upload').classList.toggle('on', !im.element && !(sk && sk.on));
+        pl.classList.toggle('on', !!im.element && !im.isLocked && !(sk && sk.on));       // v4.0: the sketch panel replaces it while open
         ca.classList.toggle('on', !!(im.isLocked && cam.active) && !state.labels);
         E('dock-labels').classList.toggle('on', !!state.labels);
         positionLabels();
         syncModeBar();
-        // v3.8: tips only open from the ? on the rail
+        // v3.9: tips only open from the ? on the rail
         E('cam-floor-row') && E('cam-floor-row').classList.toggle('hidden', state.floors.filter((f) => f.element).length < 2);
         if (pl.classList.contains('on')) {
             const pos = worldToScreen(im.x, im.y), z = state.viewport.zoom, w = im.width * im.scale * z, h = im.height * im.scale * z;
@@ -2970,6 +3029,7 @@ input[type="range"] {
             gen.pending = false; gen.error = err.message; renderGenerations();
             updateStatus(`Error: ${err.message}`, '#c0503f');
         }
+        return gen;
     }
     E('ed-go').addEventListener('click', edGo);
     E('ed-prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); edGo(); } });
@@ -3014,7 +3074,7 @@ input[type="range"] {
     const floorMeters = (f) => (Math.max(f.width, f.height) * f.scale) / PIXELS_PER_METER;
 
     // Steps 1-3 for one floor. Skipped when that same image was already read.
-    // v3.8: one read per plan version, shared -- the early read started on "Confirm plan" and the
+    // v3.9: one read per plan version, shared -- the early read started on "Confirm plan" and the
     // render wait for the same job instead of reading twice
     function ensureTraced(f, idx, gen) {
         if (f.traceId && f.traceSig === floorSig(f)) return Promise.resolve();
@@ -3032,6 +3092,7 @@ input[type="range"] {
         fd.append('canvas_meters', floorMeters(f).toFixed(4));
         if (f.importId) fd.append('import_id', f.importSub || f.importId);
         if (f.importId && f.importCrop && !f.importSub) fd.append('import_crop', JSON.stringify(f.importCrop));
+        if (f.fromSketch && f.sketchData) fd.append('sketch', JSON.stringify(f.sketchData));     // v4.0: walls + assets straight in
         fd.append('user_id', currentUser.id || 'guest_user');
         const r = await fetch(`${BASE()}/trace`, { method: 'POST', body: fd });
         const j = await readReply(r, 'read plan');
@@ -3081,7 +3142,7 @@ input[type="range"] {
         return spec;
     }
 
-    // ---------------- v3.8: crop to one room ----------------
+    // ---------------- v3.9: crop to one room ----------------
     function openCrop(img, ppm, current) {
         return new Promise((resolve) => {
             const M = E('crop-modal'), cv = E('crop-canvas'), cx = cv.getContext('2d');
@@ -3187,7 +3248,7 @@ input[type="range"] {
         checkpoint();
         const keepScale = (orig.scale || f.scale), keepCal = state.scale.calibrated, keepMeta = f.importMeta, keepVersions = f.versions;
         const keepId = f.importId;
-        // v3.8: an imported PDF / DXF / DWG is re-drawn sharp for the cropped area (the overview picture
+        // v3.9: an imported PDF / DXF / DWG is re-drawn sharp for the cropped area (the overview picture
         // enlarged was blurry, with thick lines); if that fails the page keeps its own crop
         let img = res.img, factor = 1, sub = null;
         if (keepId) {
@@ -3216,7 +3277,7 @@ input[type="range"] {
     }
     E('btn-crop').addEventListener('click', cropCurrentPlan);
 
-    // v3.8 owner view: what the judges said, and the textures made for the 3D model
+    // v3.9 owner view: what the judges said, and the textures made for the 3D model
     function ownerView() { return !acct.requireInvite || !!(acct.user && acct.user.unlimited); }
     function juryHtml(g) {
         if (!g.jury || !g.jury.length) return '';
@@ -3261,6 +3322,7 @@ input[type="range"] {
                 user_id: currentUser.id || 'guest_user', camera: cameraSpec(f0), floors: floors.map((f, i) => floorSpec(f, f0, i))
             };
             if (opts.buildOnly) spec.build_only = true;
+            if (opts.charge) spec.charge = opts.charge;              // v4.0: 'rerender' after an edit
             spec.prompt_missing = pgMissing(spec.prompt);
             if (state.project.asked) spec.answers = state.project.answers;   // quick questions are asked once per plan
             state.project.asked = true;
@@ -3292,13 +3354,859 @@ input[type="range"] {
         if (!state.floors[0].element) return toast('Upload a floor plan first');
         startRender({ prompt: E('prompt-text').value || '', keepComposer: true, buildOnly: true, extra: { label: '3D build only', buildOnly: true } });
     });
+    // ================= v4.0 AUTO: scale -> plan read -> camera -> brief -> render =================
+    const autoState = { on: false, busy: false, runId: null, scaleLine: null, camera: null, prompt: null, sig: null, timer: null, left: 0, others: [], room: null };
+    const REDO_S = 10;
+    function postJson(path, body) { return fetch(`${BASE()}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    function chatNote(text, buttons, onButton, icon) {
+        const g = { kind: 'note', text, buttons: buttons || [], onButton, icon: icon || '?', time: '' };
+        state.generations.unshift(g); renderGenerations.stick = true; renderGenerations();
+        return g;
+    }
+    function dropNote(g) { const i = state.generations.indexOf(g); if (i >= 0) { state.generations.splice(i, 1); renderGenerations(); } }
+    function autoPill(text) {
+        const b = E('lab-banner');
+        if (!text) { b.classList.add('hidden'); b.classList.remove('reading'); return; }
+        clearTimeout(announceLabels.t);
+        b.classList.add('reading'); b.classList.remove('hidden');
+        E('lab-banner-text').innerHTML = '<span class="spin sm"></span> ' + escapeHtml(text);
+    }
+    function planBlob(f) {
+        return new Promise((ok) => { const c = document.createElement('canvas'); c.width = f.width; c.height = f.height;
+            const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(f.element, 0, 0); c.toBlob(ok, 'image/png'); });
+    }
+    function uToWorld(f0, u) {                                  // fraction of the square plan picture -> grid world
+        const m = Math.max(f0.width, f0.height), w = f0.width * f0.scale, h = f0.height * f0.scale;
+        const relX = (u[0] * m - (m - f0.width) / 2) / f0.width, relY = (u[1] * m - (m - f0.height) / 2) / f0.height;
+        return { x: f0.x - w / 2 + relX * w, y: f0.y - h / 2 + relY * h };
+    }
+    function applyAutoScale(f, res) {
+        f.scale = PIXELS_PER_METER / res.px_per_m;
+        state.scale.calibrated = true;
+        const L = res.line;
+        autoState.scaleLine = L ? { a: { x: L.p1[0] * f.width, y: L.p1[1] * f.height }, b: { x: L.p2[0] * f.width, y: L.p2[1] * f.height }, label: L.label } : null;
+        updateStatus(`Scale found: ${L ? L.label : ''}`, '#2f9e5b');
+        checkpoint();
+    }
+    function applyAutoCamera(f0, c) {
+        if (!state.camera.active) E('btn-add-camera').click();
+        const p = uToWorld(f0, c.u);
+        Object.assign(state.camera, { x: p.x, y: p.y, rotation: c.rotation, fov: Math.round(c.fov), height: c.height || 1.4, floor: 0 });
+        E('cam-height').value = state.camera.height; E('cam-fov').value = state.camera.fov; E('cam-angle').value = Math.round(state.camera.rotation);
+        if (typeof syncLens === 'function') syncLens();
+        updateCamReadout();
+        checkpoint();
+    }
+    function waitFor(test, ms) {
+        return new Promise((ok) => { const t0 = Date.now(); const iv = setInterval(() => { if (test() || (ms && Date.now() - t0 > ms)) { clearInterval(iv); ok(test()); } }, 400); });
+    }
+    function renderSig() {                       // what a re-render depends on: scale, camera, labels
+        const f = state.floors[0], c = state.camera;
+        return JSON.stringify([+f.scale.toFixed(6), Math.round(c.x), Math.round(c.y), Math.round(c.rotation), c.fov, c.height,
+            f.labelItems ? labelPayload(f.labelItems) : null]);
+    }
+    async function runAuto() {
+        const f = state.floors[0];
+        if (!f.element) { toast('Upload a floor plan first'); return; }
+        if (autoState.busy) return;
+        if (state.generations.filter((g) => g.pending).length >= MAX_RUNNING) { toast('Two renders are already running — start Auto when one finishes'); return; }
+        autoState.busy = true; E('btn-auto').classList.add('busy'); E('btn-auto').disabled = true;
+        const qs = [];
+        try {
+            const r0 = await fetch(`${BASE()}/auto/start`, { method: 'POST' });
+            const j0 = await readReply(r0, 'render');
+            if (!r0.ok) throw new Error(j0.error || 'Auto could not start');
+            autoState.runId = j0.auto_id;
+            // 1 scale (CAD files already carry it; a measured plan keeps the user's scale)
+            if (!state.scale.calibrated) {
+                autoPill('Auto: finding the scale…');
+                const fd = new FormData(); fd.append('auto_id', autoState.runId); fd.append('image', await planBlob(f), 'plan.png');
+                const rs = await fetch(`${BASE()}/auto/scale`, { method: 'POST', body: fd });
+                const sc = rs.ok ? await rs.json() : { found: false };
+                if (sc.found) {
+                    applyAutoScale(f, sc);
+                    if (sc.conf < 0.6) qs.push({ id: 'auto_scale', text: `Is the scale right? The red line on the plan reads ${sc.line.length_m} m.`,
+                        options: [{ value: 'ok', label: 'Looks right' }, { value: 'measure', label: 'I’ll measure one length' }] });
+                } else {
+                    autoPill('');
+                    const note = chatNote('No dimensions or sense of scale found — please enter one dimension. Click two points of a length you know on the plan, then type it.',
+                        [{ v: 'measure', label: 'Measure now' }, { v: 'stop', label: 'Stop Auto' }],
+                        (v) => { if (v === 'measure') { startPicking(); } else { autoState.stop = true; } });
+                    startPicking();
+                    await waitFor(() => state.scale.calibrated || autoState.stop);
+                    dropNote(note);
+                    if (autoState.stop) { autoState.stop = false; throw new Error('Auto stopped'); }
+                }
+            }
+            // 2 plan read (shared with the early read)
+            if (!f.isLocked) E('btn-lock-image').click();
+            autoPill('Auto: reading the plan…');
+            await ensureTraced(f, 0, null);
+            // 3 camera + brief, side by side
+            autoPill('Auto: placing the camera and writing the brief…');
+            const style = (E('prompt-text').value || '').trim();
+            const [rc, rp] = await Promise.all([
+                postJson('/auto/camera', { auto_id: autoState.runId, trace_id: f.traceId }),
+                postJson('/auto/prompt', { auto_id: autoState.runId, trace_id: f.traceId, style,
+                    labels: f.labelItems ? labelPayload(f.labelItems) : null, room_hints: f.sketchRooms || [] })]);
+            const cam = rc.ok ? await rc.json() : { ok: false }, pr = rp.ok ? await rp.json() : { prompt: style, confidence: 0 };
+            if (cam.ok) {
+                applyAutoCamera(f, cam);
+                autoState.others = cam.others || [];
+                if (cam.conf < 0.6) qs.push({ id: 'auto_cam', text: 'Is this a good view? The camera is on the plan.',
+                    options: [{ value: 'keep', label: 'Keep this view' }, ...autoState.others.slice(0, 2).map((o, k) => ({ value: 'v' + k, label: o.kind === 'entrance' ? 'From the entrance' : `Corner view ${k + 1}` })), { value: 'manual', label: 'I’ll place it' }] });
+            } else {
+                if (!state.camera.active) { E('btn-add-camera').click(); const p = uToWorld(f, [0.5, 0.5]); state.camera.x = p.x; state.camera.y = p.y; }
+                qs.push({ id: 'auto_cam', text: 'We could not find a clear spot for the camera — place it where you like.', options: [{ value: 'manual', label: 'Place the camera' }] });
+            }
+            autoState.prompt = pr.prompt || style;
+            autoState.room = pr;
+            if ((pr.confidence || 0) < 0.6 && pr.second_choice) qs.push({ id: 'auto_room', text: `Is this a ${pr.room_type} or a ${pr.second_choice}?`,
+                options: [{ value: pr.room_type, label: cap(pr.room_type) }, { value: pr.second_choice, label: cap(pr.second_choice) }] });
+            // 4 render (both takes) right away; the user keeps working meanwhile
+            autoPill('');
+            const gen = await startRender({ prompt: autoState.prompt, keepComposer: true, extra: { autoQs: qs.slice(0, 3), questions: qs.length ? qs.slice(0, 3) : undefined, qStart: Date.now(), qUntil: Date.now() } });
+            autoState.on = true; autoState.sig = renderSig();
+            if (gen && pr.room_type) toast(`Auto: ${pr.room_type} · camera placed · rendering both takes`);
+        } catch (e) {
+            autoPill('');
+            if (e.message !== 'Auto stopped') toast(plainMsg(e.message || 'Auto could not finish'));
+        } finally {
+            autoState.busy = false; E('btn-auto').classList.remove('busy'); E('btn-auto').disabled = false;
+        }
+    }
+    const cap = (t) => String(t || '').charAt(0).toUpperCase() + String(t || '').slice(1);
+    async function autoAnswer(g, q) {
+        const f = state.floors[0];
+        if (q.id === 'auto_scale' && q.answer === 'measure') { startPicking(); return; }
+        if (q.id === 'auto_cam') {
+            if (q.answer === 'manual') { state.camera.selected = true; toast('Drag the camera on the plan — a new render follows'); return; }
+            const k = q.answer.startsWith('v') ? +q.answer.slice(1) : -1;
+            if (k >= 0 && autoState.others[k]) applyAutoCamera(f, Object.assign({}, autoState.others[k], { fov: state.camera.fov, height: state.camera.height }));
+        }
+        if (q.id === 'auto_room' && autoState.runId && f.traceId) {
+            const r = await postJson('/auto/prompt', { auto_id: autoState.runId, trace_id: f.traceId, style: '', force_type: q.answer,
+                labels: f.labelItems ? labelPayload(f.labelItems) : null });
+            if (r.ok) { const pr = await r.json(); autoState.prompt = pr.prompt; autoState.sig = null; }
+        }
+        maybeRerender(true);
+    }
+    // any edit after an Auto render (scale, camera, labels) -> a new render after 10 s, with Cancel
+    function maybeRerender(force) {
+        if (!autoState.on || autoState.busy) return;
+        const sig = renderSig();
+        if (!force && sig === autoState.sig) return;
+        clearInterval(autoState.timer);
+        autoState.left = REDO_S;
+        E('rerender-text').textContent = `Re-rendering in ${autoState.left} s · ${credStr(acct.costs.rerender)}`;
+        E('rerender-chip').classList.remove('hidden');
+        autoState.timer = setInterval(() => {
+            autoState.left -= 1;
+            if (autoState.left > 0) { E('rerender-text').textContent = `Re-rendering in ${autoState.left} s · ${credStr(acct.costs.rerender)}`; return; }
+            doRerender();
+        }, 1000);
+    }
+    function doRerender() {
+        clearInterval(autoState.timer); E('rerender-chip').classList.add('hidden');
+        if (state.generations.filter((g) => g.pending).length >= MAX_RUNNING) { toast('Two renders are running — the new one starts when you press Now'); E('rerender-chip').classList.remove('hidden'); E('rerender-text').textContent = 'Waiting for a free slot'; return; }
+        autoState.sig = renderSig();
+        startRender({ prompt: autoState.prompt || '', keepComposer: true, charge: 'rerender' });
+    }
+    E('rerender-now').addEventListener('click', doRerender);
+    E('rerender-cancel').addEventListener('click', () => { clearInterval(autoState.timer); E('rerender-chip').classList.add('hidden'); autoState.sig = renderSig(); });
+    E('btn-auto').addEventListener('click', runAuto);
+    function syncAutoBtn() { E('btn-auto').title = `Auto: finds the scale, places the camera, writes the brief and renders · ${credStr(acct.costs.auto)}`; }
+    syncAutoBtn(); setTimeout(syncAutoBtn, 2500);
+    // ================= v4.0 SKETCH MODE =================
+    // Brush + Eraser (+ undo) on the grid, clip-art assets with real sizes, and "Clean up", which turns
+    // the sketch into a neat plan spawned next to it. The sketch itself stays exactly as drawn.
+    const SK_M = PIXELS_PER_METER;                               // world px per metre
+    // key = genarch_asset_rules key (one-to-one with the Blender library); cls = the plan-read class
+    const SK_ASSETS = [
+        { key: 'door', name: 'Door', kind: 'door', w: 0.90, d: 0.23, group: 'Openings' },
+        { key: 'door_toilet', name: 'Toilet door', kind: 'door', w: 0.75, d: 0.23, group: 'Openings' },
+        { key: 'window', name: 'Window', kind: 'window', w: 1.20, d: 0.23, group: 'Openings' },
+        { key: 'ventilator', name: 'Ventilator', kind: 'ventilator', w: 0.60, d: 0.23, group: 'Openings' },
+        { key: 'bed', name: 'Queen bed', cls: 'bed', w: 1.60, d: 2.10, group: 'Bedroom' },
+        { key: 'bed_single', rule: 'bed', name: 'Single bed', cls: 'bed', w: 0.95, d: 2.00, group: 'Bedroom' },
+        { key: 'bedside_table', name: 'Bedside table', cls: 'bedside_table', w: 0.50, d: 0.40, group: 'Bedroom' },
+        { key: 'wardrobe', name: 'Wardrobe', cls: 'closet', w: 1.80, d: 0.60, group: 'Bedroom' },
+        { key: 'dresser', name: 'Dresser', cls: 'table', w: 1.00, d: 0.45, group: 'Bedroom' },
+        { key: 'study_desk', name: 'Study desk', cls: 'table', w: 1.20, d: 0.60, group: 'Bedroom' },
+        { key: 'sofa', name: 'Sofa', cls: 'sofa', w: 2.10, d: 0.90, group: 'Living' },
+        { key: 'armchair', name: 'Armchair', cls: 'chair', w: 0.85, d: 0.85, group: 'Living' },
+        { key: 'coffee_table', name: 'Coffee table', cls: 'table', w: 1.10, d: 0.60, group: 'Living' },
+        { key: 'tv_unit', name: 'TV unit', cls: 'cabinet', w: 1.80, d: 0.45, group: 'Living' },
+        { key: 'bookshelf', name: 'Bookshelf', cls: 'cabinet', w: 0.90, d: 0.35, group: 'Living' },
+        { key: 'dining_table', name: 'Dining table', cls: 'table', w: 1.50, d: 0.90, group: 'Living' },
+        { key: 'chair', name: 'Chair', cls: 'chair', w: 0.45, d: 0.50, group: 'Living' },
+        { key: 'rug', name: 'Rug', cls: 'rug', w: 2.00, d: 1.40, group: 'Living' },
+        { key: 'planter', name: 'Plant', cls: 'object', w: 0.45, d: 0.45, group: 'Living' },
+        { key: 'kitchen_counter', name: 'Kitchen counter', cls: 'counter', w: 2.40, d: 0.60, group: 'Kitchen & bath' },
+        { key: 'fridge', name: 'Fridge', cls: 'appliance', w: 0.70, d: 0.70, group: 'Kitchen & bath' },
+        { key: 'wc_floor', name: 'WC', cls: 'toilet', w: 0.40, d: 0.70, group: 'Kitchen & bath' },
+        { key: 'basin_wall', name: 'Wash basin', cls: 'sink', w: 0.55, d: 0.45, group: 'Kitchen & bath' },
+        { key: 'shower_area', name: 'Shower', cls: 'shower', w: 0.90, d: 0.90, group: 'Kitchen & bath' },
+        { key: 'bathtub', name: 'Bathtub', cls: 'bathtub', w: 0.75, d: 1.70, group: 'Kitchen & bath' },
+    ];
+    const SK_BY = Object.fromEntries(SK_ASSETS.map((a) => [a.key, a]));
+    const SK_OPEN = (a) => !!SK_BY[a.key] && !!SK_BY[a.key].kind;
+    // CLEAN-UP RULES (GENARCH_RULES v4.0, S-rules)
+    const SKR = { SMALL_M: 0.6, RDP_M: 0.08, MIN_SEG_M: 0.25, SNAP_DEG: 12, ANG_TOL_DEG: 3, OFFSET_M: 0.25, GAP_M: 0.30,
+        GRID_M: 0.05, JOIN_M: 0.35, CLOSE_M: 0.5, FLAG_M: 1.5, EXT_T: 0.23, INT_T: 0.115, SNAP_WALL_M: 0.6, PPM: 100, MARGIN_M: 0.6 };
+    var sk = { on: false, tool: 'brush', strokes: [], assets: [], hist: [], redo: [], cur: null, sel: null, drag: null,
+        space: false, flags: [], seq: 1, busy: false };
+    const skSave = () => JSON.stringify({ s: sk.strokes, a: sk.assets });
+    function skPush() { sk.hist.push(skSave()); if (sk.hist.length > 120) sk.hist.shift(); sk.redo = []; skSync(); }
+    function skLoad(s) { const o = JSON.parse(s); sk.strokes = o.s; sk.assets = o.a; sk.sel = null; skSync(); }
+    function skUndo() { if (!sk.hist.length) return false; sk.redo.push(skSave()); skLoad(sk.hist.pop()); return true; }
+    function skRedo() { if (!sk.redo.length) return false; sk.hist.push(skSave()); skLoad(sk.redo.pop()); return true; }
+    function skSync() {
+        const u = E('sk-undo'), r = E('sk-redo');
+        if (u) u.disabled = !sk.hist.length;
+        if (r) r.disabled = !sk.redo.length;
+        document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === sk.tool));
+        const c = E('sk-clean');
+        if (c) { c.disabled = sk.busy || !sk.strokes.length; c.textContent = sk.busy ? 'Cleaning up…' : `Clean up · ${credStr(acct.costs.cleanup)}`; }
+    }
+    function skOpen(on) {
+        sk.on = on === undefined ? !sk.on : !!on;
+        E('dock-sketch').classList.toggle('on', sk.on);
+        E('mb-sketch').classList.toggle('on', sk.on);
+        if (!sk.on) sk.sel = null;
+        if (sk.on) updateStatus('Sketch: draw the walls · drag furniture and doors from the panel', '#c89b4c');
+        skSync();
+        try { updateDock(); } catch (_) {}
+    }
+
+    // ---------- the pencil: width from pressure (pen) or speed (mouse), a textured grain ----------
+    function skHash(a, b) { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+    function drawPencil(c, pts, toS, zoom, seed, col) {
+        if (pts.length < 2) return;
+        c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col || '#2b2f3a';
+        // main pass: runs of similar width
+        let i = 0;
+        while (i < pts.length - 1) {
+            const w = Math.max(0.6, Math.round(pts[i].w * zoom * 2) / 2);
+            c.globalAlpha = 0.82; c.lineWidth = w; c.beginPath();
+            let p = toS(pts[i]); c.moveTo(p.x, p.y);
+            let j = i + 1;
+            for (; j < pts.length; j++) {
+                p = toS(pts[j]); c.lineTo(p.x, p.y);
+                if (Math.max(0.6, Math.round(pts[j].w * zoom * 2) / 2) !== w) break;
+            }
+            c.stroke();
+            i = Math.min(j, pts.length - 1);
+            if (j >= pts.length) break;
+        }
+        // grain: two faint, slightly offset passes (fixed per stroke, so nothing shimmers)
+        for (let k = 0; k < 2; k++) {
+            c.globalAlpha = 0.16; c.lineWidth = 0.8; c.beginPath();
+            pts.forEach((q, n) => {
+                const p = toS(q), o = (q.w * zoom) * 0.45;
+                const ox = (skHash(seed + k, n) - 0.5) * 2 * o, oy = (skHash(n, seed - k) - 0.5) * 2 * o;
+                n ? c.lineTo(p.x + ox, p.y + oy) : c.moveTo(p.x + ox, p.y + oy);
+            });
+            c.stroke();
+        }
+        c.restore();
+    }
+
+    // ---------- clip-art (local metres, centred, the FRONT faces +y = down the screen at rot 0) ----------
+    function skArt(c, key, w, d, u) {          // u = px per metre on this canvas
+        const W = w * u, D = d * u, x0 = -W / 2, y0 = -D / 2;
+        const R = (x, y, ww, hh, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, ww, hh, r || 0); else c.rect(x, y, ww, hh); c.stroke(); };
+        const L = (pts) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+        const O = (x, y, rx, ry) => { c.beginPath(); c.ellipse(x, y, Math.max(rx, 0.5), Math.max(ry || rx, 0.5), 0, 0, Math.PI * 2); c.stroke(); };
+        const k = SK_BY[key] || {};
+        if (k.kind === 'door') {
+            L([[x0, 0], [x0, W]]);                                       // leaf, opened into the front side
+            c.beginPath(); c.arc(x0, 0, W, 0, Math.PI / 2); c.stroke();   // swing
+            L([[x0, y0], [x0, -y0]]); L([[-x0, y0], [-x0, -y0]]);         // jambs
+            return;
+        }
+        if (k.kind === 'window') { R(x0, y0, W, D); L([[x0, -D / 6], [-x0, -D / 6]]); L([[x0, D / 6], [-x0, D / 6]]); return; }
+        if (k.kind === 'ventilator') { R(x0, y0, W, D); L([[x0, 0], [-x0, 0]]); L([[x0 + W * 0.25, y0], [x0 + W * 0.25, -y0]]); L([[-x0 - W * 0.25, y0], [-x0 - W * 0.25, -y0]]); return; }
+        switch (key) {
+            case 'bed': case 'bed_single': {
+                R(x0, y0, W, D, 0.04 * u);
+                const n = key === 'bed' ? 2 : 1, pw = (W - 0.12 * u * (n + 1)) / n;
+                for (let i = 0; i < n; i++) R(x0 + 0.12 * u + i * (pw + 0.12 * u), y0 + 0.08 * u, pw, 0.32 * u, 0.06 * u);
+                L([[x0, y0 + 0.62 * u], [-x0, y0 + 0.62 * u]]); L([[x0, y0 + 0.62 * u], [x0 + 0.35 * u, y0 + 0.9 * u]]); break;
+            }
+            case 'bedside_table': R(x0, y0, W, D, 0.03 * u); O(0, 0, Math.min(W, D) * 0.25); break;
+            case 'wardrobe': R(x0, y0, W, D); L([[0, y0], [0, -y0]]); L([[x0, y0 + D * 0.5], [-x0, y0 + D * 0.5]]); L([[-0.06 * u, -y0 - 0.06 * u], [-0.06 * u, -y0 - 0.16 * u]]); L([[0.06 * u, -y0 - 0.06 * u], [0.06 * u, -y0 - 0.16 * u]]); break;
+            case 'sofa': case 'armchair': {
+                R(x0, y0, W, D, 0.08 * u);
+                const a = Math.min(0.18 * u, W * 0.15), b = D * 0.25;
+                R(x0 + a, y0 + b, W - 2 * a, D - b - 0.05 * u, 0.04 * u);
+                const n = key === 'sofa' ? 3 : 1;
+                for (let i = 1; i < n; i++) L([[x0 + a + (W - 2 * a) * i / n, y0 + b], [x0 + a + (W - 2 * a) * i / n, -y0 - 0.05 * u]]);
+                break;
+            }
+            case 'chair': R(x0, y0 + D * 0.18, W, D * 0.82, 0.04 * u); L([[x0, y0 + D * 0.08], [-x0, y0 + D * 0.08]]); break;
+            case 'coffee_table': case 'dresser': case 'study_desk': R(x0, y0, W, D, 0.04 * u); if (key === 'dresser') L([[x0 + 0.1 * u, y0 + 0.05 * u], [-x0 - 0.1 * u, y0 + 0.05 * u]]); if (key === 'study_desk') O(0, -y0 + 0.28 * u, 0.2 * u); break;
+            case 'dining_table': {
+                R(x0, y0, W, D, 0.06 * u);
+                const cw = 0.42 * u, n = Math.max(1, Math.floor(W / (0.6 * u)));
+                for (let i = 0; i < n; i++) { const cx = x0 + W * (i + 0.5) / n - cw / 2; R(cx, y0 - 0.48 * u, cw, 0.4 * u, 0.04 * u); R(cx, -y0 + 0.08 * u, cw, 0.4 * u, 0.04 * u); }
+                break;
+            }
+            case 'tv_unit': R(x0, y0, W, D); L([[x0 + W * 0.15, y0 + 0.06 * u], [-x0 - W * 0.15, y0 + 0.06 * u]]); break;
+            case 'bookshelf': R(x0, y0, W, D); for (let i = 1; i < 3; i++) L([[x0 + W * i / 3, y0], [x0 + W * i / 3, -y0]]); break;
+            case 'rug': R(x0, y0, W, D); for (let x = x0; x <= -x0 + 0.1; x += 0.15 * u) { L([[x, y0], [x, y0 - 0.06 * u]]); L([[x, -y0], [x, -y0 + 0.06 * u]]); } break;
+            case 'planter': O(0, 0, W / 2); for (let a = 0; a < 5; a++) { const t = a * Math.PI * 2 / 5; O(Math.cos(t) * W * 0.22, Math.sin(t) * W * 0.22, W * 0.12, W * 0.08); } break;
+            case 'kitchen_counter': R(x0, y0, W, D); R(x0 + W * 0.12, y0 + D * 0.2, W * 0.28, D * 0.55, 0.04 * u); for (const [px, py] of [[0.62, 0.32], [0.82, 0.32], [0.62, 0.68], [0.82, 0.68]]) O(x0 + W * px, y0 + D * py, Math.min(W, D) * 0.11); break;
+            case 'fridge': R(x0, y0, W, D); L([[x0, -y0 - D * 0.12], [-x0, -y0 - D * 0.12]]); L([[x0, y0], [-x0, -y0 - D * 0.12]]); break;
+            case 'wc_floor': R(x0, y0, W, D * 0.28, 0.03 * u); O(0, y0 + D * 0.62, W * 0.4, D * 0.33); break;
+            case 'basin_wall': R(x0, y0, W, D * 0.2); O(0, y0 + D * 0.55, W * 0.4, D * 0.38); break;
+            case 'shower_area': R(x0, y0, W, D); L([[x0, y0], [-x0, -y0]]); L([[-x0, y0], [x0, -y0]]); O(0, 0, 0.05 * u); break;
+            case 'bathtub': R(x0, y0, W, D, 0.12 * u); R(x0 + 0.07 * u, y0 + 0.07 * u, W - 0.14 * u, D - 0.14 * u, 0.2 * u); O(0, y0 + 0.2 * u, 0.03 * u); break;
+            default: R(x0, y0, W, D);
+        }
+    }
+    // the asset as placed on the grid (world px)
+    const skSize = (a) => ({ w: a.w * SK_M, d: a.d * SK_M });
+    function skLocal(a, wx, wy) { const r = -a.rot * Math.PI / 180, dx = wx - a.x, dy = wy - a.y; return { x: dx * Math.cos(r) - dy * Math.sin(r), y: dx * Math.sin(r) + dy * Math.cos(r) }; }
+    function skWorld(a, lx, ly) { const r = a.rot * Math.PI / 180; return { x: a.x + lx * Math.cos(r) - ly * Math.sin(r), y: a.y + lx * Math.sin(r) + ly * Math.cos(r) }; }
+    function skHandles(a) {
+        const { w, d } = skSize(a), z = state.viewport.zoom, off = 22 / z;
+        const hs = [{ t: 'w+', ...skWorld(a, w / 2, 0) }, { t: 'w-', ...skWorld(a, -w / 2, 0) }];
+        if (!SK_OPEN(a)) hs.push({ t: 'd+', ...skWorld(a, 0, d / 2) }, { t: 'd-', ...skWorld(a, 0, -d / 2) }, { t: 'rot', ...skWorld(a, 0, -d / 2 - off) });
+        return hs;
+    }
+    function skHitAsset(wx, wy) {
+        const tol = 6 / state.viewport.zoom;
+        for (let i = sk.assets.length - 1; i >= 0; i--) {
+            const a = sk.assets[i], l = skLocal(a, wx, wy), { w, d } = skSize(a);
+            if (Math.abs(l.x) <= w / 2 + tol && Math.abs(l.y) <= Math.max(d, 0.3 * SK_M) / 2 + tol) return a;
+        }
+        return null;
+    }
+
+    function drawSketch() {
+        if (!sk || (!sk.strokes.length && !sk.assets.length && !sk.cur)) return;
+        const z = state.viewport.zoom, toS = (p) => worldToScreen(p.x, p.y);
+        sk.strokes.forEach((s) => drawPencil(ctx, s.pts, toS, z, s.id));
+        if (sk.cur) drawPencil(ctx, sk.cur.pts, toS, z, sk.cur.id);
+        sk.assets.forEach((a) => {
+            const p = worldToScreen(a.x, a.y);
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a.rot * Math.PI / 180);
+            ctx.strokeStyle = '#2b2f3a'; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+            if (SK_OPEN(a)) { ctx.fillStyle = 'rgba(255,255,255,.9)'; const { w, d } = skSize(a); ctx.fillRect(-w * z / 2, -d * z / 2, w * z, d * z); }
+            skArt(ctx, a.key, a.w, a.d, SK_M * z);
+            ctx.restore();
+            if (sk.on && sk.sel === a) {
+                const { w, d } = skSize(a);
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a.rot * Math.PI / 180);
+                ctx.setLineDash([4, 3]); ctx.strokeStyle = '#c0503f'; ctx.lineWidth = 1;
+                ctx.strokeRect(-w * z / 2 - 3, -Math.max(d, 0.3 * SK_M) * z / 2 - 3, w * z + 6, Math.max(d, 0.3 * SK_M) * z + 6);
+                ctx.restore();
+                ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c0503f'; ctx.lineWidth = 1.5;
+                skHandles(a).forEach((h) => { const q = worldToScreen(h.x, h.y); ctx.beginPath(); ctx.arc(q.x, q.y, h.t === 'rot' ? 5.5 : 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+                ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center';
+                const lab = worldToScreen(a.x, a.y + Math.max(d, 0.3 * SK_M) / 2 + 14 / z);
+                ctx.fillText(`${(SK_BY[a.key] || {}).name || a.key} · ${a.w.toFixed(2)}${SK_OPEN(a) ? '' : ' × ' + a.d.toFixed(2)} m`, lab.x, lab.y);
+                ctx.restore();
+            }
+        });
+        sk.flags.forEach((f) => {                                    // gaps the clean-up left open
+            const p = worldToScreen(f.x, f.y);
+            ctx.save(); ctx.strokeStyle = '#d23b2a'; ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(9, 0.25 * SK_M * z), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        });
+        if (sk.on && sk.tool === 'eraser' && state.mouse && state.mouse.x > -999 && !sk.drag) {
+            ctx.save(); ctx.strokeStyle = 'rgba(60,60,70,.55)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(mouseLast.x, mouseLast.y, 11, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        }
+    }
+
+    // ---------- pointer input (runs before the grid's own mouse handlers) ----------
+    let skOwn = false;
+    const skWidth = (e, last) => {
+        const z = state.viewport.zoom;
+        let w;
+        if (e.pointerType === 'pen' && e.pressure > 0) w = 1.2 + e.pressure * 4.2;            // pressure
+        else if (last) {                                                                      // speed: fast = thin
+            const dt = Math.max(1, e.timeStamp - last.t), v = Math.hypot(e.clientX - last.sx, e.clientY - last.sy) / dt;
+            w = Math.max(1.4, Math.min(4.6, 4.6 - v * 2.4));
+            w = last.ws * 0.65 + w * 0.35;
+        } else w = 3.2;
+        return { screen: w, world: w / z };
+    };
+    function skEraseAt(wx, wy) {
+        const r = 11 / state.viewport.zoom;
+        let changed = false;
+        const out = [];
+        sk.strokes.forEach((s) => {
+            let run = [];
+            const runs = [];
+            const segHit = (p, q) => {                         // the eraser also cuts a line it passes over between two points
+                const dx = q.x - p.x, dy = q.y - p.y, L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((wx - p.x) * dx + (wy - p.y) * dy) / L2));
+                return Math.hypot(p.x + t * dx - wx, p.y + t * dy - wy) <= r;
+            };
+            s.pts.forEach((p) => {
+                if (Math.hypot(p.x - wx, p.y - wy) <= r) { changed = true; if (run.length) runs.push(run); run = []; return; }
+                if (run.length && segHit(run[run.length - 1], p)) { changed = true; runs.push(run); run = []; }
+                run.push(p);
+            });
+            if (run.length) runs.push(run);
+            if (runs.length === 1 && runs[0].length === s.pts.length) { out.push(s); return; }
+            runs.filter((q) => q.length >= 2).forEach((q) => out.push({ id: sk.seq++, pts: q }));
+        });
+        if (changed) sk.strokes = out;
+        const a = skHitAsset(wx, wy);
+        if (a) { sk.assets = sk.assets.filter((q) => q !== a); if (sk.sel === a) sk.sel = null; changed = true; }
+        return changed;
+    }
+    viewportEl.addEventListener('pointerdown', (e) => {
+        skOwn = false;
+        if (!sk.on || e.button !== 0 || sk.space || state.align || state.scale.picking || (state.labels && state.labels.adding)) return;
+        const w = screenToWorld(e.clientX, e.clientY);
+        // the selected asset's handles first, then any asset, then the tool
+        if (sk.sel) {
+            const h = skHandles(sk.sel).find((q) => { const s = worldToScreen(q.x, q.y); return Math.hypot(s.x - e.clientX, s.y - e.clientY) < 9; });
+            if (h) { skPush(); sk.drag = { kind: h.t, a: sk.sel }; skOwn = true; e.preventDefault(); return; }
+        }
+        const hit = skHitAsset(w.x, w.y);
+        if (hit && sk.tool !== 'eraser') {
+            skPush(); sk.sel = hit; sk.drag = { kind: 'move', a: hit, gx: w.x - hit.x, gy: w.y - hit.y };
+            skOwn = true; e.preventDefault(); return;
+        }
+        sk.sel = null;
+        if (sk.tool === 'eraser') { skPush(); if (!skEraseAt(w.x, w.y)) sk.hist.pop(); sk.drag = { kind: 'erase', any: false }; skSync(); }
+        else {
+            const wd = skWidth(e, null);
+            sk.cur = { id: sk.seq++, pts: [{ x: w.x, y: w.y, w: wd.world }], last: { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen } };
+        }
+        skOwn = true; e.preventDefault();
+    });
+    window.addEventListener('pointermove', (e) => {
+        if (!sk.on) return;
+        const w = screenToWorld(e.clientX, e.clientY);
+        if (sk.cur) {
+            const L = sk.cur.last;
+            if (Math.hypot(e.clientX - L.sx, e.clientY - L.sy) < 1.6) return;
+            const wd = skWidth(e, L);
+            sk.cur.pts.push({ x: w.x, y: w.y, w: wd.world });
+            sk.cur.last = { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen };
+            return;
+        }
+        const D = sk.drag;
+        if (!D) return;
+        if (D.kind === 'erase') { if (skEraseAt(w.x, w.y)) D.any = true; return; }
+        const a = D.a;
+        if (D.kind === 'move') { a.x = w.x - D.gx; a.y = w.y - D.gy; if (SK_OPEN(a)) skSnapOpening(a, e.shiftKey); return; }
+        if (D.kind === 'rot') {
+            let ang = Math.atan2(w.y - a.y, w.x - a.x) * 180 / Math.PI + 90;             // handle sits on the back side
+            if (!e.shiftKey) ang = Math.round(ang / 90) * 90;                              // 90° steps, Shift = free
+            a.rot = ((ang % 360) + 360) % 360; return;
+        }
+        const l = skLocal(a, w.x, w.y);
+        if (D.kind === 'w+' || D.kind === 'w-') a.w = Math.max(0.3, Math.round(Math.abs(l.x) * 2 / SK_M * 20) / 20);
+        if (D.kind === 'd+' || D.kind === 'd-') a.d = Math.max(0.2, Math.round(Math.abs(l.y) * 2 / SK_M * 20) / 20);
+    });
+    window.addEventListener('pointerup', () => {
+        if (sk.cur) {
+            const s = sk.cur; sk.cur = null;
+            if (s.pts.length >= 2) { skPush(); sk.strokes.push({ id: s.id, pts: s.pts }); }
+            sk.flags = [];
+        } else if (sk.drag) {
+            if (sk.drag.kind === 'erase' && !sk.drag.any && sk.hist.length && sk.hist[sk.hist.length - 1] === skSave()) sk.hist.pop();
+            sk.drag = null;
+        }
+        skSync();
+    });
+    // the grid's own handlers leave the press alone when the sketch took it
+    viewportEl.addEventListener('mousedown', (e) => { if (skOwn) { e.stopImmediatePropagation(); dragMode = null; } }, true);
+    viewportEl.addEventListener('mousemove', () => { if (sk.on && !dragMode && !sk.space) viewportEl.style.cursor = sk.drag && sk.drag.kind === 'move' ? 'move' : (sk.tool === 'eraser' ? 'none' : 'crosshair'); });
+    window.addEventListener('keydown', (e) => {
+        if (!sk.on || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+        if (e.code === 'Space') { sk.space = true; viewportEl.style.cursor = 'grab'; e.preventDefault(); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === 'b') { sk.tool = 'brush'; skSync(); }
+        else if (k === 'e') { sk.tool = 'eraser'; skSync(); }
+        else if (sk.sel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); e.stopImmediatePropagation(); skPush(); sk.assets = sk.assets.filter((q) => q !== sk.sel); sk.sel = null; skSync(); }
+        else if (sk.sel && k === 'r') { skPush(); sk.sel.rot = ((sk.sel.rot + (e.shiftKey ? -90 : 90)) % 360 + 360) % 360; if (SK_OPEN(sk.sel)) skSnapOpening(sk.sel, false); }
+        else if (e.key === 'Escape') { if (sk.sel) sk.sel = null; else skOpen(false); }
+    }, true);
+    window.addEventListener('keyup', (e) => { if (e.code === 'Space') sk.space = false; });
+
+    // doors / windows / ventilators sit on the nearest wall line (sketch strokes, or the cleaned walls)
+    function skSnapOpening(a, free) {
+        let best = null;
+        const lim = SKR.SNAP_WALL_M * SK_M;
+        sk.strokes.forEach((s) => {
+            for (let i = 0; i < s.pts.length - 1; i++) {
+                const p = s.pts[i], q = s.pts[i + 1], dx = q.x - p.x, dy = q.y - p.y, L2 = dx * dx + dy * dy;
+                if (L2 < 1) continue;
+                const t = Math.max(0, Math.min(1, ((a.x - p.x) * dx + (a.y - p.y) * dy) / L2)), x = p.x + t * dx, y = p.y + t * dy, dd = Math.hypot(a.x - x, a.y - y);
+                if (dd < lim && (!best || dd < best.d)) best = { d: dd, x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI };
+            }
+        });
+        if (!best) return false;
+        a.x = best.x; a.y = best.y;
+        let ang = free ? best.ang : Math.round(best.ang / 90) * 90;
+        if (!free && Math.abs(((best.ang % 45) + 45) % 45) < 1e-6) ang = best.ang;
+        // keep the swing side the user had (a door opening into the room stays that way)
+        const cur = ((a.rot % 360) + 360) % 360, opts = [ang, ang + 180].map((v) => ((v % 360) + 360) % 360);
+        a.rot = opts.sort((u, v) => Math.min(Math.abs(u - cur), 360 - Math.abs(u - cur)) - Math.min(Math.abs(v - cur), 360 - Math.abs(v - cur)))[0];
+        return true;
+    }
+    function skAddAsset(key, wx, wy) {
+        const t = SK_BY[key];
+        if (!t) return;
+        skPush();
+        const a = { id: 'a' + (sk.seq++), key, x: wx, y: wy, w: t.w, d: t.d, rot: 0 };
+        sk.assets.push(a);
+        if (t.kind) skSnapOpening(a, false);
+        sk.sel = a;
+        if (!sk.on) skOpen(true);
+    }
+    viewportEl.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('text/sk-asset')) e.preventDefault(); });
+    viewportEl.addEventListener('drop', (e) => {
+        const key = e.dataTransfer && e.dataTransfer.getData('text/sk-asset');
+        if (!key) return;
+        e.preventDefault();
+        const w = screenToWorld(e.clientX, e.clientY);
+        skAddAsset(key, w.x, w.y);
+    });
+
+    // ---------- CLEAN UP ----------
+    const skM = (p) => ({ x: p.x / SK_M, y: p.y / SK_M });
+    function skBBox(pts) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; pts.forEach((p) => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }); return { x0, y0, x1, y1 }; }
+    function skRDP(pts, eps) {
+        if (pts.length < 3) return pts.slice();
+        const a = pts[0], b = pts[pts.length - 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1e-9;
+        let im = 0, dm = 0;
+        for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((pts[i].x - a.x) * dy - (pts[i].y - a.y) * dx) / L; if (d > dm) { dm = d; im = i; } }
+        if (dm <= eps) return [a, b];
+        return skRDP(pts.slice(0, im + 1), eps).slice(0, -1).concat(skRDP(pts.slice(im), eps));
+    }
+    // a) cluster strokes into centrelines  b) snap to grid + 0/45/90  c) join corners, close / flag gaps  d) thickness
+    function skCleanWalls(strokes, openings) {
+        const segs = [];
+        strokes.forEach((s) => {
+            const p = skRDP(s.pts.map(skM), SKR.RDP_M);
+            for (let i = 0; i < p.length - 1; i++) {
+                const a = p[i], b = p[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y);
+                if (L < SKR.MIN_SEG_M) continue;
+                let ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 180) % 180;
+                const snapTo = [0, 45, 90, 135, 180].find((t) => Math.abs(ang - t) <= SKR.SNAP_DEG);
+                if (snapTo !== undefined) ang = snapTo % 180;
+                segs.push({ ang, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, L, a, b });
+            }
+        });
+        // a) clusters: same angle, close parallel offset, overlapping or nearly touching along the line
+        const dirOf = (ang) => ({ x: Math.cos(ang * Math.PI / 180), y: Math.sin(ang * Math.PI / 180) });
+        let cl = segs.sort((u, v) => v.L - u.L).map((s) => {
+            const d = dirOf(s.ang), n = { x: -d.y, y: d.x }, ta = s.a.x * d.x + s.a.y * d.y, tb = s.b.x * d.x + s.b.y * d.y;
+            return { ang: s.ang, off: s.mid.x * n.x + s.mid.y * n.y, t0: Math.min(ta, tb), t1: Math.max(ta, tb), wsum: s.L };
+        });
+        const angDiff = (p, q) => { const d = Math.abs(p - q) % 180; return Math.min(d, 180 - d); };
+        for (let pass = 0; pass < 4; pass++) {
+            let merged = false;
+            const out = [];
+            cl.forEach((c) => {
+                const m = out.find((o) => angDiff(o.ang, c.ang) <= SKR.ANG_TOL_DEG && Math.abs(o.off - c.off) <= SKR.OFFSET_M
+                    && c.t0 <= o.t1 + SKR.GAP_M && c.t1 >= o.t0 - SKR.GAP_M);
+                if (m) {
+                    const W = m.wsum + c.wsum;
+                    m.off = (m.off * m.wsum + c.off * c.wsum) / W; m.t0 = Math.min(m.t0, c.t0); m.t1 = Math.max(m.t1, c.t1); m.wsum = W; merged = true;
+                } else out.push(Object.assign({}, c));
+            });
+            cl = out;
+            if (!merged) break;
+        }
+        // b) grid
+        const g = (v) => Math.round(v / SKR.GRID_M) * SKR.GRID_M;
+        let walls = cl.map((c) => {
+            const d = dirOf(c.ang), n = { x: -d.y, y: d.x };
+            const axis = c.ang % 90 === 0;
+            const off = axis ? g(c.off) : c.off, t0 = axis ? g(c.t0) : c.t0, t1 = axis ? g(c.t1) : c.t1;
+            const P = (t) => ({ x: n.x * off + d.x * t, y: n.y * off + d.y * t });
+            return { a: P(t0), b: P(t1) };
+        }).filter((w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) >= SKR.MIN_SEG_M);
+        // c) collinear pieces: close small gaps (or any gap a door / window sits in); flag the rest
+        const flags = [];
+        const coveredByOpening = (p) => openings.some((o) => Math.hypot(o.x - p.x, o.y - p.y) <= Math.max(o.w / 2, 0.3) + 0.1);
+        for (let changed = true; changed;) {
+            changed = false;
+            outer: for (let i = 0; i < walls.length; i++) for (let j = i + 1; j < walls.length; j++) {
+                const A = walls[i], B = walls[j], da = Math.atan2(A.b.y - A.a.y, A.b.x - A.a.x), db = Math.atan2(B.b.y - B.a.y, B.b.x - B.a.x);
+                if (angDiff(da * 180 / Math.PI, db * 180 / Math.PI) > 1) continue;
+                const d = { x: Math.cos(da), y: Math.sin(da) }, n = { x: -d.y, y: d.x };
+                if (Math.abs((A.a.x - B.a.x) * n.x + (A.a.y - B.a.y) * n.y) > 0.06) continue;
+                const t = (p) => p.x * d.x + p.y * d.y;
+                const ia = [t(A.a), t(A.b)].sort((u, v) => u - v), ib = [t(B.a), t(B.b)].sort((u, v) => u - v);
+                const gap = Math.max(ib[0] - ia[1], ia[0] - ib[1]);
+                if (gap > SKR.FLAG_M) continue;
+                const mid = gap > 0 ? (ib[0] > ia[1] ? (ia[1] + ib[0]) / 2 : (ib[1] + ia[0]) / 2) : 0;
+                const off = A.a.x * n.x + A.a.y * n.y, P = (tt) => ({ x: n.x * off + d.x * tt, y: n.y * off + d.y * tt });
+                if (gap <= SKR.CLOSE_M || coveredByOpening(P(mid))) {
+                    walls[i] = { a: P(Math.min(ia[0], ib[0])), b: P(Math.max(ia[1], ib[1])) };
+                    walls.splice(j, 1); changed = true; break outer;
+                }
+            }
+        }
+        // corners and T-junctions: an end near another wall line runs to the crossing
+        const cross = (A, B) => {
+            const r = { x: A.b.x - A.a.x, y: A.b.y - A.a.y }, s = { x: B.b.x - B.a.x, y: B.b.y - B.a.y }, den = r.x * s.y - r.y * s.x;
+            if (Math.abs(den) < 1e-9) return null;
+            const u = ((B.a.x - A.a.x) * s.y - (B.a.y - A.a.y) * s.x) / den, v = ((B.a.x - A.a.x) * r.y - (B.a.y - A.a.y) * r.x) / den;
+            return { x: A.a.x + u * r.x, y: A.a.y + u * r.y, u, v, LA: Math.hypot(r.x, r.y), LB: Math.hypot(s.x, s.y) };
+        };
+        const J = SKR.JOIN_M;
+        walls.forEach((A, i) => ['a', 'b'].forEach((end) => {
+            let best = null;
+            walls.forEach((B, j) => {
+                if (i === j) return;
+                const X = cross(A, B);
+                if (!X) return;
+                const dEnd = Math.hypot(X.x - A[end].x, X.y - A[end].y);
+                const onB = X.v >= -J / X.LB && X.v <= 1 + J / X.LB;
+                if (dEnd <= J && onB && (!best || dEnd < best.d)) best = { d: dEnd, X, B };
+            });
+            if (best) {
+                A[end] = { x: best.X.x, y: best.X.y };
+                const B = best.B;                                    // a corner: the other wall reaches the crossing too
+                ['a', 'b'].forEach((e2) => { if (Math.hypot(B[e2].x - best.X.x, B[e2].y - best.X.y) <= J) B[e2] = { x: best.X.x, y: best.X.y }; });
+            }
+        }));
+        // open ends that join nothing
+        const joined = (p, self) => walls.some((B) => B !== self && (Math.hypot(B.a.x - p.x, B.a.y - p.y) < 0.02 || Math.hypot(B.b.x - p.x, B.b.y - p.y) < 0.02
+            || (() => { const dx = B.b.x - B.a.x, dy = B.b.y - B.a.y, L2 = dx * dx + dy * dy, t = ((p.x - B.a.x) * dx + (p.y - B.a.y) * dy) / L2; return t > 0 && t < 1 && Math.hypot(B.a.x + t * dx - p.x, B.a.y + t * dy - p.y) < 0.02; })()));
+        walls.forEach((A) => ['a', 'b'].forEach((e2) => {
+            const p = A[e2];
+            if (!joined(p, A) && walls.some((B) => B !== A && Math.min(Math.hypot(B.a.x - p.x, B.a.y - p.y), Math.hypot(B.b.x - p.x, B.b.y - p.y)) < SKR.FLAG_M)
+                && !flags.some((f) => Math.hypot(f.x - p.x, f.y - p.y) < 0.5)) flags.push(p);
+        }));
+        // d) thickness: outside walls 230 mm, inside 115 mm (outside = reachable from the edge of the sheet)
+        const bb = skBBox(walls.flatMap((w) => [w.a, w.b])), R = 0.05, pad = 1.0;
+        const gw = Math.ceil((bb.x1 - bb.x0 + 2 * pad) / R), gh = Math.ceil((bb.y1 - bb.y0 + 2 * pad) / R);
+        const cv = document.createElement('canvas'); cv.width = gw; cv.height = gh;
+        const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, gw, gh); c.strokeStyle = '#000'; c.lineWidth = 3; c.lineCap = 'square';
+        const G = (p) => ({ x: (p.x - bb.x0 + pad) / R, y: (p.y - bb.y0 + pad) / R });
+        walls.forEach((w) => { const a = G(w.a), b = G(w.b); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); });
+        const px = c.getImageData(0, 0, gw, gh).data, outside = new Uint8Array(gw * gh), q = [0];
+        outside[0] = 1;
+        while (q.length) {
+            const k = q.pop(), x = k % gw, y = (k - x) / gw;
+            for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+                if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+                const kk = ny * gw + nx;
+                if (outside[kk] || px[kk * 4] < 128) continue;
+                outside[kk] = 1; q.push(kk);
+            }
+        }
+        walls.forEach((w) => {
+            const L = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y), d = { x: (w.b.x - w.a.x) / L, y: (w.b.y - w.a.y) / L }, n = { x: -d.y, y: d.x };
+            let ext = 0;
+            for (let fi = 1; fi <= 4; fi++) for (const sgn of [-1, 1]) {
+                const f = fi / 5, p = G({ x: w.a.x + d.x * L * f + n.x * sgn * 0.3, y: w.a.y + d.y * L * f + n.y * sgn * 0.3 }), x = Math.round(p.x), y = Math.round(p.y);
+                if (x >= 0 && y >= 0 && x < gw && y < gh && outside[y * gw + x]) ext++;
+            }
+            w.t = ext >= 2 ? SKR.EXT_T : SKR.INT_T;
+            w.ext = ext >= 2;
+        });
+        return { walls, flags };
+    }
+    function skSketchPng(bb, ppm) {
+        const W = Math.max(64, Math.round((bb.x1 - bb.x0) * ppm)), H = Math.max(64, Math.round((bb.y1 - bb.y0) * ppm));
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+        const toS = (p) => ({ x: (p.x / SK_M - bb.x0) * ppm, y: (p.y / SK_M - bb.y0) * ppm });
+        sk.strokes.forEach((s) => drawPencil(c, s.pts, toS, ppm / SK_M * 1.3, s.id, '#000'));
+        return new Promise((res) => cv.toBlob((b) => res({ blob: b, W, H }), 'image/png'));
+    }
+    async function skCleanUp() {
+        if (sk.busy) return;
+        if (!sk.strokes.length) { toast('Draw the walls first'); return; }
+        const f0 = state.floors[0];
+        if (f0.element && !f0.fromSketch) { chatNote('This plan already has an uploaded floor plan. Remove it first (the bin in the Plan panel), then Clean up the sketch.', [], null, '✎'); return; }
+        if (state.floorIdx !== 0) setFloor(0);
+        sk.busy = true; skSync(); sk.flags = [];
+        try {
+            // e) the handwriting (small strokes) is read with one reasoning call; the clean-up itself is charged here
+            const all = sk.strokes.flatMap((s) => s.pts.map(skM)), bb = skBBox(all);
+            bb.x0 -= 0.5; bb.y0 -= 0.5; bb.x1 += 0.5; bb.y1 += 0.5;
+            const small = sk.strokes.filter((s) => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < SKR.SMALL_M; });
+            const fd = new FormData();
+            if (small.length) { const pg = await skSketchPng(bb, Math.min(80, 1800 / Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0))); fd.append('image', pg.blob, 'sketch.png'); }
+            const r = await fetch(`${BASE()}/sketch/cleanup`, { method: 'POST', body: fd });
+            const rd = await readReply(r, 'clean up');
+            if (!r.ok) throw new Error(rd.error || 'Clean up did not run');
+            refreshMe();
+            const toW = (u) => ({ x: bb.x0 + u[0] * (bb.x1 - bb.x0), y: bb.y0 + u[1] * (bb.y1 - bb.y0) });
+            const texts = (rd.texts || []).map((t) => Object.assign({}, t, t.box ? { b: { x0: toW([t.box[0], t.box[1]]).x, y0: toW([t.box[0], t.box[1]]).y, x1: toW([t.box[2], t.box[3]]).x, y1: toW([t.box[2], t.box[3]]).y } } : {}));
+            const inText = (s) => { const b = skBBox(s.pts.map(skM)); return texts.some((t) => t.b && t.kind !== 'note' && b.x0 >= t.b.x0 - 0.15 && b.x1 <= t.b.x1 + 0.15 && b.y0 >= t.b.y0 - 0.15 && b.y1 <= t.b.y1 + 0.15); };
+            const wallStrokes = sk.strokes.filter((s) => !small.includes(s) && !inText(s));
+            const opens = sk.assets.filter(SK_OPEN).map((a) => ({ ...skM(a), w: a.w, a }));
+            const { walls, flags } = skCleanWalls(wallStrokes, opens);
+            if (!walls.length) throw new Error('No walls found in the sketch — draw them as longer lines');
+            // a written dimension overrides the grid scale (the sizes of dropped assets stay real)
+            const len = (w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
+            const factors = texts.filter((t) => t.kind === 'dimension' && t.value_m > 0).map((t) => {
+                const c = t.b ? { x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 } : null;
+                const s0 = t.start && toW(t.start), s1 = t.end && toW(t.end);
+                const dir = s0 && s1 ? Math.atan2(s1.y - s0.y, s1.x - s0.x) : null;
+                let best = null;
+                if (c) walls.forEach((w) => {
+                    const m = { x: (w.a.x + w.b.x) / 2, y: (w.a.y + w.b.y) / 2 }, dd = Math.hypot(m.x - c.x, m.y - c.y);
+                    const wa = Math.atan2(w.b.y - w.a.y, w.b.x - w.a.x);
+                    const okDir = dir === null || Math.abs(Math.sin(wa - dir)) < 0.35;
+                    if (okDir && dd < 1.5 && (!best || dd < best.d)) best = { d: dd, L: len(w) };
+                });
+                const L = best ? best.L : (s0 && s1 ? Math.hypot(s1.x - s0.x, s1.y - s0.y) : 0);
+                return L > 0.2 ? t.value_m / L : null;
+            }).filter((k) => k && k > 0.2 && k < 5).sort((u, v) => u - v);
+            const k = factors.length ? factors[Math.floor(factors.length / 2)] : 1;
+            const o = { x: bb.x0, y: bb.y0 }, S = (p) => ({ x: o.x + (p.x - o.x) * k, y: o.y + (p.y - o.y) * k });
+            walls.forEach((w) => { w.a = S(w.a); w.b = S(w.b); });
+            // openings onto the cleaned walls; furniture at its spot (scaled position, real size)
+            const onWall = (p) => {
+                let best = null;
+                walls.forEach((w) => {
+                    const dx = w.b.x - w.a.x, dy = w.b.y - w.a.y, L2 = dx * dx + dy * dy, t = Math.max(0, Math.min(1, ((p.x - w.a.x) * dx + (p.y - w.a.y) * dy) / L2));
+                    const x = w.a.x + t * dx, y = w.a.y + t * dy, dd = Math.hypot(p.x - x, p.y - y);
+                    if (!best || dd < best.d) best = { d: dd, x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI, t: w.t };
+                });
+                return best && best.d <= SKR.SNAP_WALL_M * Math.max(1, k) ? best : null;
+            };
+            const openings = [], furniture = [];
+            sk.assets.forEach((a) => {
+                const t = SK_BY[a.key], p = S(skM(a));
+                if (t.kind) {
+                    const w = onWall(p);
+                    if (!w) return;
+                    const flip = Math.cos((a.rot - w.ang) * Math.PI / 180) < 0;
+                    openings.push({ kind: t.kind, key: a.key, x: w.x, y: w.y, w: a.w, ang: w.ang + (flip ? 180 : 0), t: w.t });
+                } else furniture.push({ key: a.key, rule: t.rule || a.key, name: t.name, cls: t.cls, x: p.x, y: p.y, w: a.w, d: a.d, rot: a.rot });
+            });
+            const rooms = texts.filter((t) => t.kind === 'room' && t.b && t.text).map((t) => ({ text: t.text, ...S({ x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 }) }));
+            // the neat plan picture
+            const pb = skBBox(walls.flatMap((w) => [w.a, w.b]).concat(furniture.map((q) => ({ x: q.x, y: q.y }))));
+            pb.x0 -= SKR.MARGIN_M; pb.y0 -= SKR.MARGIN_M; pb.x1 += SKR.MARGIN_M; pb.y1 += SKR.MARGIN_M;
+            const P = SKR.PPM, W = Math.round((pb.x1 - pb.x0) * P), H = Math.round((pb.y1 - pb.y0) * P);
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+            const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+            const X = (p) => ({ x: (p.x - pb.x0) * P, y: (p.y - pb.y0) * P });
+            c.fillStyle = '#1d1f25';
+            walls.forEach((w) => {
+                const a = X(w.a), b = X(w.b), L = Math.hypot(b.x - a.x, b.y - a.y), d = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, h = w.t * P / 2;
+                c.beginPath();
+                [[-h, h], [L + h, h], [L + h, -h], [-h, -h]].forEach(([s, nn], i) => { const x = a.x + d.x * s - d.y * nn, y = a.y + d.y * s + d.x * nn; i ? c.lineTo(x, y) : c.moveTo(x, y); });
+                c.closePath(); c.fill();
+            });
+            const toPx = (p) => [+(X(p).x).toFixed(1), +(X(p).y).toFixed(1)];
+            openings.forEach((q) => {
+                const p = X(q);
+                c.save(); c.translate(p.x, p.y); c.rotate(q.ang * Math.PI / 180);
+                c.fillStyle = '#fff'; c.fillRect(-q.w * P / 2, -q.t * P / 2 - 1, q.w * P, q.t * P + 2);
+                c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.t, P); c.restore();
+            });
+            furniture.forEach((q) => { const p = X(q); c.save(); c.translate(p.x, p.y); c.rotate(q.rot * Math.PI / 180); c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.d, P); c.restore(); });
+            c.fillStyle = '#6b6f7a'; c.font = `600 ${Math.round(0.22 * P)}px Inter, system-ui, sans-serif`; c.textAlign = 'center';
+            rooms.forEach((rr) => { const p = X(rr); c.fillText(rr.text.toUpperCase(), p.x, p.y); });
+            const sketchData = { plan_w: W, plan_h: H, px_per_m: P,
+                walls: walls.map((w) => ({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) })),
+                openings: openings.map((q) => ({ kind: q.kind, c: toPx(q), w: +(q.w * P).toFixed(1), ang: +q.ang.toFixed(2), t: +(q.t * P).toFixed(1) })),
+                furniture: furniture.map((q) => ({ key: q.rule, name: q.name, cls: q.cls, c: toPx(q), w: +(q.w * P).toFixed(1), d: +(q.d * P).toFixed(1), rot: q.rot })),
+                rooms: rooms.map((rr) => ({ text: rr.text, c: toPx(rr) })), north_deg: rd.north_deg };
+            // spawn it next to the sketch (1 m to the right); the sketch is left as drawn
+            const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+            const file = new File([blob], `sketch_${Date.now()}.png`, { type: 'image/png' });
+            const img = new Image();
+            await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(blob); });
+            if (state.labels) setMode('plan');
+            const f = state.floors[0];
+            planLoaded(img, file, { px_per_m: P, sketch: true, units: 'sketch' });
+            const sb = skBBox(sk.strokes.flatMap((s) => s.pts).concat(sk.assets.map((a) => ({ x: a.x, y: a.y }))));
+            f.scale = SK_M / P; f.rotation = 0; f.isLocked = false;
+            f.x = sb.x1 + 1 * SK_M + W * f.scale / 2; f.y = (sb.y0 + sb.y1) / 2;
+            Object.assign(f, { fromSketch: true, sketchData, sketchRooms: rooms.map((rr) => rr.text), sketchNorth: rd.north_deg,
+                traceId: null, traceSig: null, labelModel: null, labelItems: null, labelsSeen: false, walls: null });
+            // flags back on the sketch (in its own coordinates)
+            sk.flags = flags.map((p) => ({ x: p.x * SK_M, y: p.y * SK_M }));
+            lastSnap = null; checkpoint();
+            const bits = [`${walls.length} wall${walls.length > 1 ? 's' : ''}`];
+            if (openings.length) bits.push(`${openings.length} opening${openings.length > 1 ? 's' : ''}`);
+            if (furniture.length) bits.push(`${furniture.length} item${furniture.length > 1 ? 's' : ''}`);
+            if (k !== 1) bits.push(`scaled to your written size (×${k.toFixed(2)})`);
+            if (rooms.length) bits.push('rooms: ' + rooms.map((rr) => rr.text).join(', '));
+            updateStatus('Clean plan ready on the right — confirm it, or keep sketching and clean up again', '#2f9e5b');
+            chatNote(`Clean plan ready · ${bits.join(' · ')}.` + (flags.length ? ` ${flags.length} open gap${flags.length > 1 ? 's are' : ' is'} ringed in red on your sketch — close ${flags.length > 1 ? 'them' : 'it'} and clean up again, or keep it open.` : ''), [], null, '✎');
+            // bring the sketch and the clean plan into view, clear of the chat and the sketch panel
+            const zv = state.viewport, L0 = 480, R0 = innerWidth - 330, T0 = 100, B0 = innerHeight - 50;
+            const wx0 = sb.x0, wx1 = f.x + W * f.scale / 2, wy0 = Math.min(sb.y0, f.y - H * f.scale / 2), wy1 = Math.max(sb.y1, f.y + H * f.scale / 2);
+            zv.zoom = Math.max(zv.minZoom, Math.min(zv.zoom, (R0 - L0) / (wx1 - wx0), (B0 - T0) / (wy1 - wy0)));
+            zv.x = (L0 + R0) / 2 - ((wx0 + wx1) / 2) * zv.zoom; zv.y = (T0 + B0) / 2 - ((wy0 + wy1) / 2) * zv.zoom;
+        } catch (err) {
+            toast(err.message || 'Clean up did not run');
+        } finally { sk.busy = false; skSync(); }
+    }
+
+    // ---------- the panel ----------
+    (function buildSketchPanel() {
+        const list = E('sk-assets');
+        let grp = '';
+        SK_ASSETS.forEach((t) => {
+            if (t.group !== grp) { grp = t.group; const h = document.createElement('div'); h.className = 'sk-grp'; h.textContent = grp; list.appendChild(h); }
+            const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+            const c = cv.getContext('2d'), u = 44 / Math.max(t.w, t.kind ? 0.6 : t.d, 0.6);
+            c.translate(32, 32); c.strokeStyle = '#2b2f3a'; c.lineWidth = 1.4; c.lineCap = 'round';
+            skArt(c, t.key, t.w, t.kind ? 0.23 : t.d, u);
+            const b = document.createElement('button');
+            b.className = 'sk-asset'; b.draggable = true; b.title = `${t.name} · ${t.w.toFixed(2)}${t.kind ? '' : ' × ' + t.d.toFixed(2)} m — drag onto the grid`;
+            b.innerHTML = `<img alt="" src="${cv.toDataURL()}"><span>${t.name}</span>`;
+            b.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/sk-asset', t.key); e.dataTransfer.effectAllowed = 'copy'; });
+            b.addEventListener('click', () => { const w = screenToWorld((430 + innerWidth) / 2, innerHeight / 2); skAddAsset(t.key, w.x, w.y); });
+            list.appendChild(b);
+        });
+        document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.addEventListener('click', () => { sk.tool = b.dataset.tool; skSync(); }));
+        E('sk-undo').addEventListener('click', () => skUndo());
+        E('sk-redo').addEventListener('click', () => skRedo());
+        E('sk-clean').addEventListener('click', skCleanUp);
+        E('sk-close').addEventListener('click', () => skOpen(false));
+        E('mb-sketch').innerHTML = MI('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>');
+        E('mb-sketch').addEventListener('click', () => skOpen());
+        E('btn-start-sketch').addEventListener('click', () => skOpen(true));
+        skSync();
+    })();
+
+    function drawAutoOverlay() {                  // the scale Auto found, labelled on the plan
+        const f = state.floors[0], L = autoState.scaleLine;
+        if (!L || state.floorIdx !== 0 || !f.element) return;
+        const toS = (p) => { const m = Math.max(f.width, f.height); return uToScreen((p.x + (m - f.width) / 2) / m, (p.y + (m - f.height) / 2) / m); };
+        const a = toS(L.a), b = toS(L.b);
+        ctx.save(); ctx.strokeStyle = '#c0503f'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = "11px 'IBM Plex Sans', sans-serif"; const t = L.label, tw = ctx.measureText(t).width + 10;
+        ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect((a.x + b.x) / 2 - tw / 2, (a.y + b.y) / 2 - 20, tw, 16);
+        ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, (a.x + b.x) / 2, (a.y + b.y) / 2 - 12);
+        ctx.restore();
+    }
     function updateOwnerUi() {
         const owner = !acct.requireInvite || !!(acct.user && acct.user.unlimited);
         E('btn-build3d').classList.toggle('hidden', !owner);
         if (owner) ownerHealth();
     }
-    // v3.8 owner only: retired AI models are swapped by the server on its own; this says when it
+    // v3.9 owner only: retired AI models are swapped by the server on its own; this says when it
     // happened, or when AI calls keep failing, so nobody has to watch the generations for it
+    // v4.0: the credits pill opens the price list (taken from credit_costs.json on the server)
+    function showCosts() {
+        let el = E('cost-pop');
+        if (el) { el.remove(); return; }
+        el = document.createElement('div'); el.id = 'cost-pop';
+        const c = acct.costs;
+        el.innerHTML = `<b>What each task costs</b>${Object.keys(COST_NAMES).filter((k) => c[k] != null).map((k) => `<div><span>${COST_NAMES[k]}</span><span>${credStr(c[k])}</span></div>`).join('')}<small>${c.refund_on_failure ? 'Credits come back if a task fails.' : 'Credits are taken when a task starts.'}</small>`;
+        document.body.appendChild(el);
+        const r = E('credits-pill').getBoundingClientRect();
+        el.style.top = (r.bottom + 6) + 'px'; el.style.left = Math.max(8, r.left) + 'px';
+        setTimeout(() => document.addEventListener('click', function off(e) { if (!el.contains(e.target)) { el.remove(); document.removeEventListener('click', off); } }), 0);
+    }
+    E('credits-pill').addEventListener('click', showCosts);
     async function ownerHealth() {
         if (ownerHealth.t && Date.now() - ownerHealth.t < 30 * 60000) return;
         ownerHealth.t = Date.now();
@@ -3306,8 +4214,9 @@ input[type="range"] {
             const r = await fetch(`${BASE()}/api/health`); if (!r.ok) return;
             const h = await r.json(), msgs = [];
             Object.entries(h.models || {}).forEach(([role, m]) => { if (!m.ok) msgs.push(`${role} model ${m.using} is not answering`); });
-            (h.swaps || []).forEach((sw) => msgs.push(`${sw.model} was retired by Google — now using ${sw.to} (switched automatically)`));
-            if (h.failures >= 3) msgs.push(`${h.failures} AI calls failed in the last 24 h${h.last_failures && h.last_failures.length ? ' — last: ' + String(h.last_failures[h.last_failures.length - 1].error || '').slice(0, 120) : ''}`);
+            (h.swaps || []).forEach((sw) => msgs.push(`${sw.model} is not available on your key — now using ${sw.to} (switched automatically, nothing to do)`));
+            if (h.billing) msgs.unshift('Your Google AI credits are used up — every render fails until you top up (Google AI Studio → Billing). Users are told renders are paused.');
+            if (h.failures >= 3) msgs.push(`${h.failures} AI calls failed in the last 24 h even after retrying${h.retries ? ` (${h.retries} connection drops were retried)` : ''}${h.last_failures && h.last_failures.length ? ' — last: ' + String(h.last_failures[h.last_failures.length - 1].error || '').slice(0, 120) : ''}`);
             if (!msgs.length) return;
             let el = E('owner-health');
             if (!el) { el = document.createElement('div'); el.id = 'owner-health'; document.body.appendChild(el); el.addEventListener('click', () => el.remove()); }
@@ -3334,7 +4243,7 @@ input[type="range"] {
             gen.buildOnly = true;
             gen.glbMsg = `Built in Blender (no render, no credit) · open ${st.folder || 'the payload folder'} → scene.blend`;
         }
-        // v3.8: the server may have moved the camera to get a clear view
+        // v3.9: the server may have moved the camera to get a clear view
         const cc = st.camera_check;
         if (cc && cc.moved_m && cc.rel_x != null) {
             moveCameraToRel(+cc.rel_x, +cc.rel_y);
@@ -3354,8 +4263,8 @@ input[type="range"] {
         state.camera.y = f0.y - h / 2 + relY * h;
     }
 
-    // v3.8: 3D model download. Runs on the server alongside renders.
-    // v3.8: before a 3D model is built, show the labels of THIS picture -- only what is labelled is built
+    // v3.9: 3D model download. Runs on the server alongside renders.
+    // v3.9: before a 3D model is built, show the labels of THIS picture -- only what is labelled is built
     function checkBefore3D(g) {
         const M = E('x3d-modal'), cv = E('x3d-canvas'), cx = cv.getContext('2d');
         const labs = (g.labelsUsed || (g.labelItems || g.labelModel || []).filter((o) => !o.deleted)).filter((o) => o.name || o.cls);
@@ -3392,6 +4301,7 @@ input[type="range"] {
         const close = () => M.classList.add('hidden');
         E('x3d-cancel').onclick = close;
         M.onclick = (e) => { if (e.target === M) close(); };
+        E('x3d-ok').textContent = `Build 3D model · ${credStr(acct.costs.export)}`;
         E('x3d-ok').onclick = () => { close(); exportModel(g); };
         E('x3d-relabel').onclick = () => {
             close();
@@ -3464,7 +4374,7 @@ input[type="range"] {
                 if (st.prompt_items && !gen.promptItems) { gen.promptItems = st.prompt_items; renderGenerations(); }
                 if (st.questions && st.questions.length && !gen.questions) {
                     const left = Math.max(1, st.questions_left || 10);
-                    gen.questions = st.questions.map((q) => Object.assign({}, q));
+                    gen.questions = [...(gen.autoQs || []), ...st.questions.map((q) => Object.assign({}, q))].slice(0, 3);
                     gen.qStart = Date.now();
                     gen.qUntil = Date.now() + left * 1000;
                     renderGenerations();
@@ -3577,7 +4487,7 @@ input[type="range"] {
     function boxLocal(o, p) { return rotatePoint(p.x - o.x, p.y - o.y, 0, 0, -(o.rot || 0)); }
     function boxPoint(o, lx, ly) { const r = rotatePoint(lx, ly, 0, 0, o.rot || 0); return { x: o.x + r.x, y: o.y + r.y }; }
     function boxHandles(o) { return { size: boxPoint(o, o.w / 2, o.h / 2), rot: boxPoint(o, 0, -o.h / 2 - 24 / labUnit().px) }; }
-    // v3.8: eight handles (corners + side midpoints); each moves only its own sides
+    // v3.9: eight handles (corners + side midpoints); each moves only its own sides
     function sideHandles(o) {
         const out = [];
         for (const sx of [-1, 0, 1]) for (const sy of [-1, 0, 1]) {
@@ -3640,7 +4550,7 @@ input[type="range"] {
         });
     }
 
-    // v3.8: what the plan read found -- walls as a soft overlay (stronger under the cursor) and, outside
+    // v3.9: what the plan read found -- walls as a soft overlay (stronger under the cursor) and, outside
     // the labels step, each object's box and name in light ink
     let hoverWall = null, hoverMouse = null;
     function polyHitU(pts, p) {
@@ -3840,7 +4750,7 @@ input[type="range"] {
     <canvas id="x3d-canvas"></canvas>
     <div id="x3d-list"></div>
     <p class="why small">Want something changed? Change the labels and render again — each picture keeps its own labels and its own 3D model, so the textures always match what is built.</p>
-    <div class="row"><button id="x3d-cancel" class="btn btn-small btn-ghost" style="margin-right:auto">Cancel</button><button id="x3d-relabel" class="btn btn-small">Change labels (new render)</button><button id="x3d-ok" class="btn btn-small btn-accent">Build 3D model · 2 renders</button></div>
+    <div class="row"><button id="x3d-cancel" class="btn btn-small btn-ghost" style="margin-right:auto">Cancel</button><button id="x3d-relabel" class="btn btn-small">Change labels (new render)</button><button id="x3d-ok" class="btn btn-small btn-accent">Build 3D model</button></div>
 </div></div>
 <div id="crop-modal" class="hidden"><div id="crop-card">
     <h3>Pick the room to render</h3>
