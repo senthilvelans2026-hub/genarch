@@ -6,7 +6,7 @@
 <title>Gen-Arch Canvas Setup</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600;650&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600;650&family=IBM+Plex+Mono:wght@400;500&family=Architects+Daughter&display=swap');
 
 :root {
     --paper: #f5f6f9;
@@ -675,7 +675,7 @@ input[type="range"] {
 .ref-row:hover,.ref-row.over{border-color:var(--ink-faint)}.ref-row.gone{opacity:.55}
 .ref-thumb{flex:0 0 38px;height:38px;border-radius:7px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:16px;overflow:hidden}
 .ref-row.has .ref-thumb{border-style:solid}.ref-thumb img{width:100%;height:100%;object-fit:cover}
-.ref-name{flex:1}.ref-name small{color:var(--ink-faint)}
+.ref-name{flex:1;display:flex;flex-direction:column}.ref-name small{color:var(--ink-faint);font-size:10px}.ref-name small.out{color:#c0503f}.ref-row.sub{margin-left:16px}.pulse{animation:skpulse .8s 2}@keyframes skpulse{50%{box-shadow:0 0 0 6px rgba(192,80,63,.35)}}
 .ref-x{border:0;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:12px}
 .refs-empty{font-size:11px;color:var(--ink-faint)}
 #mode-bar #mb-refs.on{background:var(--ink);color:var(--paper)}
@@ -688,6 +688,69 @@ input[type="range"] {
 .mv-handle{cursor:move;user-select:none;-webkit-user-select:none;touch-action:none}
 .mv-handle .grip{color:var(--ink-faint);font-size:12px;margin-right:2px;font-weight:400}
 @media (max-width:820px){.mv-handle{cursor:default}.mv-handle .grip{display:none}}
+/* ===== v4.3 sketchbook ===== */
+.sk-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sk-sub.hidden{display:none}
+.sk-lab{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;min-width:30px}
+.sk-lab2{font-size:10px;color:var(--ink-faint);flex-basis:100%;font-family:"Architects Daughter",cursive}
+.sk-brushes{display:flex;gap:3px;flex-wrap:wrap}
+.sk-brushes button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;padding:3px 7px;cursor:pointer;color:var(--ink-soft);font-family:"Architects Daughter",Inter,sans-serif}
+.sk-brushes button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#sk-custom-t{width:58px;height:24px;border:1px solid var(--line);border-radius:7px;padding:0 5px;font-size:11px}#sk-custom-t.hidden{display:none}
+#sk-hand.on,#mb-hand.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+#sk-under-op{flex:1;min-width:60px}
+#sk-under-row button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;padding:3px 7px;cursor:pointer}
+.sk-bar input#sk-aw,.sk-bar input#sk-ad,.sk-bar input#sk-arot{width:50px;height:24px;border:1px solid var(--line);border-radius:7px;padding:0 4px;font-size:12px}
+.sk-x2{color:var(--ink-faint);font-size:11px}
+#sk-textin{position:fixed;z-index:60;display:none;border:1px dashed #c0503f;background:rgba(255,255,255,.85);font-family:"Architects Daughter",cursive;color:#2b2f3a;padding:0 4px;outline:none;min-width:80px;line-height:1.15}
+#sk-dimin{position:fixed;z-index:60;display:none;width:68px;height:26px;border:1px solid #4a7bd0;border-radius:7px;padding:0 6px;font-size:13px;font-family:"Architects Daughter",cursive}
+#dock-sketch .dk-title{font-family:"Architects Daughter",Outfit,sans-serif;font-size:16px}
+#dock-sketch .sk-tools button{font-family:"Architects Daughter",Inter,sans-serif}
+#sk-trace,#sk-addwall{font-size:11px}
+/* ===== v4.3 opening screen, workflow strip, tour ===== */
+.auto-btn{white-space:nowrap}
+#dock-upload{width:min(380px,calc(100vw - 110px))}
+.start-lead{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.5}
+.start-big{font-size:15px;padding:12px 14px;font-family:"Architects Daughter",Outfit,sans-serif}
+#upload-title{font-family:"Architects Daughter",Outfit,sans-serif;font-size:22px}
+#start-projects.hidden,#upload-wrap.hidden{display:none}
+.sp-head{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin:4px 0 6px}
+#sp-list{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow:auto}
+.sp-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;cursor:pointer;background:#fff;font-size:12.5px}
+.sp-row:hover{border-color:var(--ink-faint)}.sp-row img{width:44px;height:30px;object-fit:cover;border-radius:5px;background:#eee}
+.sp-row span{flex:1;text-align:left;font-family:"Architects Daughter",Inter,sans-serif;font-size:14px;line-height:1.15}.sp-row small{color:var(--ink-faint);font-size:10.5px}.sp-row .sp-x{border:0;background:transparent;color:var(--ink-faint);cursor:pointer}
+#flow{padding:6px 14px 8px;border-bottom:1px solid var(--line)}
+.flow-steps{display:flex;gap:3px}
+.flow-steps button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 2px;font-size:10.5px;color:var(--ink-faint);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.flow-steps button i{font-style:normal;font-family:"Architects Daughter",cursive;font-size:13px}
+.flow-steps button.done{color:#2f9e5b;border-color:rgba(47,158,91,.35)}.flow-steps button.done i::after{content:' ✓'}
+.flow-steps button.now{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#flow-next{font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-family:"Architects Daughter",Inter,sans-serif;line-height:1.35}
+#btn-generate.off{opacity:.4}
+#tour{position:fixed;inset:0;z-index:90;background:rgba(20,24,34,.32);display:flex;align-items:center;justify-content:center}#tour.hidden{display:none}
+.tour-card{width:min(440px,calc(100vw - 32px));background:#fff;border-radius:20px;padding:20px 22px 16px;box-shadow:0 30px 80px rgba(20,24,40,.3)}
+.tour-card h3{font-family:"Architects Daughter",Outfit,sans-serif;font-size:24px;margin:2px 0 8px}
+.tour-n{font-size:11px;color:var(--ink-faint)}
+#tour-b{font-size:13px;line-height:1.55;color:var(--ink-soft)}#tour-b ul{margin:6px 0 0;padding-left:18px}#tour-b li{margin:3px 0}
+#tour-b kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:#fafafa}
+.tour-foot{display:flex;align-items:center;gap:8px;margin-top:14px}.tour-dots{display:flex;gap:5px}.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tour-dots i.on{background:var(--ink)}
+/* ===== v4.3 cameras, style, projects ===== */
+#cam-list{display:flex;flex-direction:column;gap:5px}
+.cam-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:5px 7px;background:#fff}
+.cam-row.on{border-color:#c0503f;box-shadow:0 0 0 2px rgba(192,80,63,.15)}
+.cam-pick{border:0;background:transparent;font-family:"Architects Daughter",Inter,sans-serif;font-size:14px;cursor:pointer;padding:0;color:var(--ink)}
+.cam-row small{color:var(--ink-faint);font-size:10.5px;flex:1}
+.cam-thumbs{display:flex;gap:3px;flex-basis:100%}.cam-thumbs img{width:46px;height:30px;object-fit:cover;border-radius:5px;cursor:pointer}
+.cam-ren,.cam-del{border:0;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:12px}
+.cam-tools{display:flex;gap:6px}.cam-tools button{flex:1}
+#cam-frame{height:30px;border:1px solid var(--line);border-radius:9px;padding:0 8px;font-size:12px;background:#fff}
+#cam-compile{background:#2b2f3a;color:#fff}#cam-compile:disabled{background:#fff;color:var(--ink-faint)}
+#style-pill{display:flex;align-items:center;gap:8px;margin:0 14px 6px;padding:5px 8px;border-radius:10px;border:1px solid rgba(192,80,63,.35);background:#fff7f4;font-size:11.5px;color:#9b3f30}
+#style-pill.hidden{display:none}#style-pill img{width:40px;height:26px;object-fit:cover;border-radius:5px}#style-pill span{flex:1;font-family:"Architects Daughter",Inter,sans-serif;font-size:13px}
+#style-pill button{border:0;background:transparent;cursor:pointer;color:#9b3f30}
+#proj-chip{display:flex;align-items:center;gap:8px;margin-top:6px;padding:4px 8px;border-radius:12px;font-size:11px;width:max-content}
+#proj-chip.hidden{display:none}#proj-name{border:0;background:transparent;font-family:"Architects Daughter",Inter,sans-serif;font-size:14px;cursor:text;color:var(--ink)}
+#proj-state{color:var(--ink-faint)}#proj-new{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11px;cursor:pointer;padding:2px 7px}
+.msg.flash{animation:skpulse .7s 2}
 /* v3.9 crop to one room */
 #crop-modal{position:fixed;inset:0;z-index:80;background:rgba(24,26,34,.55);display:flex;align-items:center;justify-content:center}
 #crop-modal.hidden{display:none}
@@ -775,21 +838,26 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     </div>
 
     <div id="labels-layer"></div>
-    <div id="topleft"><div id="floors-bar" class="glass-panel"></div></div>
+    <div id="topleft"><div id="floors-bar" class="glass-panel"></div>
+        <div id="proj-chip" class="glass-panel hidden"><button id="proj-name" title="Rename this project">New project</button><span id="proj-state"></span><button id="proj-new" title="Start a new project (this one is saved)">＋ New</button></div></div>
     <div id="mode-bar" class="glass-panel"><small>Edit</small>
         <button data-mode="plan">Plan</button><button data-mode="cam">Camera</button>
         <button data-mode="labels" title="Available once your plan has been read">Labels</button><button data-mode="go">Prompt</button>
-        <button id="mb-sketch" data-tip="Sketch a plan"></button><button id="mb-refs" data-tip="Reference pictures"></button>
-        <button id="mb-help" title="Show the tips for this step">?</button>
+        <button id="mb-sketch" data-tip="Sketch a plan"></button><button id="mb-hand" data-tip="Hand: move around the grid (H)"></button><button id="mb-upload" data-tip="Upload a plan, PDF or CAD file"></button><button id="mb-refs" data-tip="Reference pictures"></button>
+        <button id="mb-help" title="The 3-step tour">?</button>
     </div>
     <div id="tip" class="hidden"></div>
     <div id="lab-banner" class="hidden"><span id="lab-banner-text">Labels are ready</span><button id="lab-banner-go">Review labels</button><button class="x" id="lab-banner-x" title="Dismiss">✕</button></div>
     <button id="chat-fab" title="Chat & renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
     <aside id="chat">
-        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v4.2</span></div><span class="sp"></span>
+        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>Gen-Arch</b> <span class="version-chip">v4.3</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button><button id="chat-fold" title="Fold the chat into an icon — more room for the grid">⟨</button></div>
+        <div id="flow"><div class="flow-steps">
+            <button data-step="sketch"><i>1</i>Sketch</button><button data-step="clean"><i>2</i>Clean up</button><button data-step="camera"><i>3</i>Camera</button><button data-step="style"><i>4</i>Style &amp; refs</button><button data-step="render"><i>5</i>Render</button></div>
+            <div id="flow-next"></div></div>
         <div id="chat-list"></div>
-<div id="rerender-chip" class="hidden"><span id="rerender-text">Re-rendering in 10 s</span><button id="rerender-now">Now</button><button id="rerender-cancel">Cancel</button></div>
+<div id="rerender-chip" class="hidden"><span id="rerender-text">Changed since your last render</span><button id="rerender-now">Render again</button><button id="rerender-cancel">Dismiss</button></div>
+        <div id="style-pill" class="hidden" title="Every render matches this picture's materials and colours"><img alt=""><span>Project style locked</span><button id="style-clear" title="Unlock the style">✕</button></div>
         <div id="composer">
             <div id="steps"><span class="st" data-s="plan"><i>1</i>Plan</span><span class="st" data-s="cam"><i>2</i>Camera</span><span class="st" data-s="go"><i>3</i>Prompt</span></div>
             <div class="cbox">
@@ -802,7 +870,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                     <div class="ratios" id="resolution-controls"><button class="btn res-btn active" data-res="16:9">16:9</button><button class="btn res-btn" data-res="1:1">1:1</button><button class="btn res-btn" data-res="9:16">9:16</button><button class="btn res-btn" data-res="4:3">4:3</button></div>
                     <span class="sp"></span>
                     <button id="btn-build3d" class="owner-btn hidden" title="Owner: build the 3D room only (no render, no credit). Open payloads/&lt;id&gt;/scene.blend to check it.">3D only</button>
-                    <button id="btn-auto" class="auto-btn" title="Auto: finds the scale, places the camera, writes the brief and renders">Auto</button>
+                    <button id="btn-auto" class="auto-btn" title="Auto-fill: fills only what is missing and writes a suggested prompt. It never renders">Auto-fill</button>
                     <button id="btn-generate" class="send" disabled title="Generate scene"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 </div>
             </div>
@@ -811,27 +879,42 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     <div id="chat-grip" title="Drag to resize the panel · double-click to reset"></div>
 
     <div id="dock-sketch" class="dock"><div class="dk-title">Sketch <span class="sp"></span><button id="sk-close" class="sk-x" title="Done (Esc)">Done</button></div>
-        <div class="sk-tools"><button data-tool="brush" class="on" title="Brush (B) · hold Shift for straight lines">✎ Brush</button><button data-tool="eraser" title="Eraser (E)">⌫ Eraser</button>
+        <div class="sk-tools"><button data-tool="brush" class="on" title="Brush (B) · Shift = straight lines · Ctrl = snap to the grid">✎ Draw</button><button data-tool="eraser" title="Eraser (E)">⌫ Erase</button><button data-tool="text" title="Text (T): click the grid and type — a room name or a size is read for free">Aa Text</button><button id="sk-hand" title="Hand (H): drag to move around the grid">✋</button>
             <button id="sk-undo" title="Undo (Ctrl+Z)" disabled>↶</button><button id="sk-redo" title="Redo (Ctrl+Y)" disabled>↷</button></div>
-        <div class="sk-tools sk-row2"><span class="sk-sizes" title="Brush size"><button data-size="0.65"><i style="width:4px;height:4px"></i></button><button data-size="1" class="on"><i style="width:6px;height:6px"></i></button><button data-size="1.6"><i style="width:9px;height:9px"></i></button></span>
-            <button id="sk-straight" title="Straight lines in 45° steps (or hold Shift)">／ Straight</button><button id="sk-snap" title="Snap to the grid (G)">⌗ Snap</button><button id="sk-fit" title="Show the sketch and the clean plan">⤢</button><button id="sk-clear" title="Clear the sketch (Ctrl+Z brings it back)">Clear</button></div>
-        <div class="sk-tools sk-row3"><button id="sk-addwall" title="Draw a new wall on the clean plan — its ends snap to corners and walls (Esc to stop)">+ Wall on clean plan</button></div>
+        <div class="sk-sub" id="sk-sub-brush"><span class="sk-lab">Wall</span><span class="sk-brushes"><button data-brush="pen" title="Pen: notes, arrows, dimension lines (never a wall)">Pen</button><button data-brush="w115" class="on" title="Inside wall 115 mm">115</button><button data-brush="w150" title="Wall 150 mm">150</button><button data-brush="w230" title="Outside wall 230 mm">230</button><button data-brush="custom" title="Wall of your own thickness">…</button><button data-brush="zone" title="Zone line: splits an open plan into rooms for the areas (not a wall)">Zone</button></span>
+            <input id="sk-custom-t" type="number" min="50" max="600" step="5" value="200" title="Wall thickness in mm" class="hidden"><span id="sk-brush-note" class="sk-lab2">mm · the line you draw is the wall's centre</span></div>
+        <div class="sk-sub hidden" id="sk-sub-eraser"><span class="sk-lab">Size</span><span class="sk-brushes"><button data-er="0.1">10 cm</button><button data-er="0.25" class="on">25 cm</button><button data-er="0.5">50 cm</button><button data-er="1">1 m</button></span></div>
+        <div class="sk-sub hidden" id="sk-sub-text"><span class="sk-lab">Size</span><span class="sk-brushes"><button data-ts="0.18">S</button><button data-ts="0.28" class="on">M</button><button data-ts="0.45">L</button></span><span class="sk-lab2">“Bedroom”, “4.2 m” are read for free</span></div>
+        <div class="sk-tools sk-row2"><button id="sk-straight" title="Straight lines in 45° steps (or hold Shift)">／ Straight</button><button id="sk-snap" title="Snap to the grid (G) — or hold Ctrl while drawing">⌗ Snap</button><button id="sk-fit" title="Show the sketch and the clean plan">⤢</button><button id="sk-clear" title="Clear the sketch (Ctrl+Z brings it back)">Clear</button></div>
+        <div class="sk-tools sk-row3"><button id="sk-addwall" title="Draw a new wall on the clean plan — its ends snap to corners and walls (Esc to stop)">+ Wall on clean plan</button><button id="sk-trace" title="Put an existing plan under your sketch to draw over (only a guide; never sent to the AI)">⧉ Trace a plan</button></div>
+        <div class="sk-sub hidden" id="sk-under-row"><span class="sk-lab">Trace</span><input id="sk-under-op" type="range" min="0.1" max="0.9" step="0.05" value="0.45" title="Opacity"><button id="sk-under-scale" title="Click two points of a length you know, then type it">Scale</button><button id="sk-under-lock">🔓 Lock</button><button id="sk-under-del" title="Remove the tracing picture">✕</button><input type="file" id="sk-under-file" accept="image/*" hidden></div>
         <div id="sk-assets"></div>
         <button id="sk-clean" class="btn btn-accent">Clean up</button>
-        <div class="sk-note"><span class="desk-only">Shift = straight lines in 45° steps · drag doors and furniture onto the grid · click a clean wall to set its length · Space-drag moves around</span><span class="touch-only">Tap an item to add it, then drag it · tap a clean wall to set its length · two fingers move and zoom</span></div>
+        <div class="sk-note"><span class="desk-only">Shift = straight · Ctrl = grid · R turns 90° (Shift = free) · arrows nudge · Ctrl+C / V copies · click a clean wall to set its length</span><span class="touch-only">Tap an item to add it, then drag it · tap a clean wall to set its length · two fingers move and zoom</span></div>
     </div>
-    <div id="sk-selbar" class="sk-bar hidden"><span id="sk-selname"></span><button id="sk-rot" title="Turn 90° (R)">⟳</button><button id="sk-flip" title="Flip (F)">⇋</button><button id="sk-dup" title="Copy (Ctrl+D)">⧉</button><button id="sk-del" title="Delete">🗑</button></div>
+    <div id="sk-selbar" class="sk-bar hidden"><span id="sk-selname"></span><input id="sk-aw" type="number" step="0.05" min="0.2" title="Width (m)"><span class="sk-x2">×</span><input id="sk-ad" type="number" step="0.05" min="0.1" title="Depth (m)"><span class="sk-x2">m</span><input id="sk-arot" type="number" step="5" title="Turn (°)"><span class="sk-x2">°</span><button id="sk-rot" title="Turn 90° (R)">⟳</button><button id="sk-flip" title="Flip (F)">⇋</button><button id="sk-dup" title="Copy (Ctrl+D)">⧉</button><button id="sk-del" title="Delete">🗑</button></div>
     <div id="sk-wallbar" class="sk-bar hidden"><span>Wall</span><input id="sk-wlen" type="number" step="0.05" min="0.3" title="Type the length, then Enter"><span>m</span>
         <button id="sk-grow-a" title="Grow / shrink at this end">◀</button><button id="sk-grow-b" class="on" title="Grow / shrink at this end">▶</button>
         <button id="sk-wt" title="Outside 230 mm / inside 115 mm">230 mm</button><button id="sk-split" title="Split this wall in two where you clicked it">✂</button><button id="sk-follow" title="Move everything with it: the whole side shifts and joined walls go along (off = only this wall moves; walls joined at its corners just stretch to meet it)">🔗</button><button id="sk-wdel" title="Delete this wall">🗑</button></div>
     <div id="sk-openbar" class="sk-bar hidden"><span id="sk-oname"></span><input id="sk-owid" type="number" step="0.05" min="0.3" title="Width in metres, then Enter"><span>m</span>
         <button id="sk-oswing" title="Swing / face the other side">⇅</button><button id="sk-ohinge" title="Hinge on the other side">⇋</button><button id="sk-odel" title="Delete">🗑</button></div>
+    <input id="sk-textin" type="text" maxlength="80" spellcheck="false" autocomplete="off">
+    <input id="sk-dimin" type="number" step="1" title="Type and press Enter">
+    <div id="tour" class="hidden"><div class="tour-card">
+        <div class="tour-n" id="tour-n">1 / 3</div><h3 id="tour-h"></h3><div id="tour-b"></div>
+        <div class="tour-foot"><span class="tour-dots"><i></i><i></i><i></i></span><span class="sp"></span><button id="tour-skip" class="btn btn-ghost btn-small">Skip</button><button id="tour-next" class="btn btn-accent btn-small">Next</button></div>
+    </div></div>
     <div id="dock-refs" class="dock"><div class="dk-title">Reference pictures <span class="sp"></span><button id="refs-close" class="sk-x">Done</button></div>
         <p class="refs-lead">Got a look in mind? Add a picture for any item — the render copies its design and finish, but keeps its place and size from your plan.</p>
         <div id="refs-list"></div><div id="refs-count" class="sk-note"></div></div>
-    <div id="dock-upload" class="dock on"><div class="dk-title" id="upload-title">Start with your floor plan</div>
+    <div id="dock-upload" class="dock on"><div class="dk-title" id="upload-title">Sketch your room</div>
+        <p class="start-lead">Draw the walls on the grid, drop in doors and furniture, and turn it into photoreal views.</p>
+        <button id="btn-start-sketch" class="btn btn-accent start-big">✎ Start sketching</button>
+        <div id="start-projects" class="hidden"><div class="sp-head">Your projects</div><div id="sp-list"></div></div>
+        <button id="btn-show-upload" class="sk-start">Have a plan, PDF or CAD file? Upload it instead</button>
+        <div id="upload-wrap" class="hidden">
         <div id="upload-container" class="file-upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="file-upload-text">Click or drop your plan: image, PDF, DXF or DWG</span><span class="file-upload-sub">Most accurate: a DXF / DWG with walls, doors and windows on their own layers. With an image or PDF, label the objects as fully as you can.</span><input type="file" id="image-loader" accept="image/*,.pdf,.dxf,.dwg"></div>
-        <button id="btn-start-sketch" class="sk-start">No plan? Sketch it on the grid ✎</button></div>
+        </div></div>
     <div id="dock-plan" class="dock"><div class="dk-title">1 · Fit the plan <small>drag edges to scale, top knob to rotate</small></div>
         <div id="image-controls" class="hidden" style="display:flex;flex-direction:column;gap:11px">
             <div id="plan-note" class="hidden">This plan has shading or textures. Walls read most reliably from a clean black-and-white line plan.</div>
@@ -848,9 +931,13 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             <div class="dk-row"><button class="icon-btn js-undo" title="Undo (Ctrl+Z)" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'/></svg></button><button class="icon-btn js-redo" title="Redo (Ctrl+Y)" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3'/></svg></button><span class="sp"></span><button id="btn-reset-transform" class="btn btn-ghost btn-small" style="width:auto">Reset</button></div>
             <button id="btn-lock-image" class="btn btn-accent">Confirm plan ✓</button>
         </div></div>
-    <div id="dock-cam" class="dock"><div class="dk-title">2 · Fix the camera <small>drag it on the plan</small></div>
+    <div id="dock-cam" class="dock"><div class="dk-title">3 · Cameras <small>drag one on the plan · each keeps its renders</small></div>
         <button id="btn-add-camera" class="hidden" disabled></button>
         <div id="camera-controls" class="hidden" style="flex-direction:column;gap:11px">
+            <div id="cam-list"></div>
+            <div class="cam-tools"><button id="cam-add" class="btn btn-small" title="Another camera; each keeps its own renders">+ Camera</button><button id="cam-suggest" class="btn btn-small" title="Good spots for this room (free)">Suggest views</button></div>
+            <select id="cam-frame" title="Put the camera in front of an item, looking at it (free)"><option value="">Frame an item…</option></select>
+            <button id="cam-compile" class="btn btn-small" disabled>Render all cameras</button>
             <div class="dk-grid"><div class="field"><label>Height (m)</label><input type="number" id="cam-height" value="1.6" step="0.1"></div><div class="field"><label>FOV °</label><input type="number" id="cam-fov" value="74" min="30" max="120"></div></div>
             <div class="lens-row" id="lens-row" title="Lens (full-frame equivalent). Sets the field of view."><button data-mm="16">16mm</button><button data-mm="24">24mm</button><button data-mm="35">35mm</button><button data-mm="50">50mm</button></div>
             <div class="lens-note" id="lens-note">24 mm: the usual interior shot · 16 mm: whole room, stretched edges · 50 mm: a corner or detail</div>
@@ -2053,9 +2140,10 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             acct.user = j.user;
             currentUser = Object.assign({}, currentUser, { id: j.user.id, name: j.user.name || currentUser.name, email: j.user.email || currentUser.email });
             showCredits();
+            try { if (window.__projBoot) window.__projBoot(); } catch (_) {}
         } catch (_) {}
     }
-    const PAGE_VERSION = '4.2';
+    const PAGE_VERSION = '4.3';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -2263,6 +2351,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     });
 
     document.getElementById('btn-add-camera').addEventListener('click', () => {
+        // v4.3: the first camera on a sketched plan starts in the biggest room, not at the grid origin
+        try {
+            const f0 = state.floors[0], F = f0.fromSketch && skCleanFrame(), rooms = (f0.cleanAreas || []).slice().sort((p, q) => q.area - p.area);
+            if (F && rooms.length && !state.camera.placed) { const w = F.W(rooms[0]); state.camera.x = w.x; state.camera.y = w.y; }
+        } catch (_) {}
+        state.camera.placed = true;
         state.camera.active = true;
         state.camera.selected = true;
         document.getElementById('camera-controls').classList.remove('hidden');
@@ -2384,7 +2478,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             else if(g.error)h+=`<div class="msg bot" data-i="${i}"><div class="bubble">⚠️ ${escapeHtml(plainMsg(g.error))}<small><a href="#" data-act="reuse" style="color:var(--accent-ink)">Put prompt back</a></small></div></div>`;
             else{const ks=(g.variants&&g.variants.length>1)?g.variants.map((_,k)=>k):[null];const keepU=g.finalUrl,keepV=g.variant,keepL=g.liked;g.likes=g.likes||{};
               ks.forEach((k,n)=>{if(k!==null){g.finalUrl=g.variants[k];g.variant=k;g.liked=!!g.likes[k]}
-              h+=`<div class="msg bot" data-i="${i}"${k!==null?` data-k="${k}"`:''}>${n===0?mileHtml(g):''}${k!==null?`<div class="take-tag">Take ${k+1} of ${g.variants.length}</div>`:''}<div class="media">${g.finalUrl?`<img src="${g.finalUrl}" data-full="${g.finalUrl}" style="aspect-ratio:${aspect(g.resolution)}">`:`<div class="ph">Final pass unavailable</div>`}
+              h+=`<div class="msg bot" data-i="${i}"${k!==null?` data-k="${k}"`:''}>${n===0?mileHtml(g):''}${k!==null||(g.camName&&state.cams.length>1)?`<div class="take-tag">${g.camName&&state.cams.length>1?escapeHtml(g.camName)+(k!==null?' · ':''):''}${k!==null?`Take ${k+1} of ${g.variants.length}`:''}${g.harmonized?' · in project style':''}</div>`:''}<div class="media">${g.finalUrl?`<img src="${g.finalUrl}" data-full="${g.finalUrl}" style="aspect-ratio:${aspect(g.resolution)}">`:`<div class="ph">Final pass unavailable</div>`}
               ${k===null&&g.variants&&g.variants.length>1?`<div class="opts">${g.variants.map((u,k)=>`<button class="${k===g.variant?'on':''}" data-act="pick" data-k="${k}" title="Use option ${k+1}"><img src="${u}" style="aspect-ratio:${aspect(g.resolution)}"><span>${k+1}</span></button>`).join('')}<small>Two takes of the same room — pick the one that got it right. The 3D model and edits use the one you pick.</small></div>`:''}
               ${g.collections&&g.collections.length?`<div class="tags">${g.collections.map(c=>`<span class="tag">${escapeHtml(c)}</span>`).join('')}</div>`:''}
               <button class="opt" data-act="menu" title="Options">${ICONS.dots}</button>
@@ -2430,7 +2524,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         const g=state.generations[i],r=btn.getBoundingClientRect();
         let h='';
         if(sub){h=`<div class="lbl">Add to collection</div>`+state.collections.map(c=>`<button data-act="addc" data-c="${escapeHtml(c)}">${ICONS.collection} ${escapeHtml(c)}${(g.collections||[]).includes(c)?' ✓':''}</button>`).join('')+`<button data-act="newc">${ICONS.plus} New collection…</button>`}
-        else h=`<button data-act="like">${g.liked?ICONS.likeOn:ICONS.like} ${g.liked?'Unlike':'Like'}</button><button data-act="coll">${ICONS.collection} Add to collection</button><button data-act="download" ${g.finalUrl?'':'disabled'}>${ICONS.download} Download image</button><button data-act="edit">${ICONS.edit} Edit with this image</button>${g.labelRoot&&g.labelModel?`<button data-act="relabel">${ICONS.plus} Edit labels</button>`:''}<button data-act="reuse">${ICONS.reuse} Reuse prompt</button><button data-act="glb">${ICONS.cube} Download 3D model · ${credStr(acct.costs.export)}</button><hr><button class="dng" data-act="del">${ICONS.del} Delete</button>`;
+        else h=`<button data-act="like">${g.liked?ICONS.likeOn:ICONS.like} ${g.liked?'Unlike':'Like'}</button><button data-act="coll">${ICONS.collection} Add to collection</button><button data-act="download" ${g.finalUrl?'':'disabled'}>${ICONS.download} Download image</button><button data-act="edit">${ICONS.edit} Edit with this image</button>${g.labelRoot&&g.labelModel?`<button data-act="relabel">${ICONS.plus} Edit labels</button>`:''}<button data-act="reuse">${ICONS.reuse} Reuse prompt</button><button data-act="style" ${g.finalUrl?'':'disabled'}>${ICONS.like} Use as project style</button><button data-act="glb">${ICONS.cube} Download 3D model · ${credStr(acct.costs.export)}</button><hr><button class="dng" data-act="del">${ICONS.del} Delete</button>`;
         menu.innerHTML=h;menu.dataset.i=i;const mk=btn.closest('.msg[data-k]');menu.dataset.k=mk?mk.dataset.k:'';menu.classList.remove('hidden');
         menu.style.top=Math.min(r.bottom+6,innerHeight-menu.offsetHeight-10)+'px';menu.style.left=Math.min(r.left,innerWidth-230)+'px';
     }
@@ -2439,6 +2533,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         const g=state.generations[i];if(!g)return;
         if(a==='menu')return openMenu(el,i);
         if(a==='coll')return openMenu(el,i,true);
+        if(a==='style'){menu.classList.add('hidden');return styleSet(g)}
         menu.classList.add('hidden');
         if(a==='labels-open'){setMode('labels');return}
         if(a==='note'){if(g.onButton)g.onButton(el.dataset.v);return}
@@ -2687,10 +2782,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     }
     document.querySelectorAll('#mode-bar [data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
     document.querySelectorAll('#steps .st').forEach((s) => s.addEventListener('click', () => { if (state.image.element) setMode(s.dataset.s); }));
-    E('mb-help').addEventListener('click', () => {
-        const m = currentMode();
-        showTip(state.align ? 'align' : (m === 'go' ? 'cam' : m), true);
-    });
+    E('mb-help').addEventListener('click', () => { if (typeof tourShow === 'function') tourShow(0); });
 
     // Milestone: the plan has been read and its labels are ready.
     function announceLabels(gen, count) {
@@ -2750,7 +2842,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         E('image-controls').classList.toggle('hidden', !im.element);
         E('btn-align').classList.toggle('hidden', state.floorIdx < 1);
         E('plan-note').classList.toggle('hidden', !im.shaded || im.isLocked);
-        const ut = E('upload-title'), utx = state.floorIdx ? `Add the ${FLOOR_NAMES[state.floorIdx].toLowerCase()} plan` : 'Start with your floor plan';
+        const ut = E('upload-title'), utx = state.floorIdx ? `Add the ${FLOOR_NAMES[state.floorIdx].toLowerCase()} plan` : 'Sketch your room';
         if (ut.textContent !== utx) ut.textContent = utx;
         const lb = E('btn-lock-image');
         if (!im.isLocked && lb.textContent !== 'Confirm plan ✓') { lb.textContent = 'Confirm plan ✓'; lb.classList.remove('btn-primary'); }
@@ -2785,7 +2877,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         document.querySelectorAll('.st').forEach(s => { s.classList.toggle('done', !!done[s.dataset.s]); s.classList.toggle('cur', s.dataset.s === cur); });
         const ho = E('hint-overlay'), ht = (im.isLocked && cam.active && !cam.isLocked) ? CAM_HINT : PLAN_HINT;
         if (ho.textContent !== ht) ho.textContent = ht;
-        const pt = E('prompt-text'), ph = cam.isLocked ? 'Describe the room… e.g. warm oak floor, beige sofa, soft evening light' : 'Fix your plan and camera on the canvas first…';
+        const pt = E('prompt-text'), ph = (cam.isLocked || (im.isLocked && cam.active)) ? 'Describe the room… e.g. warm oak floor, beige sofa, soft evening light' : 'Fix your plan and camera on the canvas first…';
         if (pt.placeholder !== ph) pt.placeholder = ph;
         requestAnimationFrame(updateDock);
     }
@@ -3391,7 +3483,8 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     const MAX_RUNNING = 2;
     async function startRender(opts) {
         const floors = state.floors.filter((f) => f.element);
-        if (!state.floors[0].element) return alert('Upload a floor plan image first!');
+        if (!state.floors[0].element) { toast('Sketch your room (or upload a plan) first'); return; }
+        if (!opts.buildOnly && !String(opts.prompt || '').trim()) { toast('Write what you want in the prompt box first — or press Auto-fill to get a suggestion'); E('prompt-text').focus(); return; }
         const running = state.generations.filter((g) => g.pending).length;
         if (running >= MAX_RUNNING) { toast('Two renders are already running — start this one when one of them finishes'); return; }
         saveLabels(true);
@@ -3399,9 +3492,11 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         const gen = Object.assign({
             prompt: opts.prompt, resolution: state.resolution, refs: state.referenceImages.slice(),
             pending: true, status: 'Preparing…', t0: Date.now(), liked: false,
+            camId: (camEnsure() || {}).id || null, camName: (camActive() || {}).name || '',
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }, opts.extra || {});
         state.generations.unshift(gen); renderGenerations.stick = true; renderGenerations();
+        autoState.sig = renderSig(); E('rerender-chip').classList.add('hidden');
         const refFiles = state.referenceFiles.slice();
         if (!opts.keepComposer) {
             E('prompt-text').value = ''; E('prompt-text').style.height = 'auto'; pgRender();
@@ -3418,6 +3513,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             if (opts.buildOnly) spec.build_only = true;
             if (opts.charge) spec.charge = opts.charge;              // v4.0: 'rerender' after an edit
             if (opts.autoId) spec.auto_id = opts.autoId;             // v4.2: Auto's calls are counted with its render
+            if (opts.harmonize) spec.harmonize = true;               // v4.3: Render all cameras
             if (state.camera.autoSig && state.camera.autoSig === camSig()) spec.camera_auto = true;
             spec.prompt_missing = pgMissing(spec.prompt);
             if (state.project.asked) spec.answers = state.project.answers;   // quick questions are asked once per plan
@@ -3426,9 +3522,10 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             const fd = new FormData();
             fd.append('spec', JSON.stringify(spec));
             refFiles.forEach((file, i) => fd.append('references', file, file.name || `ref_${i}.png`));
+            if (state.styleAnchor && state.styleAnchor.blob) fd.append('style_anchor', state.styleAnchor.blob, 'style.png');   // v4.3 project style
             const irefs = refsForRender();                          // v4.1: one picture per kind of object
             if (irefs.length) {
-                spec.item_refs = irefs.map((r, k) => ({ name: r.name, k }));
+                spec.item_refs = irefs.map((r, k) => ({ name: r.name, where: r.where || '', k }));
                 fd.set('spec', JSON.stringify(spec));
                 irefs.forEach((r, k) => fd.append('item_refs', r.blob, `item_${k}.jpg`));
             }
@@ -3513,7 +3610,6 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         const f = state.floors[0];
         if (!f.element) { toast('Upload a floor plan first'); return; }
         if (autoState.busy) return;
-        if (state.generations.filter((g) => g.pending).length >= MAX_RUNNING) { toast('Two renders are already running — start Auto when one finishes'); return; }
         autoState.busy = true; E('btn-auto').classList.add('busy'); E('btn-auto').disabled = true;
         const qs = [];
         try {
@@ -3546,15 +3642,17 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             if (!f.isLocked) E('btn-lock-image').click();
             autoPill('Auto: reading the plan…');
             await ensureTraced(f, 0, null);
-            // 3 camera + brief, side by side
-            autoPill('Auto: placing the camera and writing the brief…');
+            // 3 camera (only if you have not placed one) + the suggested prompt, side by side
+            const hadCam = state.camera.active;
+            autoPill(hadCam ? 'Auto-fill: writing the prompt…' : 'Auto-fill: placing the camera and writing the prompt…');
             const style = (E('prompt-text').value || '').trim();
             const [rc, rp] = await Promise.all([
-                postJson('/auto/camera', { auto_id: autoState.runId, trace_id: f.traceId }),
+                hadCam ? Promise.resolve({ ok: false, json: async () => ({ ok: false, kept: true }) }) : postJson('/auto/camera', { auto_id: autoState.runId, trace_id: f.traceId }),
                 postJson('/auto/prompt', { auto_id: autoState.runId, trace_id: f.traceId, style,
                     labels: f.labelItems ? labelPayload(f.labelItems) : null, room_hints: f.sketchRooms || [] })]);
             const cam = rc.ok ? await rc.json() : { ok: false }, pr = rp.ok ? await rp.json() : { prompt: style, confidence: 0 };
-            if (cam.ok) {
+            if (hadCam) { /* your camera stays exactly where you put it */ }
+            else if (cam.ok) {
                 applyAutoCamera(f, cam);
                 autoState.others = cam.others || [];
                 if (cam.conf < 0.6) qs.push({ id: 'auto_cam', text: 'Is this a good view? The camera is on the plan.',
@@ -3567,11 +3665,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             autoState.room = pr;
             if ((pr.confidence || 0) < 0.6 && pr.second_choice) qs.push({ id: 'auto_room', text: `Is this a ${pr.room_type} or a ${pr.second_choice}?`,
                 options: [{ value: pr.room_type, label: cap(pr.room_type) }, { value: pr.second_choice, label: cap(pr.second_choice) }] });
-            // 4 render (both takes) right away; the user keeps working meanwhile
+            // 4 v4.3: NO render -- the suggested prompt goes into the box; you read it, change it, press Render
             autoPill('');
-            const gen = await startRender({ prompt: autoState.prompt, keepComposer: true, autoId: autoState.runId, extra: { autoQs: qs.slice(0, 3), questions: qs.length ? qs.slice(0, 3) : undefined, qStart: Date.now(), qUntil: Date.now() } });
-            autoState.on = true; autoState.sig = renderSig();
-            if (gen && pr.room_type) toast(`Auto: ${pr.room_type} · camera placed · rendering both takes`);
+            if (autoState.prompt) { const pt = E('prompt-text'); pt.value = autoState.prompt; pt.dispatchEvent(new Event('input')); pt.style.height = 'auto'; pt.style.height = Math.min(220, pt.scrollHeight) + 'px'; }
+            if (qs.length) chatNote(qs[0].text, qs[0].options.map((o) => ({ v: o.value, label: o.label })), (v) => autoAnswer(null, Object.assign({}, qs[0], { answer: v })), '?');
+            autoState.on = false; autoState.sig = renderSig();
+            toast(`Auto-fill: ${pr.room_type || 'room'}${hadCam ? '' : ' · camera placed'} · prompt written — check it, then press Render`);
         } catch (e) {
             autoPill('');
             if (e.message !== 'Auto stopped') toast(plainMsg(e.message || 'Auto could not finish'));
@@ -3584,42 +3683,37 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         const f = state.floors[0];
         if (q.id === 'auto_scale' && q.answer === 'measure') { startPicking(); return; }
         if (q.id === 'auto_cam') {
-            if (q.answer === 'manual') { state.camera.selected = true; toast('Drag the camera on the plan — a new render follows'); return; }
+            if (q.answer === 'manual') { state.camera.selected = true; toast('Drag the camera on the plan'); return; }
             const k = q.answer.startsWith('v') ? +q.answer.slice(1) : -1;
             if (k >= 0 && autoState.others[k]) applyAutoCamera(f, Object.assign({}, autoState.others[k], { fov: state.camera.fov, height: state.camera.height }));
         }
         if (q.id === 'auto_room' && autoState.runId && f.traceId) {
             const r = await postJson('/auto/prompt', { auto_id: autoState.runId, trace_id: f.traceId, style: '', force_type: q.answer,
                 labels: f.labelItems ? labelPayload(f.labelItems) : null });
-            if (r.ok) { const pr = await r.json(); autoState.prompt = pr.prompt; autoState.sig = null; }
+            if (r.ok) { const pr = await r.json(); autoState.prompt = pr.prompt; autoState.sig = null; const pt = E('prompt-text'); pt.value = pr.prompt; pt.dispatchEvent(new Event('input')); }
         }
-        maybeRerender(true);
     }
-    // any edit after an Auto render (scale, camera, labels) -> a new render after 10 s, with Cancel
-    function maybeRerender(force) {
-        if (!autoState.on || autoState.busy) return;
+    // v4.3: NOTHING renders by itself. After a render, a change (scale, camera, labels, reference pictures)
+    // only shows "Changed since your last render" with a Render again button.
+    function maybeRerender() {
+        if (!state.generations.some((g) => g.kind !== 'note' && g.pending === false && !g.error)) return;
         const sig = renderSig();
-        if (!force && sig === autoState.sig) return;
-        clearInterval(autoState.timer);
-        autoState.left = REDO_S;
-        E('rerender-text').textContent = `Re-rendering in ${autoState.left} s · ${credStr(acct.costs.rerender)}`;
+        if (sig === autoState.sig) return;
+        E('rerender-text').textContent = 'Changed since your last render';
+        E('rerender-now').textContent = `Render again · ${credStr(acct.costs.rerender)}`;
         E('rerender-chip').classList.remove('hidden');
-        autoState.timer = setInterval(() => {
-            autoState.left -= 1;
-            if (autoState.left > 0) { E('rerender-text').textContent = `Re-rendering in ${autoState.left} s · ${credStr(acct.costs.rerender)}`; return; }
-            doRerender();
-        }, 1000);
     }
     function doRerender() {
-        clearInterval(autoState.timer); E('rerender-chip').classList.add('hidden');
-        if (state.generations.filter((g) => g.pending).length >= MAX_RUNNING) { toast('Two renders are running — the new one starts when you press Now'); E('rerender-chip').classList.remove('hidden'); E('rerender-text').textContent = 'Waiting for a free slot'; return; }
+        E('rerender-chip').classList.add('hidden');
+        const pr = (E('prompt-text').value || '').trim();
+        if (!pr) { toast('Write what you want in the prompt box first'); E('prompt-text').focus(); return; }
         autoState.sig = renderSig();
-        startRender({ prompt: autoState.prompt || '', keepComposer: true, charge: 'rerender' });
+        startRender({ prompt: pr, keepComposer: true, charge: 'rerender' });
     }
     E('rerender-now').addEventListener('click', doRerender);
-    E('rerender-cancel').addEventListener('click', () => { clearInterval(autoState.timer); E('rerender-chip').classList.add('hidden'); autoState.sig = renderSig(); });
+    E('rerender-cancel').addEventListener('click', () => { E('rerender-chip').classList.add('hidden'); autoState.sig = renderSig(); });
     E('btn-auto').addEventListener('click', runAuto);
-    function syncAutoBtn() { E('btn-auto').title = `Auto: finds the scale, places the camera, writes the brief and renders · ${credStr(acct.costs.auto)}`; }
+    function syncAutoBtn() { E('btn-auto').title = `Auto-fill: fills only what is missing — the scale, a camera if you have none, and a suggested prompt in the box. It never renders · ${credStr(acct.costs.auto)}`; }
     syncAutoBtn(); setTimeout(syncAutoBtn, 2500);
     // ================= v4.0 / v4.1 SKETCH MODE =================
     // Brush + Eraser (+ undo) on the grid, Shift for straight 45° lines, grid snap, clip-art assets with real sizes,
@@ -3664,13 +3758,25 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     // var: draw() and updateDock() read it before this line has run
     var sk = { on: false, tool: 'brush', strokes: [], assets: [], hist: [], redo: [], cur: null, sel: null, drag: null,
         space: false, flags: [], seq: 1, busy: false, snap: false, size: 1, line: null, wsel: -1, grow: 'b',
-        osel: -1, follow: false, addWall: false, snapMark: null, wclick: null, wnew: null };
+        osel: -1, follow: false, addWall: false, snapMark: null, wclick: null, wnew: null,
+        // v4.3: brushes are wall thicknesses in real units; pen = notes; zone = room divider (areas only)
+        brush: 'w115', customT: 0.2, eraserM: 0.25, texts: [], tsel: null, textSize: 0.28, under: null, underImg: null,
+        clip: null, guides: [], dims: [], measure: null, gs: false };
+    const HAND = '"Architects Daughter", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive';
+    const SK_BRUSHES = { pen: { label: 'Pen', t: 0.02, kind: 'pen', tip: 'Pen: notes, arrows, dimension lines (never a wall)' },
+        w115: { label: '115', t: 0.115, kind: 'wall', tip: 'Wall 115 mm (inside wall)' },
+        w150: { label: '150', t: 0.15, kind: 'wall', tip: 'Wall 150 mm' },
+        w230: { label: '230', t: 0.23, kind: 'wall', tip: 'Wall 230 mm (outside wall)' },
+        custom: { label: '…', t: null, kind: 'wall', tip: 'Wall of your own thickness' },
+        zone: { label: 'Zone', t: 0.03, kind: 'zone', tip: 'Zone line: splits an open plan into rooms for the areas (not a wall)' } };
+    const skBrushT = () => (sk.brush === 'custom' ? sk.customT : SK_BRUSHES[sk.brush].t);
+    const skBrushKind = () => SK_BRUSHES[sk.brush].kind;
     const skVec = () => { const f = state.floors[0]; return f && f.fromSketch && f.sketchVec ? f.sketchVec : null; };
-    const skSave = () => JSON.stringify({ s: sk.strokes, a: sk.assets, v: skVec() });
+    const skSave = () => JSON.stringify({ s: sk.strokes, a: sk.assets, t: sk.texts, v: skVec() });
     function skPush() { sk.hist.push(skSave()); if (sk.hist.length > 120) sk.hist.shift(); sk.redo = []; skSync(); skStore(); }
     function skLoad(s) {
         const o = JSON.parse(s), cur = JSON.stringify(skVec());
-        sk.strokes = o.s; sk.assets = o.a; sk.sel = null;
+        sk.strokes = o.s; sk.assets = o.a; sk.texts = o.t || []; sk.sel = null; sk.tsel = null;
         if (o.v && JSON.stringify(o.v) !== cur && state.floors[0].fromSketch) { sk.wsel = -1; skBuildPlan(o.v, false); }
         skSync(); skStore();
     }
@@ -3682,16 +3788,20 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         skStore.t = setTimeout(() => {
             try {
                 const r = (v) => Math.round(v * 10) / 10;
-                localStorage.setItem('genarch_sketch', JSON.stringify({ s: sk.strokes.map((q) => ({ id: q.id, pts: q.pts.map((p) => ({ x: r(p.x), y: r(p.y), w: Math.round(p.w * 100) / 100 })) })),
-                    a: sk.assets, snap: sk.snap, size: sk.size, seq: sk.seq }));
+                localStorage.setItem('genarch_sketch', JSON.stringify({ s: sk.strokes.map((q) => ({ id: q.id, t: q.t, kind: q.kind, pts: q.pts.map((p) => ({ x: r(p.x), y: r(p.y), w: Math.round(p.w * 100) / 100 })) })),
+                    a: sk.assets, tx: sk.texts, snap: sk.snap, brush: sk.brush, customT: sk.customT, eraserM: sk.eraserM, seq: sk.seq }));
+                if (sk.under && (sk.under.src || '').length < 3e6) localStorage.setItem('genarch_sketch_under', JSON.stringify(sk.under)); else localStorage.removeItem('genarch_sketch_under');
             } catch (_) { /* storage full or blocked: the sketch still works */ }
         }, 400);
     }
     function skRestore() {
         try {
             const o = JSON.parse(localStorage.getItem('genarch_sketch') || 'null');
-            if (!o || (!o.s.length && !o.a.length)) return;
-            sk.strokes = o.s; sk.assets = o.a; sk.snap = !!o.snap; sk.size = o.size || 1; sk.seq = o.seq || 1000;
+            if (o) Object.assign(sk, { brush: SK_BRUSHES[o.brush] ? o.brush : 'w115', customT: o.customT || 0.2, eraserM: o.eraserM || 0.25 });
+            const u = JSON.parse(localStorage.getItem('genarch_sketch_under') || 'null');
+            if (u && u.src) skSetUnder(u);
+            if (!o || (!o.s.length && !o.a.length && !(o.tx || []).length)) return;
+            sk.strokes = o.s; sk.assets = o.a; sk.texts = o.tx || []; sk.snap = !!o.snap; sk.seq = o.seq || 1000;
         } catch (_) {}
     }
     function skSync() {
@@ -3699,7 +3809,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         if (u) u.disabled = !sk.hist.length;
         if (r) r.disabled = !sk.redo.length;
         document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === sk.tool));
-        document.querySelectorAll('#dock-sketch [data-size]').forEach((b) => b.classList.toggle('on', +b.dataset.size === sk.size));
+        document.querySelectorAll('#dock-sketch [data-brush]').forEach((b) => b.classList.toggle('on', b.dataset.brush === sk.brush));
+        document.querySelectorAll('#dock-sketch [data-er]').forEach((b) => b.classList.toggle('on', +b.dataset.er === sk.eraserM));
+        document.querySelectorAll('#dock-sketch [data-ts]').forEach((b) => b.classList.toggle('on', +b.dataset.ts === sk.textSize));
+        ['brush', 'eraser', 'text'].forEach((t) => { const r = E('sk-sub-' + t); if (r) r.classList.toggle('hidden', sk.tool !== t); });
+        const ct = E('sk-custom-t'); if (ct) { ct.classList.toggle('hidden', sk.brush !== 'custom'); if (document.activeElement !== ct) ct.value = Math.round(sk.customT * 1000); }
+        const bn = E('sk-brush-note'); if (bn) bn.textContent = sk.brush === 'pen' ? 'notes, arrows, dimension lines — never a wall' : sk.brush === 'zone' ? 'splits an open plan into rooms for the areas — not a wall' : `${Math.round(skBrushT() * 1000)} mm wall · the line you draw is its centre`;
         const sn = E('sk-snap'); if (sn) sn.classList.toggle('on', sk.snap);
         const st = E('sk-straight'); if (st) st.classList.toggle('on', !!sk.straight);
         const c = E('sk-clean');
@@ -3852,11 +3967,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     function drawSketch() {
         if (!sk) return;
         const z = state.viewport.zoom, toS = (p) => worldToScreen(p.x, p.y);
-        sk.strokes.forEach((s) => drawPencil(ctx, s.pts, toS, z, s.id));
-        if (sk.cur) drawPencil(ctx, sk.cur.pts, toS, z, sk.cur.id);
+        skDrawUnder(z);
+        sk.strokes.forEach((s) => skDrawStroke(ctx, s, toS, z));
+        if (sk.cur) skDrawStroke(ctx, sk.cur, toS, z);
         if (sk.line) {                                              // straight line in progress, with its length
             const L = sk.line, a = toS(L.a), b = toS(L.b);
-            drawPencil(ctx, skLinePts(L.a, L.b, L.w, L.id), toS, z, L.id);
+            skDrawStroke(ctx, { id: L.id, t: L.t, kind: L.kind, pts: skLinePts(L.a, L.b, L.w, L.id) }, toS, z);
             const m = Math.hypot(L.b.x - L.a.x, L.b.y - L.a.y) / SK_M, ang = Math.round(((Math.atan2(L.a.y - L.b.y, L.b.x - L.a.x) * 180 / Math.PI) + 360) % 360);
             ctx.save(); ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center';
             ctx.fillText(`${skFmt(m)} · ${ang}°`, (a.x + b.x) / 2, (a.y + b.y) / 2 - 10); ctx.restore();
@@ -3916,6 +4032,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             if (sk.snapMark) { const q = toS(sk.snapMark); ctx.strokeStyle = '#2f9e5b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, 8, 0, Math.PI * 2); ctx.stroke(); }
             ctx.restore();
         }
+        skDrawAreas(skCleanFrame(), z);                              // v4.3: room areas on the clean plan
+        try { drawCamExtras(); } catch (_) {}                         // v4.3: other cameras, suggested views
+        skDrawTexts(z);
+        skDrawGuides();
+        if (sk.on && sk.sel && !sk.drag) skDrawDims(z); else sk.dims = [];
+        if (sk.measure && sk.measure.pts.length) { const a = worldToScreen(sk.measure.pts[0].x, sk.measure.pts[0].y), b = sk.measure.pts[1] ? worldToScreen(sk.measure.pts[1].x, sk.measure.pts[1].y) : mouseLast; ctx.save(); ctx.strokeStyle = '#4a7bd0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore(); }
         sk.flags.forEach((f) => {                                    // gaps the clean-up left open
             const p = worldToScreen(f.x, f.y);
             ctx.save(); ctx.strokeStyle = '#d23b2a'; ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
@@ -3927,7 +4049,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         }
         if (sk.on && sk.tool === 'eraser' && !sk.drag) {
             ctx.save(); ctx.strokeStyle = 'rgba(60,60,70,.55)'; ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.arc(mouseLast.x, mouseLast.y, 11, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            ctx.beginPath(); ctx.arc(mouseLast.x, mouseLast.y, Math.max(3, sk.eraserM * SK_M * z), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
         skBars();
     }
@@ -3956,8 +4078,11 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         if (a) {
             const { d } = skSize(a), q = worldToScreen(a.x, a.y + Math.max(d, 0.3 * SK_M) / 2), z = state.viewport.zoom;
             ab.style.left = Math.round(q.x) + 'px'; ab.style.top = Math.round(q.y + 14 / Math.max(z, 0.5) + 8) + 'px';
-            const t = `${(SK_BY[a.key] || {}).name || a.key} · ${a.w.toFixed(2)}${SK_OPEN(a) ? '' : ' × ' + a.d.toFixed(2)} m`;
+            const t = (SK_BY[a.key] || {}).name || a.key;
             if (E('sk-selname').textContent !== t) E('sk-selname').textContent = t;
+            const fill = (id, v, show) => { const el = E(id); el.style.display = show ? '' : 'none'; if (document.activeElement !== el) el.value = v; };
+            fill('sk-aw', a.w.toFixed(2), true); fill('sk-ad', a.d.toFixed(2), !SK_OPEN(a)); fill('sk-arot', Math.round(a.rot), true);
+            ab.querySelectorAll('.sk-x2').forEach((x, i) => { x.style.display = (i === 0 && SK_OPEN(a)) ? 'none' : ''; });
             E('sk-flip').title = SK_OPEN(a) ? 'Flip the hinge side (F)' : 'Mirror (F)';
         }
         const F = sk.on && sk.wsel >= 0 && !(sk.drag && sk.drag.kind === 'wall') ? skCleanFrame() : null, w = F && F.ok ? F.v.walls[sk.wsel] : null;
@@ -3976,19 +4101,20 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     }
     // ---------- pointer input (runs before the grid's own mouse handlers) ----------
     let skOwn = false;
+    // v4.3: the brush is a size ON THE GRID (metres), so zooming in never changes what a stroke means;
+    // pen pressure or mouse speed only shade it +-20 %
     const skWidth = (e, last) => {
-        const z = state.viewport.zoom;
-        let w;
-        if (e.pointerType === 'pen' && e.pressure > 0) w = 1.2 + e.pressure * 4.2;            // pressure
-        else if (last) {                                                                      // speed: fast = thin
+        let m;
+        if (e.pointerType === 'pen' && e.pressure > 0) m = 0.8 + e.pressure * 0.4;
+        else if (last) {
             const dt = Math.max(1, e.timeStamp - last.t), v = Math.hypot(e.clientX - last.sx, e.clientY - last.sy) / dt;
-            w = Math.max(1.4, Math.min(4.6, 4.6 - v * 2.4));
-            w = last.ws * 0.65 + w * 0.35;
-        } else w = 3.2;
-        return { screen: w * sk.size, world: (w * sk.size) / z };
+            m = Math.max(0.8, Math.min(1.2, 1.2 - v * 0.2));
+            m = last.ws * 0.65 + m * 0.35;
+        } else m = 1;
+        return { screen: m, world: skBrushT() * SK_M * m };
     };
     function skEraseAt(wx, wy) {
-        const r = 11 / state.viewport.zoom;
+        const r = sk.eraserM * SK_M;                          // v4.3: eraser size is on the grid too
         let changed = false;
         const out = [];
         sk.strokes.forEach((s) => {
@@ -4005,9 +4131,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             });
             if (run.length) runs.push(run);
             if (runs.length === 1 && runs[0].length === s.pts.length) { out.push(s); return; }
-            runs.filter((q) => q.length >= 2).forEach((q) => out.push({ id: sk.seq++, pts: q }));
+            runs.filter((q) => q.length >= 2).forEach((q) => out.push({ id: sk.seq++, pts: q, t: s.t, kind: s.kind }));
         });
         if (changed) sk.strokes = out;
+        const nt = sk.texts.length;
+        sk.texts = sk.texts.filter((tx) => !skTextHit(tx, wx, wy, r));
+        if (sk.texts.length !== nt) { changed = true; sk.tsel = null; }
         const a = skHitAsset(wx, wy);
         if (a) { sk.assets = sk.assets.filter((q) => q !== a); if (sk.sel === a) sk.sel = null; changed = true; }
         return changed;
@@ -4016,7 +4145,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     function skLineEnd(a, p) {
         const dx = p.x - a.x, dy = p.y - a.y, L = Math.hypot(dx, dy);
         const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
-        const len = sk.snap ? Math.round(L / skStep()) * skStep() : L;
+        const len = sk.gs ? Math.round(L / skStep()) * skStep() : L;
         return { x: a.x + Math.cos(ang) * len, y: a.y + Math.sin(ang) * len };
     }
     function skLineStart(p) {                                   // pick up from the end of a line already drawn
@@ -4025,12 +4154,28 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             const d = Math.hypot(q.x - p.x, q.y - p.y);
             if (d <= SKR.CHAIN_M * SK_M && (!best || d < best.d)) best = { d, x: q.x, y: q.y };
         }));
-        return best ? { x: best.x, y: best.y } : (sk.snap ? skGrid(p) : p);
+        return best ? { x: best.x, y: best.y } : (sk.gs ? skGrid(p) : p);
     }
     viewportEl.addEventListener('pointerdown', (e) => {
         skOwn = false;
         if (!sk.on || e.button !== 0 || sk.space || state.align || state.scale.picking || (state.labels && state.labels.adding)) return;
         const w = screenToWorld(e.clientX, e.clientY);
+        sk.gs = sk.snap || e.ctrlKey || e.metaKey;
+        // v4.3: measuring the tracing underlay, a distance label of the selected item, texts
+        if (sk.measure) {
+            sk.measure.pts.push(w);
+            if (sk.measure.pts.length === 2) { const inp = E('sk-dimin'); Object.assign(inp.style, { left: (e.clientX - 34) + 'px', top: (e.clientY + 12) + 'px', display: 'block' }); inp.value = ''; inp.placeholder = 'm'; inp.dataset.dir = 'measure'; setTimeout(() => inp.focus(), 0); }
+            skOwn = true; e.preventDefault(); return;
+        }
+        const dm = sk.sel ? skDimAt(e.clientX, e.clientY) : null;
+        if (dm) { skDimEdit(dm); skOwn = true; e.preventDefault(); return; }
+        const th = sk.tool !== 'eraser' && sk.tool !== 'text' ? skHitText(w.x, w.y) : null;
+        if (th) {
+            skPush(); sk.tsel = th; sk.sel = null; sk.wsel = -1; sk.osel = -1;
+            sk.drag = { kind: 'text', t: th, gx: w.x - th.x, gy: w.y - th.y, moved: false };
+            skOwn = true; e.preventDefault(); return;
+        }
+        if (sk.tool !== 'text') sk.tsel = null;
         // v4.2: + Wall on the clean plan, the selected wall's ends, its openings, then the sketch's assets / walls / tool
         const Fc = skCleanFrame();
         if (sk.addWall && Fc && Fc.ok) {
@@ -4068,19 +4213,26 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             skOwn = true; e.preventDefault(); return;
         }
         sk.wsel = -1; sk.osel = -1;
+        if (sk.tool !== 'eraser' && skInUnder(w)) {                 // an unlocked underlay moves until you lock it
+            sk.drag = { kind: 'under', gx: w.x - sk.under.x, gy: w.y - sk.under.y }; skOwn = true; e.preventDefault(); return;
+        }
         if (sk.tool === 'eraser') { skPush(); if (!skEraseAt(w.x, w.y)) sk.hist.pop(); sk.drag = { kind: 'erase', any: false }; skSync(); }
+        else if (sk.tool === 'text') { skTextAt(w); }
         else if (e.shiftKey || sk.straight) {
             const a = skLineStart(w), wd = skWidth(e, null);
-            sk.line = { a, b: a, w: wd.world, id: sk.seq++ };
+            sk.line = { a, b: a, w: wd.world, id: sk.seq++, t: skBrushT(), kind: skBrushKind() };
         } else {
-            const wd = skWidth(e, null), p0 = sk.snap ? skGrid(w) : w;
-            sk.cur = { id: sk.seq++, pts: [{ x: p0.x, y: p0.y, w: wd.world }], last: { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen } };
+            const wd = skWidth(e, null), p0 = sk.gs ? skGrid(w) : w;
+            sk.cur = { id: sk.seq++, t: skBrushT(), kind: skBrushKind(), pts: [{ x: p0.x, y: p0.y, w: wd.world }], last: { sx: e.clientX, sy: e.clientY, t: e.timeStamp, ws: wd.screen } };
         }
         skOwn = true; e.preventDefault();
     });
     window.addEventListener('pointermove', (e) => {
         if (!sk.on) return;
+        sk.gs = sk.snap || e.ctrlKey || e.metaKey;                 // v4.3: hold Ctrl to snap to the grid
         const w = screenToWorld(e.clientX, e.clientY);
+        if (sk.drag && sk.drag.kind === 'text') { skTextDrag(sk.drag, w); return; }
+        if (sk.drag && sk.drag.kind === 'under') { sk.under.x = w.x - sk.drag.gx; sk.under.y = w.y - sk.drag.gy; sk.drag.moved = true; return; }
         if (sk.line) { sk.line.b = skLineEnd(sk.line.a, w); return; }
         if (sk.cur) {
             const L = sk.cur.last;
@@ -4101,9 +4253,10 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         if (D.kind === 'move') {
             D.moved = true;
             let p = { x: w.x - D.gx, y: w.y - D.gy };
-            if (sk.snap && !SK_OPEN(a)) p = { x: Math.round(p.x / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M, y: Math.round(p.y / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M };
+            if (sk.gs && !SK_OPEN(a)) p = { x: Math.round(p.x / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M, y: Math.round(p.y / (SKR.EDIT_STEP_M * SK_M)) * SKR.EDIT_STEP_M * SK_M };
             a.x = p.x; a.y = p.y;
             if (SK_OPEN(a)) skSnapOpening(a, e.shiftKey);
+            if (!e.shiftKey) skAlign(a); else sk.guides = [];          // v4.3: line up with other items
             return;
         }
         if (D.kind === 'rot') {
@@ -4118,12 +4271,12 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     window.addEventListener('pointerup', () => {
         if (sk.line) {
             const L = sk.line; sk.line = null;
-            if (Math.hypot(L.b.x - L.a.x, L.b.y - L.a.y) > 4) { skPush(); sk.strokes.push({ id: L.id, pts: skLinePts(L.a, L.b, L.w, L.id) }); sk.flags = []; }
+            if (Math.hypot(L.b.x - L.a.x, L.b.y - L.a.y) > 4) { skPush(); sk.strokes.push({ id: L.id, t: L.t, kind: L.kind, pts: skLinePts(L.a, L.b, L.w, L.id) }); sk.flags = []; }
         } else if (sk.cur) {
             const s = sk.cur; sk.cur = null;
             if (s.pts.length >= 2) {
-                if (sk.snap) { const e1 = skGrid(s.pts[s.pts.length - 1]); s.pts[s.pts.length - 1].x = e1.x; s.pts[s.pts.length - 1].y = e1.y; }
-                skPush(); sk.strokes.push({ id: s.id, pts: s.pts });
+                if (sk.gs) { const e1 = skGrid(s.pts[s.pts.length - 1]); s.pts[s.pts.length - 1].x = e1.x; s.pts[s.pts.length - 1].y = e1.y; }
+                skPush(); sk.strokes.push({ id: s.id, t: s.t, kind: s.kind, pts: s.pts });
             }
             sk.flags = [];
         } else if (sk.drag) {
@@ -4131,6 +4284,9 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             if (D.kind === 'erase' && !D.any && sk.hist.length && sk.hist[sk.hist.length - 1] === skSave()) sk.hist.pop();
             if (D.kind === 'rot' && SK_OPEN(D.a)) skSnapOpening(D.a, false);          // a turned door stays on its wall, swing kept
             if (D.kind === 'move' && !D.moved && sk.hist.length) sk.hist.pop();
+            if (D.kind === 'text' && !D.moved && sk.hist.length) sk.hist.pop();
+            if (D.kind === 'under' && D.moved) skStore();
+            sk.guides = [];
             sk.drag = null;
             if (D.kind === 'wall' && D.moved) skWallCommit(D);
             if ((D.kind === 'wend' || D.kind === 'open') && D.moved) { skCommitVec(D.orig, state.floors[0].sketchVec); sk.snapMark = null; }
@@ -4150,15 +4306,22 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         if (!sk.on || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
         if (e.code === 'Space') { sk.space = true; viewportEl.style.cursor = 'grab'; e.preventDefault(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && sk.sel) { e.preventDefault(); skDuplicate(); return; }
+        if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'x')) { if (skCopy(e.key.toLowerCase() === 'x')) e.preventDefault(); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') { if (skPaste()) e.preventDefault(); return; }
+        const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+        if (arrows[e.key] && (sk.sel || sk.tsel) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopImmediatePropagation(); skNudge(...arrows[e.key], e.shiftKey); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const k = e.key.toLowerCase();
         if (k === 'b') { sk.tool = 'brush'; skSync(); }
         else if (k === 'e') { sk.tool = 'eraser'; skSync(); }
+        else if (k === 't') { sk.tool = 'text'; skSync(); }
+        else if (k === 'p') { sk.tool = 'brush'; sk.brush = 'pen'; skSync(); }
         else if (k === 'g') { sk.snap = !sk.snap; skSync(); skStore(); toast(sk.snap ? 'Snap to grid on' : 'Snap to grid off'); }
+        else if ((e.key === 'Delete' || e.key === 'Backspace') && sk.tsel) { e.preventDefault(); e.stopImmediatePropagation(); skPush(); sk.texts = sk.texts.filter((q) => q !== sk.tsel); sk.tsel = null; }
         else if ((e.key === 'Delete' || e.key === 'Backspace') && (sk.sel || sk.wsel >= 0 || sk.osel >= 0)) { e.preventDefault(); e.stopImmediatePropagation(); sk.sel ? skDeleteSel() : sk.osel >= 0 ? skOpenEdit((v) => { v.openings.splice(sk.osel, 1); sk.osel = -1; }) : skWallDelete(); }
         else if (sk.sel && k === 'r') skTurn(e.shiftKey ? -90 : 90);
         else if (sk.sel && k === 'f') skFlip();
-        else if (e.key === 'Escape') { if (sk.addWall) { sk.addWall = false; skSync(); } else if (sk.sel || sk.wsel >= 0 || sk.osel >= 0) { sk.sel = null; sk.wsel = -1; sk.osel = -1; } else skOpen(false); }
+        else if (e.key === 'Escape') { if (sk.measure) { sk.measure = null; } else if (sk.addWall) { sk.addWall = false; skSync(); } else if (sk.sel || sk.wsel >= 0 || sk.osel >= 0) { sk.sel = null; sk.wsel = -1; sk.osel = -1; } else skOpen(false); }
     }, true);
     window.addEventListener('keyup', (e) => { if (e.code === 'Space') sk.space = false; });
 
@@ -4236,14 +4399,14 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                 let ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 180) % 180;
                 const snapTo = [0, 45, 90, 135, 180].find((t) => Math.abs(ang - t) <= SKR.SNAP_DEG);
                 if (snapTo !== undefined) ang = snapTo % 180;
-                segs.push({ ang, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, L, a, b });
+                segs.push({ ang, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, L, a, b, t: s.t || null });
             }
         });
         // a) clusters: same angle, close parallel offset, overlapping or nearly touching along the line
         const dirOf = (ang) => ({ x: Math.cos(ang * Math.PI / 180), y: Math.sin(ang * Math.PI / 180) });
         let cl = segs.sort((u, v) => v.L - u.L).map((s) => {
             const d = dirOf(s.ang), n = { x: -d.y, y: d.x }, ta = s.a.x * d.x + s.a.y * d.y, tb = s.b.x * d.x + s.b.y * d.y;
-            return { ang: s.ang, off: s.mid.x * n.x + s.mid.y * n.y, t0: Math.min(ta, tb), t1: Math.max(ta, tb), wsum: s.L };
+            return { ang: s.ang, off: s.mid.x * n.x + s.mid.y * n.y, t0: Math.min(ta, tb), t1: Math.max(ta, tb), wsum: s.L, tw: s.t ? s.t * s.L : 0, tl: s.t ? s.L : 0 };
         });
         const angDiff = (p, q) => { const d = Math.abs(p - q) % 180; return Math.min(d, 180 - d); };
         for (let pass = 0; pass < 4; pass++) {
@@ -4254,7 +4417,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                     && c.t0 <= o.t1 + SKR.GAP_M && c.t1 >= o.t0 - SKR.GAP_M);
                 if (m) {
                     const W = m.wsum + c.wsum;
-                    m.off = (m.off * m.wsum + c.off * c.wsum) / W; m.t0 = Math.min(m.t0, c.t0); m.t1 = Math.max(m.t1, c.t1); m.wsum = W; merged = true;
+                    m.off = (m.off * m.wsum + c.off * c.wsum) / W; m.t0 = Math.min(m.t0, c.t0); m.t1 = Math.max(m.t1, c.t1); m.wsum = W; m.tw += c.tw; m.tl += c.tl; merged = true;
                 } else out.push(Object.assign({}, c));
             });
             cl = out;
@@ -4267,7 +4430,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             const axis = c.ang % 90 === 0;
             const off = axis ? g(c.off) : c.off, t0 = axis ? g(c.t0) : c.t0, t1 = axis ? g(c.t1) : c.t1;
             const P = (t) => ({ x: n.x * off + d.x * t, y: n.y * off + d.y * t });
-            return { a: P(t0), b: P(t1) };
+            return { a: P(t0), b: P(t1), tt: c.tl ? Math.round(c.tw / c.tl * 200) / 200 : null };   // drawn thickness, to 5 mm
         }).filter((w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) >= SKR.MIN_SEG_M);
         // c) collinear pieces: close small gaps (or any gap a door / window sits in); flag the rest
         const flags = [];
@@ -4286,7 +4449,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                 const mid = gap > 0 ? (ib[0] > ia[1] ? (ia[1] + ib[0]) / 2 : (ib[1] + ia[0]) / 2) : 0;
                 const off = A.a.x * n.x + A.a.y * n.y, P = (tt) => ({ x: n.x * off + d.x * tt, y: n.y * off + d.y * tt });
                 if (gap <= SKR.CLOSE_M || coveredByOpening(P(mid))) {
-                    walls[i] = { a: P(Math.min(ia[0], ib[0])), b: P(Math.max(ia[1], ib[1])) };
+                    walls[i] = { a: P(Math.min(ia[0], ib[0])), b: P(Math.max(ia[1], ib[1])), tt: A.tt || B.tt || null };
                     walls.splice(j, 1); changed = true; break outer;
                 }
             }
@@ -4348,7 +4511,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                 const f = fi / 5, p = G({ x: w.a.x + d.x * L * f + n.x * sgn * 0.3, y: w.a.y + d.y * L * f + n.y * sgn * 0.3 }), x = Math.round(p.x), y = Math.round(p.y);
                 if (x >= 0 && y >= 0 && x < gw && y < gh && outside[y * gw + x]) ext++;
             }
-            w.t = ext >= 2 ? SKR.EXT_T : SKR.INT_T;
+            w.t = w.tt || (ext >= 2 ? SKR.EXT_T : SKR.INT_T);         // v4.3: the thickness you drew with wins
             w.ext = ext >= 2;
         });
         return { walls, flags };
@@ -4372,7 +4535,8 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             // e) the handwriting (small strokes) is read with one reasoning call; the clean-up itself is charged here
             const all = sk.strokes.flatMap((s) => s.pts.map(skM)), bb = skBBox(all);
             bb.x0 -= 0.5; bb.y0 -= 0.5; bb.x1 += 0.5; bb.y1 += 0.5;
-            const small = sk.strokes.filter((s) => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < SKR.SMALL_M; });
+            // pen strokes are notes; small strokes of any brush are handwriting; zone lines only split areas
+            const small = sk.strokes.filter((s) => s.kind !== 'zone' && (s.kind === 'pen' || (() => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < SKR.SMALL_M; })()));
             const fd = new FormData();
             if (small.length) { const pg = await skSketchPng(bb, Math.min(80, 1800 / Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0))); fd.append('image', pg.blob, 'sketch.png'); }
             const r = await fetch(`${BASE()}/sketch/cleanup`, { method: 'POST', body: fd });
@@ -4381,8 +4545,13 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             refreshMe();
             const toW = (u) => ({ x: bb.x0 + u[0] * (bb.x1 - bb.x0), y: bb.y0 + u[1] * (bb.y1 - bb.y0) });
             const texts = (rd.texts || []).map((t) => Object.assign({}, t, t.box ? { b: { x0: toW([t.box[0], t.box[1]]).x, y0: toW([t.box[0], t.box[1]]).y, x1: toW([t.box[2], t.box[3]]).x, y1: toW([t.box[2], t.box[3]]).y } } : {}));
+            sk.texts.forEach((tx) => {                          // v4.3: typed text is read directly (no AI)
+                const k = skParseText(tx.text), bx = skTextBox(tx);
+                if (k.kind === 'note') return;
+                texts.push(Object.assign({ text: tx.text, typed: true, b: { x0: bx.x0 / SK_M, y0: bx.y0 / SK_M, x1: bx.x1 / SK_M, y1: bx.y1 / SK_M } }, k));
+            });
             const inText = (s) => { const b = skBBox(s.pts.map(skM)); return texts.some((t) => t.b && t.kind !== 'note' && b.x0 >= t.b.x0 - 0.15 && b.x1 <= t.b.x1 + 0.15 && b.y0 >= t.b.y0 - 0.15 && b.y1 <= t.b.y1 + 0.15); };
-            const wallStrokes = sk.strokes.filter((s) => !small.includes(s) && !inText(s));
+            const wallStrokes = sk.strokes.filter((s) => !small.includes(s) && s.kind !== 'zone' && s.kind !== 'pen' && !inText(s));
             const opens = sk.assets.filter(SK_OPEN).map((a) => ({ ...skM(a), w: a.w, a }));
             const { walls, flags } = skCleanWalls(wallStrokes, opens);
             if (!walls.length) throw new Error('No walls found in the sketch — draw them as longer lines');
@@ -4415,9 +4584,15 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
                 } else vec.furniture.push({ key: a.key, rule: t.rule || a.key, name: t.name, cls: t.cls, x: p.x, y: p.y, w: a.w, d: a.d, rot: a.rot, flip: !!a.flip });
             });
             vec.rooms = texts.filter((t) => t.kind === 'room' && t.b && t.text).map((t) => ({ text: t.text, ...S({ x: (t.b.x0 + t.b.x1) / 2, y: (t.b.y0 + t.b.y1) / 2 }) }));
+            vec.zones = [];                                     // v4.3: zone lines (areas only, never walls)
+            sk.strokes.filter((s) => s.kind === 'zone').forEach((s) => {
+                const q = skRDP(s.pts.map(skM), SKR.RDP_M);
+                for (let i = 0; i < q.length - 1; i++) if (Math.hypot(q[i + 1].x - q[i].x, q[i + 1].y - q[i].y) >= SKR.MIN_SEG_M) vec.zones.push({ a: S(q[i]), b: S(q[i + 1]) });
+            });
             if (f0.fromSketch && f0.sketchVec) sk.hist.push(skSave());          // undo brings back the previous clean plan
             await skBuildPlan(vec, true);
             sk.flags = flags.map((p) => ({ x: p.x * SK_M, y: p.y * SK_M }));
+            state.floors[0].cleanFlags = flags.map(S);
             const bits = [`${vec.walls.length} wall${vec.walls.length > 1 ? 's' : ''}`];
             if (vec.openings.length) bits.push(`${vec.openings.length} opening${vec.openings.length > 1 ? 's' : ''}`);
             if (vec.furniture.length) bits.push(`${vec.furniture.length} item${vec.furniture.length > 1 ? 's' : ''}`);
@@ -4427,7 +4602,8 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             chatNote(`Clean plan ready · ${bits.join(' · ')}. Click any wall of it to type its length, drag it, or change its thickness.`
                 + (flags.length ? ` ${flags.length} open gap${flags.length > 1 ? 's are' : ' is'} ringed in red on your sketch — close ${flags.length > 1 ? 'them' : 'it'} and clean up again, or keep it open.` : '')
                 + ' Got a look in mind for the sofa, wardrobe or chairs? Add a reference picture for each.',
-                [{ v: 'refs', label: 'Add reference pictures' }], (v) => { if (v === 'refs') refsOpen(true); }, '✎');
+                [...(flags.length ? [{ v: 'gaps', label: 'Close the gaps' }] : []), { v: 'refs', label: 'Add reference pictures' }],
+                (v) => { if (v === 'refs') refsOpen(true); if (v === 'gaps') skCloseGaps(); }, '✎');
             skFit();
         } catch (err) {
             toast(err.message || 'Clean up did not run');
@@ -4445,6 +4621,8 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     // draws the neat plan from its walls / openings / furniture (local metres) and puts it on the grid
     async function skBuildPlan(vec, isNew) {
         vec.walls.forEach((w) => { if (w.a.x > w.b.x + 1e-6 || (Math.abs(w.a.x - w.b.x) < 1e-6 && w.a.y > w.b.y)) { const t = w.a; w.a = w.b; w.b = t; } });
+        vec.zones = vec.zones || [];
+        try { skClearCorners(vec); } catch (_) {}                 // v4.3: openings keep clear of the corners
         const f = state.floors[0], oldFrame = !isNew ? skCleanFrame() : null, oldOpacity = f.opacity;
         const pb = skBBox(vec.walls.flatMap((w) => [w.a, w.b]).concat(vec.furniture.map((q) => ({ x: q.x, y: q.y }))));
         pb.x0 -= SKR.MARGIN_M; pb.y0 -= SKR.MARGIN_M; pb.x1 += SKR.MARGIN_M; pb.y1 += SKR.MARGIN_M;
@@ -4468,7 +4646,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         });
         vec.furniture.forEach((q) => { const p = X(q); c.save(); c.translate(p.x, p.y); c.rotate(q.rot * Math.PI / 180); c.strokeStyle = '#1d1f25'; c.lineWidth = 2; skArt(c, q.key, q.w, q.d, P, q.flip); c.restore(); });
         c.fillStyle = '#6b6f7a'; c.font = `600 ${Math.round(0.22 * P)}px Inter, system-ui, sans-serif`; c.textAlign = 'center';
-        vec.rooms.forEach((rr) => { const p = X(rr); c.fillText(rr.text.toUpperCase(), p.x, p.y); });
+        // v4.3: room names and areas are shown over the plan (not burnt into the picture the AI reads)
         const sketchData = { plan_w: W, plan_h: H, px_per_m: P,
             walls: vec.walls.map((w) => ({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) })),
             openings: vec.openings.map((q) => ({ kind: q.kind, c: toPx(q), w: +(q.w * P).toFixed(1), ang: +q.ang.toFixed(2), t: +(q.t * P).toFixed(1) })),
@@ -4490,6 +4668,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         }
         f.x = A.x + (pb.x0 + W / (2 * P)) * SK_M; f.y = A.y + (pb.y0 + H / (2 * P)) * SK_M;
         if (!isNew) { f.opacity = oldOpacity; E('img-opacity').value = oldOpacity; }
+        try { f.cleanAreas = skAreas(vec); } catch (e) { f.cleanAreas = []; }
         Object.assign(f, { fromSketch: true, sketchVec: vec, cleanPB: pb, sketchData, sketchRooms: vec.rooms.map((rr) => rr.text), sketchNorth: vec.north,
             traceId: null, traceSig: null, labelModel: null, labelItems: null, labelsSeen: false, walls: null });
         lastSnap = null; checkpoint();
@@ -4723,6 +4902,355 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         skCommitVec(orig, v);
     }
 
+    // ================= v4.3 SKETCHBOOK TOOLS =================
+    // strokes: a wall stroke is drawn as its real thickness (equal on both sides of the line you drew);
+    // the pen is a thin pencil line for notes; a zone line is dashed (it only splits areas)
+    function skDrawStroke(c, s, toS, z) {
+        if (!s || s.pts.length < 2) return;
+        if (s.kind === 'zone') {
+            c.save(); c.setLineDash([7, 5]); c.lineWidth = 1.6; c.strokeStyle = 'rgba(160,82,45,.85)'; c.lineCap = 'round';
+            c.beginPath(); s.pts.forEach((q, i) => { const p = toS(q); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.stroke(); c.restore();
+            return;
+        }
+        if (s.kind === 'wall' && s.t) {
+            c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+            c.strokeStyle = 'rgba(43,47,58,.30)'; c.lineWidth = Math.max(1.5, s.t * SK_M * z);
+            c.beginPath(); s.pts.forEach((q, i) => { const p = toS(q); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.stroke();
+            c.restore();
+            drawPencil(c, s.pts.map((q) => ({ x: q.x, y: q.y, w: 1.1 / z })), toS, z, s.id);    // the centre line, in pencil
+            return;
+        }
+        drawPencil(c, s.pts, toS, z, s.id);
+    }
+    // ---------- tracing underlay: an existing plan to draw over (never sent to the AI) ----------
+    function skSetUnder(u) {
+        sk.under = u; sk.underImg = null;
+        if (!u) { skUnderUI(); return; }
+        const img = new Image();
+        img.onload = () => { sk.underImg = img; if (!u.w) { const s = Math.min(1, (12 * SK_M) / img.width); u.w = img.width * s; u.h = img.height * s; } skUnderUI(); };
+        img.src = u.src;
+    }
+    function skDrawUnder(z) {
+        const u = sk.under; if (!u || !sk.underImg) return;
+        const p = worldToScreen(u.x - u.w / 2, u.y - u.h / 2);
+        ctx.save(); ctx.globalAlpha = u.opacity == null ? 0.45 : u.opacity;
+        ctx.drawImage(sk.underImg, p.x, p.y, u.w * z, u.h * z);
+        if (!u.locked && sk.on) { ctx.globalAlpha = 1; ctx.setLineDash([6, 4]); ctx.strokeStyle = '#4a7bd0'; ctx.lineWidth = 1.2; ctx.strokeRect(p.x, p.y, u.w * z, u.h * z); }
+        ctx.restore();
+    }
+    const skInUnder = (w) => { const u = sk.under; return !!(u && sk.underImg && !u.locked && Math.abs(w.x - u.x) <= u.w / 2 && Math.abs(w.y - u.y) <= u.h / 2); };
+    function skUnderUI() {
+        const row = E('sk-under-row'); if (!row) return;
+        row.classList.toggle('hidden', !sk.under);
+        if (sk.under) { E('sk-under-op').value = sk.under.opacity == null ? 0.45 : sk.under.opacity; E('sk-under-lock').textContent = sk.under.locked ? '🔒 Locked' : '🔓 Lock'; }
+    }
+    // ---------- text on the grid (handwritten font) ----------
+    function skTextBox(tx) {                                    // world box of a text
+        const z = state.viewport.zoom, px = tx.size * SK_M * z;
+        ctx.save(); ctx.font = `${px}px ${HAND}`; const wpx = ctx.measureText(tx.text || ' ').width; ctx.restore();
+        const w = wpx / z, h = tx.size * SK_M * 1.25;
+        return { x0: tx.x, y0: tx.y - h * 0.8, x1: tx.x + w, y1: tx.y + h * 0.25 };
+    }
+    function skTextHit(tx, wx, wy, pad) {
+        const b = skTextBox(tx), p = pad || 4 / state.viewport.zoom;
+        return wx >= b.x0 - p && wx <= b.x1 + p && wy >= b.y0 - p && wy <= b.y1 + p;
+    }
+    const skHitText = (wx, wy) => { for (let i = sk.texts.length - 1; i >= 0; i--) if (skTextHit(sk.texts[i], wx, wy)) return sk.texts[i]; return null; };
+    function skDrawTexts(z) {
+        sk.texts.forEach((tx) => {
+            if (tx === sk.tedit) return;
+            const p = worldToScreen(tx.x, tx.y);
+            ctx.save(); ctx.font = `${Math.max(4, tx.size * SK_M * z)}px ${HAND}`; ctx.fillStyle = '#2b2f3a'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText(tx.text, p.x, p.y);
+            if (sk.on && sk.tsel === tx) {
+                const b = skTextBox(tx), a = worldToScreen(b.x0, b.y0), c = worldToScreen(b.x1, b.y1);
+                ctx.setLineDash([4, 3]); ctx.strokeStyle = '#c0503f'; ctx.strokeRect(a.x - 3, a.y - 3, c.x - a.x + 6, c.y - a.y + 6);
+            }
+            ctx.restore();
+        });
+    }
+    function skTextAt(w) {
+        const hit = skHitText(w.x, w.y);
+        if (hit) { skTextEdit(hit); return; }
+        const p = sk.gs ? skGrid(w) : w;
+        const tx = { id: 't' + (sk.seq++), x: p.x, y: p.y, text: '', size: sk.textSize };
+        skPush(); sk.texts.push(tx); sk.tsel = tx; skTextEdit(tx, true);
+    }
+    function skTextEdit(tx, fresh) {
+        const inp = E('sk-textin'), z = state.viewport.zoom, p = worldToScreen(tx.x, tx.y), fs = Math.max(12, tx.size * SK_M * z);
+        sk.tedit = tx; sk.tsel = tx;
+        Object.assign(inp.style, { left: p.x + 'px', top: (p.y - fs * 1.05) + 'px', fontSize: fs + 'px', display: 'block' });
+        inp.value = tx.text; inp.dataset.fresh = fresh ? '1' : '';
+        setTimeout(() => { inp.focus(); inp.select(); }, 0);
+    }
+    function skTextDone(keep) {
+        const inp = E('sk-textin'), tx = sk.tedit; if (!tx) return;
+        inp.style.display = 'none'; sk.tedit = null;
+        const v = inp.value.trim();
+        if (!keep || !v) {
+            if (inp.dataset.fresh || !v) { sk.texts = sk.texts.filter((q) => q !== tx); if (inp.dataset.fresh && sk.hist.length) sk.hist.pop(); }
+        } else { if (!inp.dataset.fresh && v !== tx.text) skPush(); tx.text = v.slice(0, 80); }
+        skSync(); skStore();
+    }
+    function skTextDrag(D, w) {
+        let p = { x: w.x - D.gx, y: w.y - D.gy };
+        if (sk.gs) p = skGrid(p);
+        D.t.x = p.x; D.t.y = p.y; D.moved = true;
+    }
+    // ---------- smart guides: line an item up with the others (centres and edges) ----------
+    function skExt(a) {                                          // axis-aligned half sizes of a (turned) item
+        const { w, d } = skSize(a), r = a.rot * Math.PI / 180, c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
+        return { hx: (w * c + d * s) / 2, hy: (w * s + d * c) / 2 };
+    }
+    function skAlign(a) {
+        sk.guides = [];
+        const tol = 6 / state.viewport.zoom, me = skExt(a), open = SK_OPEN(a);
+        const horiz = open ? Math.abs(Math.cos(a.rot * Math.PI / 180)) > 0.7 : null;   // an opening only slides along its wall
+        let bx = null, by = null;
+        sk.assets.forEach((o) => {
+            if (o === a) return;
+            const ex = skExt(o);
+            if (!open || horiz) [[a.x, o.x], [a.x - me.hx, o.x - ex.hx], [a.x + me.hx, o.x + ex.hx]].forEach(([m, t]) => {
+                const d = t - m; if (Math.abs(d) < tol && (!bx || Math.abs(d) < Math.abs(bx.d))) bx = { d, o, x: t };
+            });
+            if (!open || !horiz) [[a.y, o.y], [a.y - me.hy, o.y - ex.hy], [a.y + me.hy, o.y + ex.hy]].forEach(([m, t]) => {
+                const d = t - m; if (Math.abs(d) < tol && (!by || Math.abs(d) < Math.abs(by.d))) by = { d, o, y: t };
+            });
+        });
+        if (bx) { a.x += bx.d; sk.guides.push({ x1: bx.x, y1: Math.min(a.y, bx.o.y) - 0.4 * SK_M, x2: bx.x, y2: Math.max(a.y, bx.o.y) + 0.4 * SK_M }); }
+        if (by) { a.y += by.d; sk.guides.push({ x1: Math.min(a.x, by.o.x) - 0.4 * SK_M, y1: by.y, x2: Math.max(a.x, by.o.x) + 0.4 * SK_M, y2: by.y }); }
+    }
+    function skDrawGuides() {
+        if (!sk.guides.length) return;
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#d23b6a'; ctx.lineWidth = 1;
+        sk.guides.forEach((g) => { const a = worldToScreen(g.x1, g.y1), b = worldToScreen(g.x2, g.y2); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+        ctx.restore();
+    }
+    // ---------- distances from the selected item to the walls around it (click one to type it) ----------
+    function skWallSegs() {
+        const out = [];
+        sk.strokes.forEach((s) => {
+            if (s.kind === 'pen' || s.kind === 'zone') return;
+            const st = Math.max(1, Math.floor(s.pts.length / 60));
+            for (let i = 0; i < s.pts.length - 1; i += st) { const q = s.pts[Math.min(s.pts.length - 1, i + st)]; out.push({ a: s.pts[i], b: q, h: ((s.t || 0) * SK_M) / 2 }); }
+        });
+        return out;
+    }
+    function skRay(o, d, segs) {                                  // nearest wall face along direction d from o (world px)
+        let best = null;
+        segs.forEach((g) => {
+            const r = { x: g.b.x - g.a.x, y: g.b.y - g.a.y }, den = d.x * r.y - d.y * r.x;
+            if (Math.abs(den) < 1e-9) return;
+            const t = ((g.a.x - o.x) * r.y - (g.a.y - o.y) * r.x) / den, u = ((g.a.x - o.x) * d.y - (g.a.y - o.y) * d.x) / den;
+            if (t > 0.5 && u >= -0.02 && u <= 1.02) { const tt = t - g.h; if (tt > 0 && (!best || tt < best)) best = tt; }
+        });
+        return best;
+    }
+    function skComputeDims() {
+        sk.dims = [];
+        const a = sk.on && sk.sel && !SK_OPEN(sk.sel) ? sk.sel : null;
+        if (!a) return;
+        const e = skExt(a), segs = skWallSegs(), lim = 6 * SK_M;
+        [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]].forEach(([dir, dx, dy]) => {
+            const o = { x: a.x + dx * e.hx, y: a.y + dy * e.hy }, dist = skRay(o, { x: dx, y: dy }, segs);
+            if (dist == null || dist > lim) return;
+            sk.dims.push({ dir, dx, dy, d: dist, o, e: { x: o.x + dx * dist, y: o.y + dy * dist } });
+        });
+    }
+    function skDrawDims(z) {
+        skComputeDims();
+        if (!sk.dims.length) return;
+        ctx.save(); ctx.strokeStyle = 'rgba(74,123,208,.9)'; ctx.fillStyle = '#2f5fae'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.font = `14px ${HAND}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        sk.dims.forEach((m) => {
+            const a = worldToScreen(m.o.x, m.o.y), b = worldToScreen(m.e.x, m.e.y);
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            const lx = (a.x + b.x) / 2 + (m.dy ? 16 : 0), ly = (a.y + b.y) / 2 + (m.dx ? -9 : 0);
+            m.sx = lx; m.sy = ly;
+            const t = `${Math.round(m.d / SK_M * 100)} cm`;
+            ctx.save(); ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,255,255,.9)'; const tw = ctx.measureText(t).width + 8; ctx.fillRect(lx - tw / 2, ly - 9, tw, 18); ctx.restore();
+            ctx.fillText(t, lx, ly);
+        });
+        ctx.restore();
+    }
+    function skDimAt(sx, sy) { return sk.dims.find((m) => m.sx != null && Math.abs(sx - m.sx) < 26 && Math.abs(sy - m.sy) < 11) || null; }
+    function skDimEdit(m) {
+        const inp = E('sk-dimin');
+        Object.assign(inp.style, { left: (m.sx - 34) + 'px', top: (m.sy - 13) + 'px', display: 'block' });
+        inp.value = Math.round(m.d / SK_M * 100); inp.dataset.dir = m.dir;
+        setTimeout(() => { inp.focus(); inp.select(); }, 0);
+    }
+    function skDimDone(keep) {
+        const inp = E('sk-dimin'); if (inp.style.display === 'none') return;
+        inp.style.display = 'none';
+        const a = sk.sel, m = sk.dims.find((q) => q.dir === inp.dataset.dir), cm = parseFloat(inp.value);
+        if (!keep || !a || !m || !(cm >= 0 && cm < 3000)) return;
+        const want = cm / 100 * SK_M, mv = m.d - want;              // move toward the wall by the difference
+        skPush(); a.x += m.dx * mv; a.y += m.dy * mv;
+    }
+    // ---------- copy / paste / nudge ----------
+    function skCopy(cut) {
+        const it = sk.sel ? { t: 'a', o: sk.sel } : sk.tsel ? { t: 't', o: sk.tsel } : null;
+        if (!it) return false;
+        sk.clip = JSON.parse(JSON.stringify(it));
+        if (cut) { skPush(); if (it.t === 'a') { sk.assets = sk.assets.filter((q) => q !== sk.sel); sk.sel = null; } else { sk.texts = sk.texts.filter((q) => q !== sk.tsel); sk.tsel = null; } }
+        toast(cut ? 'Cut — Ctrl+V puts it where your pointer is' : 'Copied — Ctrl+V puts it where your pointer is');
+        return true;
+    }
+    function skPaste() {
+        if (!sk.clip) return false;
+        const w = screenToWorld(mouseLast.x, mouseLast.y), o = JSON.parse(JSON.stringify(sk.clip.o));
+        skPush();
+        if (sk.clip.t === 'a') { Object.assign(o, { id: 'a' + (sk.seq++), x: w.x, y: w.y }); if (SK_OPEN(o)) skSnapOpening(o, false); sk.assets.push(o); sk.sel = o; sk.tsel = null; }
+        else { Object.assign(o, { id: 't' + (sk.seq++), x: w.x, y: w.y }); sk.texts.push(o); sk.tsel = o; sk.sel = null; }
+        skSync(); return true;
+    }
+    function skNudge(dx, dy, big) {
+        const it = sk.sel || sk.tsel; if (!it) return false;
+        const step = (big ? 0.5 : 0.05) * SK_M, now = Date.now();
+        if (!skNudge.t || now - skNudge.t > 900) skPush();
+        skNudge.t = now;
+        it.x += dx * step; it.y += dy * step;
+        if (sk.sel && SK_OPEN(sk.sel)) skSnapOpening(sk.sel, false);
+        skStore(); return true;
+    }
+    // typed text: a dimension ("4.2 m", "4200", "12'6\"") overrides the grid scale; a room word names a room
+    const ROOM_WORDS = /\b(bed|bedroom|master|guest|kids?|living|lounge|hall|family|kitchen|pantry|dining|toilet|bath|bathroom|wc|washroom|powder|study|office|work|library|utility|laundry|store|storage|balcony|deck|terrace|foyer|entry|lobby|puja|pooja|prayer|dressing|closet|garage|porch|sit[- ]?out|verandah?|gym|media|play|nursery)\b/i;
+    function skParseText(s) {
+        const t = String(s || '').trim().toLowerCase();
+        let m = t.match(/^(\d+(?:\.\d+)?)\s*'\s*(\d+(?:\.\d+)?)?\s*(?:"|'')?$/);
+        if (m) return { kind: 'dimension', value_m: (+m[1] * 12 + (+m[2] || 0)) * 0.0254 };
+        m = t.match(/^(\d+(?:\.\d+)?)\s*(m|mm|cm|ft|feet)?$/);
+        if (m) { const v = +m[1], u = m[2]; const val = u === 'mm' ? v / 1000 : u === 'cm' ? v / 100 : (u === 'ft' || u === 'feet') ? v * 0.3048 : u === 'm' ? v : (v > 100 ? v / 1000 : v); return val > 0.2 && val < 60 ? { kind: 'dimension', value_m: val } : { kind: 'note' }; }
+        if (/^n$|^north$/.test(t)) return { kind: 'north' };
+        if (ROOM_WORDS.test(t)) return { kind: 'room' };
+        return { kind: 'note' };
+    }
+    // ---------- the clean plan: areas of rooms (free, no AI) ----------
+    // walls (their real thickness) and zone lines are drawn on a 3 cm grid; every closed pocket of floor is a room
+    function skAreas(vec) {
+        const pts = vec.walls.flatMap((w) => [w.a, w.b]);
+        if (!pts.length) return [];
+        const bb = skBBox(pts), pad = 0.4;
+        let R = 0.03; const span = Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0) + 2 * pad;
+        if (span / R > 1100) R = span / 1100;
+        const W = Math.ceil((bb.x1 - bb.x0 + 2 * pad) / R), H = Math.ceil((bb.y1 - bb.y0 + 2 * pad) / R);
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.strokeStyle = '#000'; c.lineCap = 'square';
+        const G = (p) => ({ x: (p.x - bb.x0 + pad) / R, y: (p.y - bb.y0 + pad) / R });
+        vec.walls.forEach((w) => { const a = G(w.a), b = G(w.b); c.lineWidth = Math.max(2, w.t / R); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); });
+        c.lineCap = 'round';
+        (vec.zones || []).forEach((z) => { const a = G(z.a), b = G(z.b); c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); });
+        const px = c.getImageData(0, 0, W, H).data, lab = new Int32Array(W * H), out = [];
+        const open = (k) => px[k * 4] > 128;
+        let id = 0;
+        for (let k0 = 0; k0 < W * H; k0++) {
+            if (lab[k0] || !open(k0)) continue;
+            id++; const q = [k0]; lab[k0] = id; let n = 0, sx = 0, sy = 0, edge = false;
+            while (q.length) {
+                const k = q.pop(), x = k % W, y = (k - x) / W; n++; sx += x; sy += y;
+                if (x === 0 || y === 0 || x === W - 1 || y === H - 1) edge = true;
+                if (x > 0 && !lab[k - 1] && open(k - 1)) { lab[k - 1] = id; q.push(k - 1); }
+                if (x < W - 1 && !lab[k + 1] && open(k + 1)) { lab[k + 1] = id; q.push(k + 1); }
+                if (y > 0 && !lab[k - W] && open(k - W)) { lab[k - W] = id; q.push(k - W); }
+                if (y < H - 1 && !lab[k + W] && open(k + W)) { lab[k + W] = id; q.push(k + W); }
+            }
+            const area = n * R * R;
+            if (edge || area < 1.0) continue;
+            let cx = sx / n, cy = sy / n;
+            if (lab[Math.round(cy) * W + Math.round(cx)] !== id) {      // an L-shaped room: put the label on its floor
+                let best = null;
+                for (let k = 0; k < W * H; k += 7) if (lab[k] === id) { const x = k % W, y = (k - x) / W, d = (x - cx) ** 2 + (y - cy) ** 2; if (!best || d < best.d) best = { d, x, y }; }
+                if (best) { cx = best.x; cy = best.y; }
+            }
+            out.push({ id, area, x: cx * R + bb.x0 - pad, y: cy * R + bb.y0 - pad });
+        }
+        // names: a room name written inside it, else Room 1, 2 ...
+        let n = 0;
+        out.forEach((r) => {
+            const nm = (vec.rooms || []).find((rr) => { const g = G(rr), k = Math.round(g.y) * W + Math.round(g.x); return k >= 0 && k < W * H && lab[k] === r.id; });
+            r.name = nm ? nm.text : `Room ${++n}`;
+            r.area = Math.round(r.area * 10) / 10;
+        });
+        return out;
+    }
+    function skDrawAreas(F, z) {
+        const f = state.floors[0];
+        if (!F || !F.ok || !f.cleanAreas || !f.cleanAreas.length) return;
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        f.cleanAreas.forEach((r) => {
+            const p = worldToScreen(...Object.values(F.W(r)));
+            const fs = Math.max(10, Math.min(18, 0.32 * SK_M * z));
+            ctx.font = `${fs}px ${HAND}`; ctx.fillStyle = 'rgba(160,82,45,.95)';
+            ctx.fillText(String(r.name).toUpperCase(), p.x, p.y - fs * 0.55);
+            ctx.font = `${fs * 0.9}px ${HAND}`; ctx.fillStyle = 'rgba(60,64,76,.85)';
+            ctx.fillText(`≈ ${r.area.toFixed(1)} m²`, p.x, p.y + fs * 0.55);
+        });
+        (skVec() && skVec().zones || []).forEach((zl) => {
+            const a = worldToScreen(...Object.values(F.W(zl.a))), b = worldToScreen(...Object.values(F.W(zl.b)));
+            ctx.setLineDash([7, 5]); ctx.strokeStyle = 'rgba(160,82,45,.8)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
+        });
+        ctx.restore();
+    }
+    // ---------- doors / windows keep clear of the corners (a door by a corner never cuts the next wall) ----------
+    function skClearCorners(v) {
+        v.openings.forEach((o) => {
+            const q = skOnWall(v.walls, o, 0.3); if (!q) return;
+            const w = v.walls[q.i], d = skDir(w);
+            const joinedT = (p) => { let t = 0; v.walls.forEach((x, j) => { if (j === q.i) return; const on = [x.a, x.b].some((e) => Math.hypot(e.x - p.x, e.y - p.y) < 0.03) || !!skOnWall([x], p, 0.03); if (on) t = Math.max(t, x.t); }); return t; };
+            const ca = joinedT(w.a) ? joinedT(w.a) / 2 + 0.05 : 0, cb = joinedT(w.b) ? joinedT(w.b) / 2 + 0.05 : 0;
+            const room = d.L - ca - cb;
+            if (room < 0.3) return;
+            if (o.w > room) o.w = Math.floor(room * 20) / 20;
+            let t = (o.x - w.a.x) * d.x + (o.y - w.a.y) * d.y;
+            t = Math.max(ca + o.w / 2, Math.min(d.L - cb - o.w / 2, t));
+            o.x = w.a.x + d.x * t; o.y = w.a.y + d.y * t;
+        });
+    }
+    // ---------- close the gaps the clean-up ringed in red (no charge) ----------
+    function skCloseGaps() {
+        const v0 = skVec(), f = state.floors[0]; if (!v0 || !(f.cleanFlags || []).length) return;
+        const orig = JSON.stringify(v0), v = JSON.parse(orig);
+        let n = 0;
+        f.cleanFlags.forEach((p) => {
+            v.walls.forEach((w, i) => ['a', 'b'].forEach((k) => {
+                if (Math.hypot(w[k].x - p.x, w[k].y - p.y) > 0.4) return;
+                const d = skDir(w), sgn = k === 'b' ? 1 : -1;
+                let best = null;                                  // in line: run on to the next piece's end
+                v.walls.forEach((x, j) => { if (j === i) return; [x.a, x.b].forEach((e) => {
+                    const dx = e.x - w[k].x, dy = e.y - w[k].y, along = (dx * d.x + dy * d.y) * sgn, off = Math.abs(dx * -d.y + dy * d.x);
+                    if (along > 0 && along <= SKR.FLAG_M + 0.1 && off < 0.08 && (!best || along < best.along)) best = { along, e };
+                }); });
+                if (best) { w[k] = { x: best.e.x, y: best.e.y }; n++; }
+                else if (skReattach(v, i, k, SKR.FLAG_M + 0.1)) n++;
+            }));
+        });
+        f.cleanFlags = []; sk.flags = [];
+        if (n) { skCommitVec(orig, v); toast(`Closed ${n} gap${n > 1 ? 's' : ''}`); } else toast('Those gaps could not be closed automatically — drag the wall ends together');
+    }
+    // ---------- hand tool: pan the whole grid (H, or the hand button) ----------
+    const panState = { on: false, drag: null };
+    function setPan(on) {
+        panState.on = on === undefined ? !panState.on : !!on;
+        ['mb-hand', 'sk-hand'].forEach((id) => { const b = E(id); if (b) b.classList.toggle('on', panState.on); });
+        viewportEl.style.cursor = panState.on ? 'grab' : '';
+    }
+    viewportEl.addEventListener('pointerdown', (e) => {
+        if (!panState.on || e.button !== 0 || e.pointerType === 'touch') return;
+        panState.drag = { x: e.clientX, y: e.clientY, vx: state.viewport.x, vy: state.viewport.y };
+        viewportEl.style.cursor = 'grabbing';
+        e.preventDefault(); e.stopImmediatePropagation();
+    }, true);
+    window.addEventListener('pointermove', (e) => {
+        if (!panState.drag) return;
+        state.viewport.x = panState.drag.vx + (e.clientX - panState.drag.x); state.viewport.y = panState.drag.vy + (e.clientY - panState.drag.y);
+    });
+    window.addEventListener('pointerup', () => { if (panState.drag) { panState.drag = null; viewportEl.style.cursor = panState.on ? 'grab' : ''; } });
+    window.addEventListener('keydown', (e) => {
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'h' || e.key === 'H') { setPan(); e.preventDefault(); }
+    });
+
     // ---------- the panel ----------
     (function buildSketchPanel() {
         skRestore();
@@ -4742,7 +5270,51 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             list.appendChild(b);
         });
         document.querySelectorAll('#dock-sketch [data-tool]').forEach((b) => b.addEventListener('click', () => { sk.tool = b.dataset.tool; skSync(); }));
-        document.querySelectorAll('#dock-sketch [data-size]').forEach((b) => b.addEventListener('click', () => { sk.size = +b.dataset.size; skSync(); skStore(); }));
+        document.querySelectorAll('#dock-sketch [data-brush]').forEach((b) => b.addEventListener('click', () => { sk.brush = b.dataset.brush; sk.tool = 'brush'; skSync(); skStore(); }));
+        document.querySelectorAll('#dock-sketch [data-er]').forEach((b) => b.addEventListener('click', () => { sk.eraserM = +b.dataset.er; skSync(); skStore(); }));
+        document.querySelectorAll('#dock-sketch [data-ts]').forEach((b) => b.addEventListener('click', () => { sk.textSize = +b.dataset.ts; if (sk.tsel) { skPush(); sk.tsel.size = sk.textSize; } skSync(); }));
+        E('sk-custom-t').addEventListener('change', (e) => { const v = +e.target.value; if (v >= 50 && v <= 600) { sk.customT = v / 1000; skSync(); skStore(); } });
+        E('sk-hand').addEventListener('click', () => setPan());
+        // tracing underlay
+        E('sk-trace').addEventListener('click', () => E('sk-under-file').click());
+        E('sk-under-file').addEventListener('change', (e) => {
+            const fl = e.target.files[0]; e.target.value = ''; if (!fl) return;
+            const rd = new FileReader();
+            rd.onload = () => { const c = screenToWorld((chatInset() + innerWidth - 330) / 2, innerHeight / 2); skSetUnder({ src: rd.result, x: c.x, y: c.y, w: 0, h: 0, opacity: 0.45, locked: false }); skStore(); toast('Drag the plan into place, set its scale, then Lock it and draw over it'); };
+            rd.readAsDataURL(fl);
+        });
+        E('sk-under-op').addEventListener('input', (e) => { if (sk.under) { sk.under.opacity = +e.target.value; skStore(); } });
+        E('sk-under-lock').addEventListener('click', () => { if (sk.under) { sk.under.locked = !sk.under.locked; skUnderUI(); skStore(); } });
+        E('sk-under-del').addEventListener('click', () => { skSetUnder(null); skStore(); });
+        E('sk-under-scale').addEventListener('click', () => { if (!sk.under) return; sk.measure = { pts: [] }; toast('Click the two ends of a length you know on the tracing'); });
+        // typing on the grid
+        const ti = E('sk-textin');
+        ti.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); skTextDone(true); } if (e.key === 'Escape') skTextDone(false); });
+        ti.addEventListener('blur', () => skTextDone(true));
+        const di = E('sk-dimin');
+        di.addEventListener('keydown', (e) => {
+            e.stopPropagation();
+            if (e.key === 'Escape') { di.style.display = 'none'; sk.measure = null; }
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            if (di.dataset.dir === 'measure') {                     // the underlay's scale from a known length
+                const m = sk.measure, L = parseFloat(di.value); di.style.display = 'none'; sk.measure = null;
+                if (m && m.pts.length === 2 && L > 0 && sk.under) {
+                    const d = Math.hypot(m.pts[1].x - m.pts[0].x, m.pts[1].y - m.pts[0].y), k = (L * SK_M) / Math.max(1, d), u = sk.under, o = m.pts[0];
+                    u.x = o.x + (u.x - o.x) * k; u.y = o.y + (u.y - o.y) * k; u.w *= k; u.h *= k; skStore();
+                    toast('Tracing scaled — Lock it, then draw over it');
+                }
+                return;
+            }
+            skDimDone(true);
+        });
+        di.addEventListener('blur', () => { if (di.dataset.dir !== 'measure') skDimDone(false); });
+        viewportEl.addEventListener('dblclick', (e) => { if (!sk.on) return; const w = screenToWorld(e.clientX, e.clientY), t = skHitText(w.x, w.y); if (t) { e.preventDefault(); skTextEdit(t); } });
+        // numbers for the selected item
+        const setNum = (id, fn) => { const el = E(id); el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); el.blur(); } }); el.addEventListener('change', () => { const v = parseFloat(el.value); if (!sk.sel || !isFinite(v)) return; skPush(); fn(sk.sel, v); if (SK_OPEN(sk.sel)) skSnapOpening(sk.sel, false); skStore(); }); };
+        setNum('sk-aw', (a, v) => { a.w = Math.max(0.2, Math.min(8, Math.round(v * 100) / 100)); });
+        setNum('sk-ad', (a, v) => { a.d = Math.max(0.1, Math.min(8, Math.round(v * 100) / 100)); });
+        setNum('sk-arot', (a, v) => { a.rot = ((Math.round(v) % 360) + 360) % 360; });
         E('sk-snap').addEventListener('click', () => { sk.snap = !sk.snap; skSync(); skStore(); });
         E('sk-straight').addEventListener('click', () => { sk.straight = !sk.straight; if (sk.straight) sk.tool = 'brush'; skSync(); });
         E('sk-undo').addEventListener('click', () => skUndo());
@@ -4773,7 +5345,7 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         E('sk-ohinge').addEventListener('click', () => skOpenEdit((v, o) => { o.flip = !o.flip; }));
         E('sk-odel').addEventListener('click', () => skOpenEdit((v) => { v.openings.splice(sk.osel, 1); sk.osel = -1; }));
         E('sk-addwall').addEventListener('click', () => { if (!skCleanFrame()) { toast('Clean up the sketch first'); return; } sk.addWall = !sk.addWall; sk.wsel = -1; sk.osel = -1; skSync(); if (sk.addWall) toast('Drag on the clean plan to draw a wall · Esc to stop'); });
-        ['sk-selbar', 'sk-wallbar', 'sk-openbar'].forEach((id) => E(id).addEventListener('pointerdown', (e) => e.stopPropagation()));
+        ['sk-selbar', 'sk-wallbar', 'sk-openbar', 'sk-textin', 'sk-dimin'].forEach((id) => E(id).addEventListener('pointerdown', (e) => e.stopPropagation()));
         E('mb-sketch').innerHTML = MI('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>');
         E('mb-sketch').addEventListener('click', () => skOpen());
         E('btn-start-sketch').addEventListener('click', () => skOpen(true));
@@ -4781,21 +5353,36 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         skSync();
     })();
 
-    // ================= v4.1 REFERENCE PICTURES PER OBJECT =================
-    // One picture per kind of object on the plan ("Sofa", "Wardrobe", "Chair" ×4 ...). Every render sends them;
-    // the render keeps each piece's place and size from the plan and takes its look from the picture.
-    const MAX_ITEM_REFS = 6;
-    state.itemRefs = {};                                          // lower-case name -> { name, blob, url }
+    // ================= v4.3 REFERENCE PICTURES PER ITEM =================
+    // A picture for one item ("Door 2") or for every item of a kind ("All doors"); up to 10. Each render sends
+    // the pictures of items the camera can see, with where the item is ("on the left, about 3 m away").
+    const MAX_ITEM_REFS = 10;
+    state.itemRefs = {};                                          // key -> { key, name, blob, url, inst }
     const REF_SKIP = /^(wall|column|stairs?|object)$/i;
-    function refsGroups() {
-        const f = state.floors[0], counts = new Map();
-        const add = (n) => { n = String(n || '').trim(); if (!n || REF_SKIP.test(n)) return; const k = n.toLowerCase(); const g = counts.get(k) || { name: n, n: 0 }; g.n++; counts.set(k, g); };
-        if (f.labelItems) f.labelItems.filter((o) => !o.deleted).forEach((o) => add(o.name));
-        else if (f.labelModel && f.labelModel.length) f.labelModel.forEach((o) => add(o.name));
-        else if (f.fromSketch && f.sketchVec) { f.sketchVec.furniture.forEach((o) => add(o.name)); f.sketchVec.openings.forEach((o) => add((SK_BY[o.key] || {}).name)); }
-        else sk.assets.forEach((a) => add((SK_BY[a.key] || {}).name));
-        Object.values(state.itemRefs).forEach((r) => { if (!counts.has(r.name.toLowerCase())) counts.set(r.name.toLowerCase(), { name: r.name, n: 0 }); });
-        return [...counts.values()];
+    function refsItems() {                                        // every item on the plan, with its place on the grid
+        const f = state.floors[0], out = [];
+        const add = (id, name, p, facing) => { name = String(name || '').trim(); if (!name || REF_SKIP.test(name)) return; out.push({ id: String(id), name, p, facing }); };
+        const F = f.fromSketch && f.sketchVec && skCleanFrame();
+        if (F) {
+            f.sketchVec.furniture.forEach((o, i) => add('F' + i, o.name, F.W(o), o.rot == null ? null : (o.rot + 180) % 360));
+            f.sketchVec.openings.forEach((o, i) => add('O' + i, (SK_BY[o.key] || {}).name || o.kind, F.W(o)));
+        } else if (f.element && (f.labelItems || (f.labelModel && f.labelModel.length))) {
+            (f.labelItems || f.labelModel).filter((o) => !o.deleted).forEach((o) => add('L' + o.id, o.name, uToWorld(f, [o.x, o.y]), o.facing));
+        } else sk.assets.forEach((a) => add('A' + a.id, (SK_BY[a.key] || {}).name, { x: a.x, y: a.y }));
+        // number repeated names: Door 1, Door 2 ...
+        const cnt = {}, seen = {};
+        out.forEach((o) => { cnt[o.name.toLowerCase()] = (cnt[o.name.toLowerCase()] || 0) + 1; });
+        out.forEach((o) => { const k = o.name.toLowerCase(); seen[k] = (seen[k] || 0) + 1; o.label = cnt[k] > 1 ? `${o.name} ${seen[k]}` : o.name; o.kindCount = cnt[k]; });
+        return out;
+    }
+    // where an item is, seen from the active camera; null when no camera
+    function refWhere(p) {
+        const c = state.camera; if (!c.active || !p) return null;
+        const dx = p.x - c.x, dy = p.y - c.y, dist = Math.hypot(dx, dy) / PIXELS_PER_METER;
+        let b = Math.atan2(dy, dx) * 180 / Math.PI - c.rotation; b = ((b + 540) % 360) - 180;   // + = to the right
+        const inView = Math.abs(b) <= c.fov / 2 + 8;
+        const side = Math.abs(b) < c.fov / 6 ? 'straight ahead' : b < 0 ? (Math.abs(b) < c.fov / 3 ? 'ahead, to the left' : 'on the left') : (Math.abs(b) < c.fov / 3 ? 'ahead, to the right' : 'on the right');
+        return { inView, text: `${side}, about ${dist < 1.5 ? dist.toFixed(1) : Math.round(dist)} m away`, b, dist };
     }
     function refsOpen(on) {
         const d = E('dock-refs'); if (!d) return;
@@ -4806,31 +5393,40 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
     }
     function refsRender() {
         const box = E('refs-list'); if (!box) return;
-        const groups = refsGroups();
-        box.innerHTML = groups.length ? '' : '<p class="refs-empty">Your plan’s furniture shows up here once it is drawn or read.</p>';
-        groups.forEach((g) => {
-            const r = state.itemRefs[g.name.toLowerCase()];
-            const row = document.createElement('label');
-            row.className = 'ref-row' + (r ? ' has' : '') + (g.n ? '' : ' gone');
-            row.title = r ? 'Click to change the picture' : `Add a picture of the ${g.name.toLowerCase()} you have in mind`;
-            row.innerHTML = `<span class="ref-thumb">${r ? `<img alt="" src="${r.url}">` : '+'}</span><span class="ref-name">${escapeHtml(g.name)}${g.n > 1 ? ` <small>×${g.n}</small>` : ''}${g.n ? '' : ' <small>(not on the plan)</small>'}</span>`
+        const items = refsItems(), kinds = [];
+        refsRekey(items);
+        items.forEach((o) => { if (!kinds.includes(o.name)) kinds.push(o.name); });
+        box.innerHTML = items.length ? '' : '<p class="refs-empty">Your plan’s items show up here once you place them (sketch) or the plan is read.</p>';
+        const row = (key, label, sub, inst, gone) => {
+            const r = state.itemRefs[key], w = inst ? refWhere(inst.p) : null;
+            const el = document.createElement('label');
+            el.className = 'ref-row' + (r ? ' has' : '') + (sub ? ' sub' : '') + (gone ? ' gone' : '');
+            el.title = r ? 'Click to change the picture' : `Add a picture of the ${label.toLowerCase()} you have in mind`;
+            el.innerHTML = `<span class="ref-thumb">${r ? `<img alt="" src="${r.url}">` : '+'}</span><span class="ref-name">${escapeHtml(label)}`
+                + (w ? `<small class="${w.inView ? '' : 'out'}">${w.inView ? w.text : 'not in this view'}</small>` : '') + (gone ? '<small>(not on the plan)</small>' : '') + '</span>'
                 + (r ? '<button class="ref-x" title="Remove the picture">✕</button>' : '') + '<input type="file" accept="image/*" hidden>';
-            const inp = row.querySelector('input');
-            inp.addEventListener('change', () => { if (inp.files[0]) refsSet(g.name, inp.files[0]); inp.value = ''; });
-            const x = row.querySelector('.ref-x');
-            if (x) x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); refsDrop(g.name); });
-            row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('over'); });
-            row.addEventListener('dragleave', () => row.classList.remove('over'));
-            row.addEventListener('drop', (e) => { e.preventDefault(); row.classList.remove('over'); const fl = e.dataTransfer.files && e.dataTransfer.files[0]; if (fl && /^image\//.test(fl.type)) refsSet(g.name, fl); });
-            box.appendChild(row);
+            const inp = el.querySelector('input');
+            inp.addEventListener('change', () => { if (inp.files[0]) refsSet(key, label, inp.files[0], inst ? inst.id : null); inp.value = ''; });
+            const x = el.querySelector('.ref-x');
+            if (x) x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); refsDrop(key); });
+            el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
+            el.addEventListener('dragleave', () => el.classList.remove('over'));
+            el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); const fl = e.dataTransfer.files && e.dataTransfer.files[0]; if (fl && /^image\//.test(fl.type)) refsSet(key, label, fl, inst ? inst.id : null); });
+            box.appendChild(el);
+        };
+        kinds.forEach((kind) => {
+            const its = items.filter((o) => o.name === kind);
+            if (its.length === 1) { row('i:' + its[0].id, its[0].label, false, its[0]); return; }
+            row('k:' + kind.toLowerCase(), `All ${kind.toLowerCase()}s (${its.length})`, false, null);
+            its.forEach((o) => row('i:' + o.id, o.label, true, o));
         });
+        Object.values(state.itemRefs).forEach((r) => { if (!box.querySelector(`[data-k="${CSS.escape(r.key)}"]`) && !items.some((o) => 'i:' + o.id === r.key || 'k:' + o.name.toLowerCase() === r.key)) row(r.key, r.name, false, null, true); });
         const n = Object.keys(state.itemRefs).length;
-        E('refs-count').textContent = n ? `${n} of ${MAX_ITEM_REFS} pictures · sent with every render` : `Up to ${MAX_ITEM_REFS} pictures · optional`;
+        E('refs-count').textContent = n ? `${n} of ${MAX_ITEM_REFS} pictures · sent with every render (only for items in view)` : `Up to ${MAX_ITEM_REFS} pictures · optional`;
         E('mb-refs').classList.toggle('has', n > 0);
     }
-    function refsSet(name, file) {
-        const k = name.toLowerCase();
-        if (!state.itemRefs[k] && Object.keys(state.itemRefs).length >= MAX_ITEM_REFS) { toast(`Up to ${MAX_ITEM_REFS} reference pictures — remove one first`); return; }
+    function refsSet(key, name, file, inst) {
+        if (!state.itemRefs[key] && Object.keys(state.itemRefs).length >= MAX_ITEM_REFS) { toast(`Up to ${MAX_ITEM_REFS} reference pictures — remove one first`); return; }
         const img = new Image(), url0 = URL.createObjectURL(file);
         img.onload = () => {                                       // kept small: long side 1024 px
             const s = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -4838,24 +5434,45 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             URL.revokeObjectURL(url0);
             c.toBlob((blob) => {
-                if (state.itemRefs[k]) URL.revokeObjectURL(state.itemRefs[k].url);
-                state.itemRefs[k] = { name, blob, url: URL.createObjectURL(blob) };
-                refsRender(); toast(`Reference set for ${name} — your next render uses it`);
+                if (state.itemRefs[key]) URL.revokeObjectURL(state.itemRefs[key].url);
+                state.itemRefs[key] = { key, name: name.replace(/^All (.*)s \(\d+\)$/, '$1'), blob, url: URL.createObjectURL(blob), inst };
+                refsRender(); toast(`Reference set for ${name} — used from your next render`);
                 try { maybeRerender(); } catch (_) {}
+                try { projDirty(); } catch (_) {}
             }, 'image/jpeg', 0.88);
         };
         img.onerror = () => { toast('That picture could not be opened'); URL.revokeObjectURL(url0); };
         img.src = url0;
     }
-    function refsDrop(name) {
-        const k = name.toLowerCase(), r = state.itemRefs[k];
+    function refsDrop(key) {
+        const r = state.itemRefs[key];
         if (r) URL.revokeObjectURL(r.url);
-        delete state.itemRefs[k]; refsRender();
+        delete state.itemRefs[key]; refsRender();
         try { maybeRerender(); } catch (_) {}
+        try { projDirty(); } catch (_) {}
     }
-    function refsForRender() {                                     // only kinds still on the plan
-        const on = new Set(refsGroups().filter((g) => g.n).map((g) => g.name.toLowerCase()));
-        return Object.entries(state.itemRefs).filter(([k]) => on.has(k)).map(([, r]) => r);
+    // what goes with this render: item pictures for items the camera sees (with where they are), kind pictures as is
+    function refsRekey(items) {
+        Object.values(state.itemRefs).forEach((r) => {
+            if (!r.key.startsWith('i:') || items.some((o) => 'i:' + o.id === r.key)) return;
+            const same = items.filter((o) => o.label === r.name), byName = items.filter((o) => o.name === r.name);
+            const it = same.length === 1 ? same[0] : (byName.length === 1 ? byName[0] : null);
+            if (it && !state.itemRefs['i:' + it.id]) { delete state.itemRefs[r.key]; r.key = 'i:' + it.id; r.inst = it.id; state.itemRefs[r.key] = r; }
+        });
+    }
+    function refsForRender() {
+        const items = refsItems(), out = [], skipped = [];
+        refsRekey(items);
+        Object.values(state.itemRefs).forEach((r) => {
+            if (r.key.startsWith('i:')) {
+                const it = items.find((o) => 'i:' + o.id === r.key); if (!it) return;
+                const w = refWhere(it.p);
+                if (w && !w.inView) { skipped.push(it.label); return; }
+                out.push({ name: it.name, where: w ? w.text : '', blob: r.blob });
+            } else if (items.some((o) => 'k:' + o.name.toLowerCase() === r.key)) out.push({ name: r.name, where: '', blob: r.blob });
+        });
+        if (skipped.length) toast(`${skipped.join(', ')} ${skipped.length > 1 ? 'are' : 'is'} not in this view, so ${skipped.length > 1 ? 'their pictures are' : 'its picture is'} left out this time`);
+        return out.slice(0, MAX_ITEM_REFS);
     }
     (function buildRefsPanel() {
         E('mb-refs').innerHTML = MI('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>');
@@ -4863,6 +5480,434 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         E('refs-close').addEventListener('click', () => refsOpen(false));
         refsRender();
     })();
+
+    // ================= v4.3 CAMERAS: several, each with its own history; suggested views; Frame this =================
+    state.cams = []; state.camId = null; state.camSuggest = [];
+    const camFields = ['x', 'y', 'rotation', 'fov', 'height', 'floor'];
+    function camActive() { return state.cams.find((c) => c.id === state.camId) || null; }
+    function camSyncUI() {
+        const c = state.camera;
+        E('cam-height').value = c.height; E('cam-fov').value = c.fov; E('cam-angle').value = Math.round(c.rotation);
+        try { syncLens(); } catch (_) {}
+        try { updateCamReadout(); } catch (_) {}
+        const lb = E('btn-lock-camera'); lb.textContent = c.isLocked ? 'Unlock camera' : 'Confirm camera ✓'; lb.classList.toggle('btn-primary', !!c.isLocked);
+        if (c.active) { E('camera-controls').classList.remove('hidden'); E('btn-add-camera').classList.add('hidden'); }
+    }
+    function camEnsure() {                                       // the camera you placed becomes "Camera 1"
+        if (!state.camera.active) return null;
+        let c = camActive();
+        if (!c) { c = { id: 'c' + Date.now().toString(36), name: `Camera ${state.cams.length + 1}` }; state.cams.push(c); state.camId = c.id; camList(); }
+        camFields.forEach((k) => { c[k] = state.camera[k]; });
+        return c;
+    }
+    function camUse(id) {
+        camEnsure();
+        const c = state.cams.find((q) => q.id === id); if (!c) return;
+        state.camId = id;
+        camFields.forEach((k) => { if (c[k] != null) state.camera[k] = c[k]; });
+        state.camera.active = true; state.camera.autoSig = null;
+        camSyncUI();
+        camList(); toast(`${c.name} is the active camera`); projDirty();
+    }
+    function camAdd() {
+        const f0 = state.floors[0];
+        if (!f0.element) { toast('Sketch and clean up first'); return; }
+        camEnsure();
+        if (!state.camera.active) { E('btn-add-camera').click(); camEnsure(); camList(); return; }
+        const c = { id: 'c' + Date.now().toString(36), name: `Camera ${state.cams.length + 1}` };
+        const off = 1.2 * PIXELS_PER_METER;
+        camFields.forEach((k) => { c[k] = state.camera[k]; });
+        c.x += off * Math.cos((state.camera.rotation + 90) * Math.PI / 180); c.y += off * Math.sin((state.camera.rotation + 90) * Math.PI / 180);
+        state.cams.push(c); camUse(c.id);
+        toast(`${c.name} added — drag it where you want, or use Suggest views`);
+    }
+    function camDelete(id) {
+        if (state.cams.length < 2) { toast('Keep at least one camera'); return; }
+        state.cams = state.cams.filter((c) => c.id !== id);
+        if (state.camId === id) camUse(state.cams[0].id); else camList();
+        projDirty();
+    }
+    // the list in the Camera panel: name, how many renders, the last pictures (click one to see it in the chat)
+    function camList() {
+        const box = E('cam-list'); if (!box) return;
+        box.innerHTML = '';
+        state.cams.forEach((c) => {
+            const gens = state.generations.filter((g) => g.camId === c.id && g.finalUrl);
+            const row = document.createElement('div');
+            row.className = 'cam-row' + (c.id === state.camId ? ' on' : '');
+            row.innerHTML = `<button class="cam-pick" title="Make this the active camera">${escapeHtml(c.name)}</button><small>${gens.length ? gens.length + ' render' + (gens.length > 1 ? 's' : '') : 'no renders yet'}</small>`
+                + `<button class="cam-ren" title="Rename">✎</button><button class="cam-del" title="Remove this camera">✕</button>`
+                + (gens.length ? `<span class="cam-thumbs">${gens.slice(0, 4).map((g) => `<img src="${g.finalUrl}" data-i="${state.generations.indexOf(g)}" title="${escapeHtml(g.prompt || '')}">`).join('')}</span>` : '');
+            row.querySelector('.cam-pick').addEventListener('click', () => camUse(c.id));
+            row.querySelector('.cam-ren').addEventListener('click', () => { const n = prompt('Camera name', c.name); if (n && n.trim()) { c.name = n.trim().slice(0, 30); camList(); projDirty(); } });
+            row.querySelector('.cam-del').addEventListener('click', () => camDelete(c.id));
+            row.querySelectorAll('img').forEach((im) => im.addEventListener('click', () => {
+                const m = document.querySelector(`#chat-list .msg[data-i="${im.dataset.i}"]`);
+                document.body.classList.add('chat-open');
+                if (m) { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1400); }
+            }));
+            box.appendChild(row);
+        });
+        const n = state.cams.length;
+        E('cam-compile').textContent = `Render all cameras (${n}) · ${credStr((acct.costs.compile || 1.5) * n)}`;
+        E('cam-compile').disabled = !n || !state.styleAnchor;
+        E('cam-compile').title = state.styleAnchor ? 'Every camera in the project style (each gets a harmonising pass)' : 'First pick a take you like: ⋯ menu → Use as project style';
+        camFrameList();
+    }
+    function camFrameList() {
+        const sel = E('cam-frame'); if (!sel) return;
+        const items = refsItems(), keep = sel.value;
+        sel.innerHTML = '<option value="">Frame an item…</option>' + items.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.label)}</option>`).join('');
+        sel.value = keep;
+    }
+    // ghost cameras (the others) and suggested views, drawn on the grid; click one to use it
+    function camHit(sx, sy) {
+        for (const c of state.cams) { if (c.id === state.camId) continue; const p = worldToScreen(c.x, c.y); if (Math.hypot(p.x - sx, p.y - sy) < 13) return { cam: c }; }
+        for (let i = 0; i < state.camSuggest.length; i++) { const p = worldToScreen(state.camSuggest[i].x, state.camSuggest[i].y); if (Math.hypot(p.x - sx, p.y - sy) < 13) return { sug: i }; }
+        return null;
+    }
+    function drawCamExtras() {
+        const z = state.viewport.zoom;
+        const cone = (c, col, dash, label) => {
+            const p = worldToScreen(c.x, c.y), r = c.rotation * Math.PI / 180, f = (c.fov || 74) * Math.PI / 360, L = 70 * Math.min(1.4, Math.max(0.6, z));
+            ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.4; if (dash) ctx.setLineDash([5, 4]);
+            ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, L, r - f, r + f); ctx.closePath(); ctx.fill();
+            ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(r - f) * L, p.y + Math.sin(r - f) * L); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(r + f) * L, p.y + Math.sin(r + f) * L); ctx.stroke();
+            ctx.setLineDash([]); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = col; ctx.font = `600 11px Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, p.x, p.y + 0.5);
+            ctx.restore();
+        };
+        state.cams.forEach((c, i) => { if (c.id !== state.camId && c.x != null) cone(c, '#7a8090', false, String(i + 1)); });
+        state.camSuggest.forEach((c, i) => cone(c, '#2f6fd6', true, String.fromCharCode(65 + i)));
+        const a = camActive();
+        if (a && state.camera.active && state.cams.length > 1) {
+            const p = worldToScreen(state.camera.x, state.camera.y);
+            ctx.save(); ctx.font = `13px ${HAND}`; ctx.fillStyle = '#c0503f'; ctx.textAlign = 'center'; ctx.fillText(a.name, p.x, p.y - 18); ctx.restore();
+        }
+    }
+    viewportEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || panState.on) return;
+        const h = camHit(e.clientX, e.clientY); if (!h) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (h.cam) camUse(h.cam.id);
+        else { const s = state.camSuggest[h.sug]; camApplySpot(s); state.camSuggest = []; }
+    }, true);
+    function worldToU(f0, p) {                                   // grid world -> fraction of the square plan picture
+        const m = Math.max(f0.width, f0.height), w = f0.width * f0.scale, h = f0.height * f0.scale;
+        const relX = (p.x - (f0.x - w / 2)) / w, relY = (p.y - (f0.y - h / 2)) / h;
+        return [(relX * f0.width + (m - f0.width) / 2) / m, (relY * f0.height + (m - f0.height) / 2) / m];
+    }
+    function camApplySpot(s) {
+        if (!state.camera.active) E('btn-add-camera').click();
+        Object.assign(state.camera, { x: s.x, y: s.y, rotation: s.rotation, fov: Math.round(s.fov || state.camera.fov), height: s.height || state.camera.height });
+        camSyncUI();
+        camEnsure(); camList(); lastSnap = null; checkpoint();
+    }
+    async function camSuggest(target) {
+        const f0 = state.floors[0];
+        if (!f0.element) { toast('Sketch and clean up first'); return; }
+        if (!f0.isLocked) E('btn-lock-image').click();
+        updateStatus('Finding good views…', '#c89b4c');
+        try {
+            await ensureTraced(f0, 0, null);
+            const r = await postJson('/camera/suggest', { trace_id: f0.traceId, target });
+            const j = r.ok ? await r.json() : { ok: false };
+            if (!j.ok || !(j.candidates || []).length) { toast(target ? 'No clear spot in front of it — place the camera by hand' : 'No suggestions for this plan — place the camera by hand'); return; }
+            const spots = j.candidates.map((c) => Object.assign(uToWorld(f0, c.u), { rotation: c.rotation, fov: j.fov, height: j.height }));
+            if (target) { camApplySpot(spots[0]); state.camSuggest = spots.slice(1); toast('Camera framed on it — the dashed ones are other angles (click to use)'); }
+            else { state.camSuggest = spots; toast('Click a dashed camera (A, B, C …) to use that view'); }
+            updateStatus('Pick a view', '#2f9e5b');
+        } catch (e) { toast(plainMsg(e.message || 'Could not suggest views')); }
+    }
+    // ================= v4.3 PROJECT STYLE + RENDER ALL CAMERAS =================
+    state.styleAnchor = null;                                     // { url, name, blob }
+    async function styleSet(g) {
+        if (!g || !g.finalUrl) return;
+        try {
+            const blob = await (await fetch(g.finalUrl)).blob();
+            state.styleAnchor = { url: g.finalUrl, name: g.camName || 'this view', prompt: g.prompt || '', blob };
+            styleUI(); camList(); projDirty();
+            toast('Project style locked — every render now matches this picture');
+        } catch (_) { toast('That picture could not be loaded'); }
+    }
+    function styleUI() {
+        const el = E('style-pill'); if (!el) return;
+        el.classList.toggle('hidden', !state.styleAnchor);
+        if (state.styleAnchor) el.querySelector('img').src = state.styleAnchor.url;
+    }
+    async function camCompile() {
+        if (!state.styleAnchor) { toast('First pick a take you like: ⋯ menu → Use as project style'); return; }
+        // the prompt box if you wrote something new, else the prompt of the picture you locked as the style
+        const pr = (E('prompt-text').value || '').trim() || (state.styleAnchor.prompt || '').trim();
+        if (!pr) { toast('Write the look in the prompt box first (it is used for every camera)'); E('prompt-text').focus(); return; }
+        const n = state.cams.length, cost = (acct.costs.compile || 1.5) * n;
+        if (!confirm(`Render all ${n} camera${n > 1 ? 's' : ''} in the project style? This takes ${credStr(cost)} (${credStr(acct.costs.compile || 1.5)} each).`)) return;
+        camEnsure();
+        const keep = state.camId;
+        for (const c of state.cams.slice()) {
+            state.camId = c.id; camFields.forEach((k) => { if (c[k] != null) state.camera[k] = c[k]; });
+            await waitFor(() => state.generations.filter((g) => g.pending).length < MAX_RUNNING, 600000);
+            await startRender({ prompt: pr, keepComposer: true, charge: 'compile', harmonize: true, extra: { compile: true } });
+            await new Promise((r) => setTimeout(r, 400));
+        }
+        camUse(keep);
+        toast(`Rendering ${n} views in the project style — they arrive in the chat`);
+    }
+    // ================= v4.3 PROJECTS, saved on your server =================
+    state.projectId = null; state.projectName = '';
+    let projTimer = null, projRestoring = false, projSaving = false;
+    const PROJ_FLOOR_KEYS = ['x', 'y', 'scale', 'rotation', 'opacity', 'isLocked', 'fromSketch', 'sketchVec', 'cleanPB', 'sketchData', 'sketchRooms', 'sketchNorth',
+        'cleanAreas', 'cleanFlags', 'traceId', 'traceSig', 'labelItems', 'labelModel', 'labelsSeen', 'importId', 'importCrop', 'importSub', 'width', 'height'];
+    const GEN_KEYS = ['prompt', 'resolution', 'payloadId', 'finalUrl', 'variants', 'variant', 'label', 'time', 'camId', 'camName', 'cost', 'likes', 'liked',
+        'glbUrl', 'zipUrl', 'glbK', 'labelsUsed', 'collections', 'run', 'compile', 'harmonized'];
+    const projRel = (u) => (typeof u === 'string' && u.startsWith(BASE()) ? u.slice(BASE().length) : u);
+    const projAbs = (u) => (typeof u === 'string' && u.startsWith('/') ? BASE() + u : u);
+    function projDirty() {
+        if (projRestoring) return;
+        clearTimeout(projTimer); projTimer = setTimeout(projSave, 4000);
+        projUI('Saving soon…');
+    }
+    async function projEnsure() {
+        if (state.projectId) return true;
+        try {
+            const nm = state.projectName || `Sketch ${new Date().toLocaleDateString([], { day: 'numeric', month: 'short' })} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            const r = await postJson('/projects', { name: nm });
+            if (!r.ok) { projUI(r.status === 401 ? 'Sign in to keep projects' : ''); return false; }
+            const j = await r.json(); state.projectId = j.id; state.projectName = j.name;
+            try { localStorage.setItem('genarch_project', j.id); } catch (_) {}
+            return true;
+        } catch (_) { return false; }
+    }
+    async function projUpload(blob, name) {
+        const fd = new FormData(); fd.append('file', blob, name); fd.append('name', name);
+        const r = await fetch(`${BASE()}/projects/${state.projectId}/files`, { method: 'POST', body: fd });
+        if (!r.ok) throw new Error('upload');
+        return (await r.json()).url;
+    }
+    async function projSave() {
+        if (projRestoring || projSaving) return;
+        const f0 = state.floors[0];
+        if (!f0.element && !sk.strokes.length && !sk.assets.length) return;        // nothing worth keeping yet
+        if (!(await projEnsure())) return;
+        projSaving = true;
+        try {
+            const floors = [];
+            for (let i = 0; i < state.floors.length; i++) {
+                const f = state.floors[i]; if (!f || !f.element || !f.file) { floors.push(null); continue; }
+                if (f._projFile !== f.file) { f._projUrl = await projUpload(f.file, `floor${i}_${(f.file.name || 'plan.png').replace(/[^A-Za-z0-9_.-]/g, '_')}`); f._projFile = f.file; }
+                const fields = {}; PROJ_FLOOR_KEYS.forEach((k) => { if (f[k] !== undefined) fields[k] = f[k]; });
+                floors.push({ fileUrl: f._projUrl, fileName: f.file.name, fileType: f.file.type, fields });
+            }
+            let under = null;
+            if (sk.under) {
+                if (sk.under.src && sk.under.src.startsWith('data:') && sk._underSrc !== sk.under.src) { sk._underUrl = await projUpload(await (await fetch(sk.under.src)).blob(), 'underlay.png'); sk._underSrc = sk.under.src; }
+                under = Object.assign({}, sk.under, { src: sk.under.src.startsWith('data:') ? sk._underUrl : sk.under.src });
+            }
+            const refs = [];
+            for (const r of Object.values(state.itemRefs)) {
+                if (!r._url) r._url = await projUpload(r.blob, `ref_${r.key.replace(/[^A-Za-z0-9]/g, '_')}_${Date.now() % 100000}.jpg`);
+                refs.push({ key: r.key, name: r.name, inst: r.inst, url: r._url });
+            }
+            camEnsure();
+            const gens = state.generations.filter((g) => g.kind !== 'note' && g.pending === false && !g.error && g.finalUrl)
+                .map((g) => {
+                    const o = {}; GEN_KEYS.forEach((k) => { if (g[k] !== undefined) o[k] = g[k]; });
+                    ['finalUrl', 'glbUrl', 'zipUrl'].forEach((k) => { if (o[k]) o[k] = projRel(o[k]); });
+                    if (o.variants) o.variants = o.variants.map(projRel);
+                    return o;
+                });
+            const st = { v: 1, view: { x: state.viewport.x, y: state.viewport.y, zoom: state.viewport.zoom },
+                sketch: { strokes: sk.strokes, assets: sk.assets, texts: sk.texts, brush: sk.brush, customT: sk.customT, under },
+                floors, camera: Object.assign({}, state.camera, { selected: false }), cams: state.cams, camId: state.camId,
+                prompt: E('prompt-text').value || '', resolution: state.resolution, refs, styleAnchor: state.styleAnchor ? { url: projRel(state.styleAnchor.url), name: state.styleAnchor.name, prompt: state.styleAnchor.prompt || '' } : null,
+                generations: gens, answers: state.project.answers };
+            const thumb = (gens[0] && gens[0].finalUrl) || null;
+            const r = await fetch(`${BASE()}/projects/${state.projectId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: state.projectName, thumb, views: gens.length, state: st }) });
+            projUI(r.ok ? 'Saved' : 'Not saved — will retry');
+            if (!r.ok) projDirty();
+        } catch (e) { projUI('Not saved — will retry'); clearTimeout(projTimer); projTimer = setTimeout(projSave, 15000); }
+        finally { projSaving = false; }
+    }
+    function projUI(msg) {
+        const el = E('proj-chip'); if (!el) return;
+        el.classList.toggle('hidden', !state.projectId && !msg);
+        E('proj-name').textContent = state.projectName || 'New project';
+        if (msg != null) E('proj-state').textContent = msg;
+    }
+    async function projList() {
+        try {
+            const r = await fetch(`${BASE()}/projects`); if (!r.ok) return;
+            const j = await r.json(), list = E('sp-list'); list.innerHTML = '';
+            (j.projects || []).filter((p) => p.views || p.updated).slice(0, 30).forEach((p) => {
+                const row = document.createElement('div'); row.className = 'sp-row';
+                const when = new Date((p.updated || 0) * 1000).toLocaleDateString([], { day: 'numeric', month: 'short' });
+                row.innerHTML = `${p.thumb ? `<img src="${escapeHtml(projAbs(p.thumb))}" alt="">` : '<img alt="">'}<span>${escapeHtml(p.name || 'Untitled')}<br><small>${when}${p.views ? ' · ' + p.views + ' view' + (p.views > 1 ? 's' : '') : ''}</small></span><button class="sp-x" title="Delete this project">✕</button>`;
+                row.addEventListener('click', (e) => { if (e.target.closest('.sp-x')) return; projOpen(p.id); });
+                row.querySelector('.sp-x').addEventListener('click', async () => { if (!confirm(`Delete “${p.name}”? This cannot be undone.`)) return; await fetch(`${BASE()}/projects/${p.id}`, { method: 'DELETE' }); projList(); });
+                list.appendChild(row);
+            });
+            E('start-projects').classList.toggle('hidden', !list.children.length);
+        } catch (_) {}
+    }
+    async function projOpen(id, force) {
+        if (!force && (state.floors[0].element || sk.strokes.length)) { if (!confirm('Open that project? Your current board is saved first.')) return; await projSave(); location.href = location.pathname + '?project=' + encodeURIComponent(id); return; }
+        projRestoring = true;
+        try {
+            const r = await fetch(`${BASE()}/projects/${id}`); if (!r.ok) throw new Error('not found');
+            const j = await r.json(), st = j.state;
+            state.projectId = id; state.projectName = (j.meta || {}).name || 'Untitled';
+            try { localStorage.setItem('genarch_project', id); } catch (_) {}
+            if (st) {
+                const s = st.sketch || {};
+                Object.assign(sk, { strokes: s.strokes || [], assets: s.assets || [], texts: s.texts || [], brush: s.brush || sk.brush, customT: s.customT || sk.customT });
+                if (s.under && s.under.src) {                               // fetched with your sign-in, kept as a data URL like a fresh upload
+                    try {
+                        const ub = await (await fetch(projAbs(s.under.src))).blob();
+                        const du = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(ub); });
+                        sk._underSrc = du; sk._underUrl = s.under.src;
+                        skSetUnder(Object.assign({}, s.under, { src: du }));
+                    } catch (_) {}
+                }
+                for (let i = 0; i < (st.floors || []).length; i++) {
+                    const sf = st.floors[i]; if (!sf || !sf.fileUrl) continue;
+                    if (i > 0) continue;                                    // other floors: from the next version
+                    const blob = await (await fetch(BASE() + sf.fileUrl)).blob();
+                    const file = new File([blob], sf.fileName || 'plan.png', { type: sf.fileType || blob.type });
+                    const img = new Image(); await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(blob); });
+                    if (state.floorIdx !== i) setFloor(i);
+                    planLoaded(img, file, sf.fields.fromSketch ? { px_per_m: 100, sketch: true, units: 'sketch' } : (sf.fields.importId ? { import_id: sf.fields.importId } : undefined));
+                    const f = state.floors[i]; Object.assign(f, sf.fields); f._projUrl = sf.fileUrl; f._projFile = file;
+                    if (f.isLocked) { E('btn-lock-image').textContent = 'Edit plan'; E('btn-lock-image').classList.add('btn-primary'); }
+                }
+                if (st.camera && st.camera.active) { Object.assign(state.camera, st.camera); camSyncUI(); }
+                state.cams = st.cams || []; state.camId = st.camId || null;
+                if (st.prompt) { const pt = E('prompt-text'); pt.value = st.prompt; pt.dispatchEvent(new Event('input')); }
+                state.resolution = st.resolution || state.resolution;
+                state.project.answers = st.answers || {};
+                for (const rf of st.refs || []) {
+                    try { const b = await (await fetch(BASE() + rf.url)).blob(); state.itemRefs[rf.key] = { key: rf.key, name: rf.name, inst: rf.inst, blob: b, url: URL.createObjectURL(b), _url: rf.url }; } catch (_) {}
+                }
+                if (st.styleAnchor) { try { const su = projAbs(st.styleAnchor.url), b = await (await fetch(su)).blob(); state.styleAnchor = { url: su, name: st.styleAnchor.name, prompt: st.styleAnchor.prompt || '', blob: b }; } catch (_) {} }
+                state.generations = (st.generations || []).map((g) => {
+                    const o = Object.assign({ pending: false }, g);
+                    ['finalUrl', 'glbUrl', 'zipUrl'].forEach((k) => { if (o[k]) o[k] = projAbs(o[k]); });
+                    if (o.variants) o.variants = o.variants.map(projAbs);
+                    return o;
+                });
+                if (st.view) Object.assign(state.viewport, st.view);
+            }
+            renderGenerations(); skSync(); refsRender(); styleUI(); camList(); try { updateDock(); } catch (_) {}
+            lastSnap = null; checkpoint();
+            projUI('Opened');
+            updateStatus(state.camera.active ? 'Project opened — carry on where you left off' : 'Project opened', '#2f9e5b');
+            toast(`Opened “${state.projectName}”`);
+        } catch (e) { toast('That project could not be opened'); }
+        finally { projRestoring = false; }
+    }
+    (function camsAndProjectsUI() {
+        E('cam-add').addEventListener('click', camAdd);
+        E('cam-suggest').addEventListener('click', () => camSuggest(null));
+        E('cam-frame').addEventListener('change', (e) => {
+            const id = e.target.value; e.target.value = ''; if (!id) return;
+            const it = refsItems().find((o) => o.id === id); if (!it) return;
+            camSuggest({ u: worldToU(state.floors[0], it.p), facing: it.facing == null ? null : it.facing });
+        });
+        E('cam-compile').addEventListener('click', camCompile);
+        E('style-clear').addEventListener('click', () => { state.styleAnchor = null; styleUI(); camList(); projDirty(); toast('Project style unlocked'); });
+        E('proj-name').addEventListener('click', () => { const n = prompt('Project name', state.projectName || ''); if (n && n.trim()) { state.projectName = n.trim().slice(0, 80); projUI(); projDirty(); } });
+        E('proj-new').addEventListener('click', async () => { if (!confirm('Start a new project? This one is saved first.')) return; await projSave(); try { localStorage.removeItem('genarch_project'); localStorage.removeItem('genarch_sketch'); localStorage.removeItem('genarch_sketch_under'); } catch (_) {} location.href = location.pathname; });
+        // keep cameras in step and save after changes
+        setInterval(() => { if (state.camera.active && !projRestoring) { const c = camActive(); if (!c || camFields.some((k) => c[k] !== state.camera[k])) { camEnsure(); if (c) projDirty(); } } }, 900);
+        const ck = checkpoint; checkpoint = function () { const r = ck.apply(this, arguments); projDirty(); return r; };
+        const sp = skPush; skPush = function () { const r = sp.apply(this, arguments); projDirty(); return r; };
+        const rg = renderGenerations; renderGenerations = function () { const r = rg.apply(this, arguments); try { camList(); } catch (_) {} return r; };
+        window.addEventListener('beforeunload', () => { if (projTimer) { clearTimeout(projTimer); projSave(); } });
+        // open a project from the link, or the last one you had open
+        // runs at load and again once you are signed in (the list needs your sign-in when invites are on)
+        let booted = false;
+        window.__projBoot = async () => {
+            projList();
+            if (booted || state.projectId) return;
+            const q = new URLSearchParams(location.search).get('project');
+            let last = null; try { last = localStorage.getItem('genarch_project'); } catch (_) {}
+            const id = q || last; if (!id) { booted = true; return; }
+            try {
+                const r = await fetch(`${BASE()}/projects/${id}`); if (!r.ok) { if (r.status !== 401) booted = true; return; }
+                booted = true;
+                if (!state.floors[0].element) projOpen(id, true);
+            } catch (_) {}
+        };
+        setTimeout(window.__projBoot, 600);
+        projUI();
+        styleUI();
+    })();
+
+    // ================= v4.3 OPENING SCREEN, WORKFLOW STRIP, TOUR =================
+    (function startScreen() {
+        E('btn-show-upload').addEventListener('click', () => { E('upload-wrap').classList.toggle('hidden'); });
+        E('mb-upload').innerHTML = MI('<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>');
+        E('mb-upload').addEventListener('click', () => { if (state.floors[0].element && !state.floors[0].fromSketch) { toast('This project already has a plan — remove it first (Plan panel)'); return; } E('image-loader').click(); });
+        E('mb-hand').innerHTML = MI('<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-7a1.5 1.5 0 0 1 3 0V12"/><path d="M14 6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M8 13l-1.6-1.6a1.6 1.6 0 0 0-2.3 2.3L8 18c1.3 1.6 3 3 5.5 3H14a5 5 0 0 0 5-5V9.5a1.5 1.5 0 0 0-3 0"/>');
+        E('mb-hand').addEventListener('click', () => setPan());
+    })();
+    // the five steps, always visible in the side panel: what is done, what is next
+    const FLOW_NEXT = {
+        sketch: 'Next: draw your walls on the grid (or upload a plan with the ↑ button on the right).',
+        clean: 'Next: press Clean up in the Sketch panel — a neat plan appears next to your sketch.',
+        camera: 'Next: place a camera on the clean plan (Camera panel), or use Suggest views.',
+        style: 'Next: write the look you want in the box below — or press Auto-fill for a suggestion. Add reference pictures if you have any.',
+        render: 'Ready: press Render (the arrow). Each render gives you two takes.',
+        done: 'Done a render — move the camera for another view, add a camera, or lock a style and render all cameras.'
+    };
+    function flowState() {
+        const f0 = state.floors[0], prompt = (E('prompt-text').value || '').trim();
+        const done = {
+            sketch: !!(sk.strokes.length || f0.element),
+            clean: !!(f0.element && (f0.fromSketch || f0.isLocked)),
+            camera: !!state.camera.active,
+            style: !!prompt,
+            render: state.generations.some((g) => g.kind !== 'note' && g.pending === false && !g.error)
+        };
+        const order = ['sketch', 'clean', 'camera', 'style', 'render'];
+        const now = order.find((k) => !done[k]) || 'done';
+        return { done, now, ready: done.clean && done.camera && done.style };
+    }
+    function flowTick() {
+        const s = flowState();
+        document.querySelectorAll('#flow [data-step]').forEach((b) => { b.classList.toggle('done', !!s.done[b.dataset.step]); b.classList.toggle('now', b.dataset.step === s.now); });
+        const t = FLOW_NEXT[s.now]; if (E('flow-next').textContent !== t) E('flow-next').textContent = t;
+        const g = E('btn-generate');
+        g.disabled = !s.ready; g.classList.toggle('off', !s.ready);
+        g.title = s.ready ? `Render · ${credStr(acct.costs.render)} · two takes` : (s.done.camera && s.done.clean ? 'Write a prompt first' : 'Finish the steps above first');
+    }
+    setInterval(flowTick, 700);
+    document.querySelectorAll('#flow [data-step]').forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.step, f0 = state.floors[0];
+        if (k === 'sketch' || k === 'clean') { skOpen(true); if (k === 'clean') { const c = E('sk-clean'); c.classList.add('pulse'); setTimeout(() => c.classList.remove('pulse'), 1600); } }
+        if (k === 'camera') { if (!f0.element) { toast('Sketch and clean up first'); return; } if (f0.fromSketch && !f0.isLocked) E('btn-lock-image').click(); else if (!state.camera.active) E('btn-add-camera').click(); setMode('cam'); }
+        if (k === 'style') { E('prompt-text').focus(); refsOpen(true); }
+        if (k === 'render') { if (!E('btn-generate').disabled) E('btn-generate').click(); else toast(FLOW_NEXT[flowState().now]); }
+    }));
+    // a short tour at the first visit (Skip any time; "?" shows it again)
+    const TOUR = [
+        { h: 'Draw & place', b: `<ul><li>Pick a wall thickness (115 / 150 / 230 mm) and draw — <b>your line is the centre of the wall</b>.</li><li><kbd>Shift</kbd> straight lines in 45° steps · <kbd>Ctrl</kbd> snap to the grid · <kbd>H</kbd> or ✋ to move around.</li><li>Drag doors, windows and furniture from the panel. <kbd>R</kbd> turns 90°, <kbd>Shift</kbd>+drag on the knob turns freely, arrows nudge, <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> copies. Type sizes in the bar under an item.</li><li>The <b>Text</b> tool writes in a hand font — “Bedroom” or “4.2 m” are read for free.</li></ul>` },
+        { h: 'Clean up & fix', b: `<ul><li><b>Clean up</b> turns your sketch into a neat plan right next to it (${credStr(acct.costs.cleanup)}). The sketch stays as you drew it.</li><li>Click a wall of the clean plan to type its length, drag it, change its thickness, split it, or add a wall. It snaps to the walls around it.</li><li>Doors and windows slide along their walls. Each room shows its area; draw a <b>Zone</b> line to split an open plan.</li></ul>` },
+        { h: 'View & render', b: `<ul><li>Place a camera on the clean plan — or press <b>Suggest views</b>, or select an item and <b>Frame this</b>. Add more cameras; each keeps its own renders.</li><li>Add <b>reference pictures</b> for any item (each door can have its own).</li><li>Write the look you want — or <b>Auto-fill</b> writes a suggestion — then <b>Render</b>. Nothing renders by itself.</li><li>Like a take? <b>Use as project style</b> and <b>Render all cameras</b> in one consistent look. Projects save on their own.</li></ul>` }];
+    let tourI = 0;
+    function tourShow(i) {
+        tourI = i; const s = TOUR[i];
+        E('tour-n').textContent = `${i + 1} / ${TOUR.length}`; E('tour-h').textContent = s.h; E('tour-b').innerHTML = s.b;
+        document.querySelectorAll('.tour-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+        E('tour-next').textContent = i === TOUR.length - 1 ? 'Start sketching' : 'Next';
+        E('tour').classList.remove('hidden');
+    }
+    function tourEnd(start) { E('tour').classList.add('hidden'); try { localStorage.setItem('genarch_tour_v43', '1'); } catch (_) {} if (start && !state.floors[0].element) skOpen(true); }
+    E('tour-next').addEventListener('click', () => (tourI < TOUR.length - 1 ? tourShow(tourI + 1) : tourEnd(true)));
+    E('tour-skip').addEventListener('click', () => tourEnd(false));
+    E('tour').addEventListener('click', (e) => { if (e.target.id === 'tour') tourEnd(false); });
+    let tourSeen = false; try { tourSeen = !!localStorage.getItem('genarch_tour_v43'); } catch (_) {}
+    if (!tourSeen) setTimeout(() => { if (!state.floors[0].element) tourShow(0); }, 900);
 
     // ================= v4.2 MOVABLE PANELS AND POP-UPS (desktop) =================
     // Every panel and pop-up can be dragged by its title (the ⠿ grip); where you put it is remembered
@@ -5611,7 +6656,13 @@ body.chat-min #topleft,body.chat-min #top-bar{left:64px}
         startRender({ prompt: summary, rawPrompt: raw, keepComposer: true, extra: { kind: 'labels', rawPrompt: raw, labelsShown: true } });
     });
 
-    document.getElementById('btn-reset').addEventListener('click', () => { if (confirm('Start over? This clears the plan, camera and chat.')) location.reload(); });
+    // v4.3: Start over = a new board; the current project stays saved (open it again from the start card)
+    document.getElementById('btn-reset').addEventListener('click', async () => {
+        if (!confirm(state.projectId ? 'Start a new board? This project is saved — open it again from the start card.' : 'Start over? This clears the plan, camera and chat.')) return;
+        try { if (state.projectId) await projSave(); } catch (_) {}
+        try { ['genarch_project', 'genarch_sketch', 'genarch_sketch_under'].forEach((k) => localStorage.removeItem(k)); } catch (_) {}
+        location.href = location.pathname;
+    });
 
     renderGenerations();
     resizeCanvas();
