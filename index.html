@@ -1222,6 +1222,70 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
   body.gb #proj-state{display:none}
   body.gb #proj-name{max-width:calc(100vw - 210px)}
 }
+
+/* ======================= v4.9 DIRECTION: numbered stages, the next step, a start guide ======================= */
+.gb-stages i{width:14px;height:1px;background:var(--line);display:inline-block}
+.gb-stages button{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 5px}
+.gb-stages .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;background:var(--soft);color:var(--ink-soft);flex:none}
+.gb-stages button.done .n{background:var(--ink);color:#fff}
+.gb-stages button.next{color:var(--accent-ink);font-weight:600}
+.gb-stages button.next .n{background:#fff;color:var(--accent);box-shadow:0 0 0 1.5px var(--accent);animation:gbnext 1.8s ease-in-out infinite}
+.gb-stages button.on .n{background:#fff;color:var(--accent);box-shadow:none;animation:none}
+.gb-stages button.on.done .n{background:#fff;color:var(--accent)}
+@keyframes gbnext{0%,100%{box-shadow:0 0 0 1.5px var(--accent)}50%{box-shadow:0 0 0 4px rgba(255,90,31,.22)}}
+#gb-next{border:0;height:46px;margin:0 4px 0 6px;padding:0 16px 0 14px;border-radius:15px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(255,90,31,.32)}
+#gb-next.hidden{display:none}
+#gb-next svg{width:18px;height:18px}
+#gb-next .ar{width:16px;height:16px;margin-left:1px}
+#gb-next:hover{background:var(--accent-ink)}
+#gb-next.wait{background:var(--soft);color:var(--ink-faint);box-shadow:none}
+#gb-next.wait:hover{background:var(--soft)}
+#gb-tools button.dis{opacity:.45}
+#gb-start{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#gb-start.hidden{display:none}
+.gs-card{pointer-events:none;width:min(440px,calc(100vw - 40px));padding:22px 24px 18px;border-radius:22px;background:rgba(255,255,255,.72);border:1.5px dashed #D8CBB4;text-align:center;backdrop-filter:blur(1px);transform:translateY(-30px)}
+.gs-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.gs-card h2{margin:6px 0 6px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.gs-card p{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.gs-card p b{color:var(--ink)}
+.gs-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.gs-steps li{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft)}
+.gs-steps li b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:var(--soft);color:var(--ink-soft)}
+.gs-steps li.on{color:var(--accent-ink);font-weight:600}
+.gs-steps li.on b{background:var(--accent);color:#fff}
+.gs-steps li+li::before{content:'';width:10px;height:1px;background:#D8CBB4;margin-right:3px}
+.gs-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gs-row button{pointer-events:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);height:32px;padding:0 14px;border-radius:99px;font-size:12px;font-weight:500;cursor:pointer}
+.gs-row button:hover{background:var(--soft)}
+#gb-strip{max-width:calc(100vw - 520px)}
+body.gb.gb-touch .gb-stages i{display:none}
+body.gb.gb-touch .gb-stages button{flex-direction:column;gap:1px;height:42px;padding:0 1px;font-size:10.5px}
+body.gb.gb-touch .gb-stages .n{width:18px;height:18px;font-size:10px}
+body.gb.gb-touch #gb-tray{bottom:98px}
+body.gb.gb-touch #gb-menu{bottom:168px}
+body.gb.gb-touch #gb-prompt{bottom:168px}
+body.gb.gb-touch #gb-next{height:44px;padding:0 10px;margin:0 2px 0 3px;font-size:12px;gap:4px;border-radius:13px}
+body.gb.gb-touch #gb-next svg{width:16px;height:16px}
+body.gb.gb-touch #gb-tools button{min-width:44px}
+body.gb.gb-touch .gs-card{padding:16px 16px 14px;transform:translateY(-70px)}
+body.gb.gb-touch .gs-card h2{font-size:18px}
+@media (max-width:820px){ body.gb .dock{bottom:100px!important} }
+
+/* v4.9: the guidance line sits just under the stage strip (desktop) -- the strip stays compact */
+body.gb:not(.gb-touch) #gb-strip{max-width:none}
+body.gb:not(.gb-touch) #gb-hint{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);border:0;padding:4px 12px;border-radius:99px;background:rgba(251,247,239,.92);box-shadow:0 0 0 1px var(--line);font-size:12.5px;color:var(--ink);max-width:min(720px,calc(100vw - 40px));flex:none;pointer-events:none}
+body.gb:not(.gb-touch) #gb-hint::before{content:'→ ';color:var(--accent);font-weight:700}
+body.gb:not(.gb-touch) #gb-hint.st::before{content:'';}
+.gs-card{width:min(520px,calc(100vw - 40px))}
+body.gb.gb-touch .gs-steps{display:none}
+body.gb.gb-touch #gb-tools button{min-width:42px;padding:4px 2px}
+body.gb.gb-touch .gb-ur button{min-width:26px;width:26px}
+body.gb.gb-touch #gb-next{padding:0 9px;margin:0 2px}
+body.gb.gb-touch #gb-more{min-width:42px}
+body.gb.gb-touch #gb-next svg:not(.ar){display:none}
+body.gb.gb-touch #gb-more{margin-left:0}
+body.gb.gb-touch .gb-ur{padding-right:1px;margin-right:1px}
+body.gb.gb-touch #gb-tools button span{max-width:52px;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1251,7 +1315,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
     <button id="chat-fab" title="Chat & renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
     <button id="lib-fab" title="Library — every picture in this project. Drag them onto items, the prompt box or the grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="11.5" r="1.5"/><path d="M17 17l-4-4-7 7"/></svg><b id="lib-count"></b></button>
     <aside id="chat">
-        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v4.8</span></div><span class="sp"></span>
+        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v4.9</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button><button id="chat-fold" title="Fold the chat into an icon — more room for the grid">⟨</button></div>
         <div id="flow"><div class="flow-steps">
             <button data-step="sketch"><i>1</i>Sketch</button><button data-step="clean"><i>2</i>Clean up</button><button data-step="camera"><i>3</i>Camera</button><button data-step="style"><i>4</i>Style &amp; refs</button><button data-step="render"><i>5</i>Render</button></div>
@@ -1477,9 +1541,10 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
 </div></div>
 <div id="menu" class="hidden"></div><div id="toast"></div>
 <button id="run-pill" title="Show the newest picture on the board"><i></i><span id="run-text">Rendering</span><b id="run-time"></b></button>
-<div id="gb-strip"><div class="gb-stages"><button data-stage="sketch">Sketch</button><i>·</i><button data-stage="clean">Clean up</button><i>·</i><button data-stage="label">Label</button><i>·</i><button data-stage="look">Look</button><i>·</i><button data-stage="render">Render</button></div><span id="gb-hint"></span><button id="gb-hist" title="History: every render and message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button></div>
+<div id="gb-strip"><div class="gb-stages"><button data-stage="sketch"><b class="n">1</b>Sketch</button><i></i><button data-stage="clean"><b class="n">2</b>Clean up</button><i></i><button data-stage="label"><b class="n">3</b>Label</button><i></i><button data-stage="look"><b class="n">4</b>Look</button><i></i><button data-stage="render"><b class="n">5</b>Render</button></div><span id="gb-hint"></span><button id="gb-hist" title="History: every render and message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button></div>
 <div id="gb-prompt"></div>
-<div id="gb-tray"><div class="gb-ur"><button id="gb-undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L4 11l5 5"/><path d="M4 11h11a5 5 0 0 1 0 10h-3"/></svg></button><button id="gb-redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l5 5-5 5"/><path d="M20 11H9a5 5 0 0 0 0 10h3"/></svg></button></div><div id="gb-tools"></div><button id="gb-more" title="More tools for this stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg><span>More</span></button></div>
+<div id="gb-start" class="hidden"><div class="gs-card"><div class="gs-k">Start here</div><h2>Sketch your floor plan</h2><p>Draw anything with the pen — walls, doors, windows, furniture, room names and sizes. <b>Clean up</b> turns your scribble into a neat, measured plan.</p><ol class="gs-steps"><li class="on"><b>1</b>Sketch</li><li><b>2</b>Clean up</li><li><b>3</b>Label</li><li><b>4</b>Look</li><li><b>5</b>Render</li></ol><div class="gs-row"><button id="gs-upload">Upload a plan instead</button><button id="gs-proj">Open a project</button></div></div></div>
+<div id="gb-tray"><div class="gb-ur"><button id="gb-undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L4 11l5 5"/><path d="M4 11h11a5 5 0 0 1 0 10h-3"/></svg></button><button id="gb-redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l5 5-5 5"/><path d="M20 11H9a5 5 0 0 0 0 10h3"/></svg></button></div><div id="gb-tools"></div><button id="gb-next" class="hidden"></button><button id="gb-more" title="More tools for this stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg><span>More</span></button></div>
 <div id="gb-menu" class="hidden"></div>
 <div id="bc-full" class="hidden"></div>
 <div id="modal">
@@ -1786,10 +1851,10 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         drawPaper();                                   // v4.7: always the DesignPad paper
         const minorSpacing = state.grid.metersPerMinor * PIXELS_PER_METER * state.viewport.zoom;
         const majorSpacing = minorSpacing * state.grid.minorPerMajor;
-        // v4.7: a ruled grid (as in the reels) -- a few dozen lines, far lighter than thousands of dots
-        if (minorSpacing >= 7) drawLineLayer(minorSpacing, '#EDE5D7', 1);
-        if (majorSpacing >= 7) drawLineLayer(majorSpacing, '#E2D7C4', 1.15);
-        if (majorSpacing * 2 >= 7 && majorSpacing < 14) drawLineLayer(majorSpacing * 2, '#D8CBB4', 1.15);   // 1 m when zoomed far out
+        // v4.9: the dotted grid again (minor + major dots, fading to the edges, brighter round the cursor)
+        const maxRadius = Math.hypot(w / 2, h / 2);
+        if (minorSpacing >= 9) drawDotLayer(minorSpacing, 1.0, maxRadius, 0.55, 22);
+        drawDotLayer(majorSpacing, 1.6, maxRadius, 0.9, 30);
 
         // origin marker
         const origin = worldToScreen(0, 0);
@@ -1819,7 +1884,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         const w = canvas.width, h = canvas.height;
         const startX = ((state.viewport.x % spacing) + spacing) % spacing;
         const startY = ((state.viewport.y % spacing) + spacing) % spacing;
-
+        const bins = [], lit = [];
         for (let x = startX; x < w; x += spacing) {
             for (let y = startY; y < h; y += spacing) {
                 const d = Math.hypot(x - w / 2, y - h / 2);
@@ -1831,13 +1896,17 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
 
                 const alpha = Math.min(1, baseAlpha * fade * 0.42 + spotlight);
                 if (alpha <= 0.015) continue;
-
-                ctx.beginPath();
-                ctx.fillStyle = `rgba(22,24,29, ${alpha})`;
-                ctx.arc(x, y, dotRadius + spotlight * 0.8, 0, Math.PI * 2);
-                ctx.fill();
+                if (spotlight > 0) { lit.push([x, y, alpha, dotRadius + spotlight * 0.8]); continue; }
+                const k = Math.min(11, Math.round(alpha * 12)); (bins[k] || (bins[k] = [])).push(x, y);
             }
         }
+        // v4.9: one path per shade instead of one per dot -- the same look, a fraction of the work
+        bins.forEach((pts, k) => {
+            ctx.beginPath(); ctx.fillStyle = `rgba(22,24,29, ${(k / 12).toFixed(3)})`;
+            for (let i = 0; i < pts.length; i += 2) { ctx.moveTo(pts[i] + dotRadius, pts[i + 1]); ctx.arc(pts[i], pts[i + 1], dotRadius, 0, Math.PI * 2); }
+            ctx.fill();
+        });
+        lit.forEach(([x, y, a, r]) => { ctx.beginPath(); ctx.fillStyle = `rgba(22,24,29, ${a})`; ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
     }
 
     function drawFloorPlan() {
@@ -2591,7 +2660,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             try { if (window.__projBoot) window.__projBoot(); } catch (_) {}
         } catch (_) {}
     }
-    const PAGE_VERSION = '4.8';
+    const PAGE_VERSION = '4.9';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -4268,11 +4337,12 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
     var sk = { on: false, tool: 'brush', strokes: [], assets: [], hist: [], redo: [], cur: null, sel: null, drag: null,
         space: false, flags: [], seq: 1, busy: false, snap: false, size: 1, line: null, wsel: -1, grow: 'b',
         osel: -1, follow: false, addWall: false, snapMark: null, wclick: null, wnew: null,
-        // v4.3: brushes are wall thicknesses in real units; pen = notes; zone = room divider (areas only)
-        brush: 'w115', customT: 0.2, eraserM: 0.25, texts: [], tsel: null, textSize: 0.28, under: null, underImg: null,
+        // v4.3: brushes are wall thicknesses in real units; zone = room divider (areas only)
+        // v4.9: the pen is the main tool -- anything it draws is read by Clean up (long lines become walls)
+        brush: 'pen', customT: 0.2, eraserM: 0.25, texts: [], tsel: null, textSize: 0.28, under: null, underImg: null,
         clip: null, guides: [], dims: [], measure: null, gs: false };
     const HAND = '"Architects Daughter", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive';
-    const SK_BRUSHES = { pen: { label: 'Pen', t: 0.02, kind: 'pen', tip: 'Pen: notes, arrows, dimension lines (never a wall)' },
+    const SK_BRUSHES = { pen: { label: 'Pen', t: 0.02, kind: 'pen', tip: 'Pen: draw anything -- walls, doors, furniture, writing; Clean up reads it' },
         w115: { label: '115', t: 0.115, kind: 'wall', tip: 'Wall 115 mm (inside wall)' },
         w150: { label: '150', t: 0.15, kind: 'wall', tip: 'Wall 150 mm' },
         w230: { label: '230', t: 0.23, kind: 'wall', tip: 'Wall 230 mm (outside wall)' },
@@ -4306,7 +4376,8 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
     function skRestore() {
         try {
             const o = JSON.parse(localStorage.getItem('genarch_sketch') || 'null');
-            if (o) Object.assign(sk, { brush: SK_BRUSHES[o.brush] ? o.brush : 'w115', customT: o.customT || 0.2, eraserM: o.eraserM || 0.25 });
+            if (o) Object.assign(sk, { brush: SK_BRUSHES[o.brush] ? o.brush : 'pen', customT: o.customT || 0.2, eraserM: o.eraserM || 0.25 });
+            try { if (!localStorage.getItem('designpad_pen49')) { sk.brush = 'pen'; sk.tool = 'brush'; localStorage.setItem('designpad_pen49', '1'); } } catch (_) {}   // v4.9: everyone starts on the pen once
             try { sk.showWalls = localStorage.getItem('genarch_walls_view') === '1'; } catch (_) {}
             const u = JSON.parse(localStorage.getItem('genarch_sketch_under') || 'null');
             if (u && u.src) skSetUnder(u);
@@ -4330,7 +4401,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         document.querySelectorAll('#dock-sketch [data-ts]').forEach((b) => b.classList.toggle('on', +b.dataset.ts === sk.textSize));
         ['brush', 'eraser', 'text'].forEach((t) => { const r = E('sk-sub-' + t); if (r) r.classList.toggle('hidden', sk.tool !== t); });
         const ct = E('sk-custom-t'); if (ct) { ct.classList.toggle('hidden', sk.brush !== 'custom'); if (document.activeElement !== ct) ct.value = Math.round(sk.customT * 1000); }
-        const bn = E('sk-brush-note'); if (bn) bn.textContent = sk.brush === 'pen' ? 'notes, arrows, dimension lines — never a wall' : sk.brush === 'zone' ? 'splits an open plan into rooms for the areas — not a wall' : `${Math.round(skBrushT() * 1000)} mm wall · the line you draw is its centre`;
+        const bn = E('sk-brush-note'); if (bn) bn.textContent = sk.brush === 'pen' ? 'draw anything — walls, doors, furniture, writing; Clean up reads it' : sk.brush === 'zone' ? 'splits an open plan into rooms for the areas — not a wall' : `${Math.round(skBrushT() * 1000)} mm wall · the line you draw is its centre`;
         const sn = E('sk-snap'); if (sn) sn.classList.toggle('on', sk.snap);
         const st = E('sk-straight'); if (st) st.classList.toggle('on', !!sk.straight);
         const c = E('sk-clean');
@@ -5285,6 +5356,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             if (!joined(p, A) && walls.some((B) => B !== A && Math.min(Math.hypot(B.a.x - p.x, B.a.y - p.y), Math.hypot(B.b.x - p.x, B.b.y - p.y)) < SKR.FLAG_M)
                 && !flags.some((f) => Math.hypot(f.x - p.x, f.y - p.y) < 0.5)) flags.push(p);
         }));
+        if (!walls.length) return { walls, flags, inferred: [] };   // v4.8.1: the caller says "No walls found" (an empty sheet broke the canvas)
         // d) thickness: outside walls 230 mm, inside 115 mm (outside = reachable from the edge of the sheet)
         const bb = skBBox(walls.flatMap((w) => skWallPts(w))), R = 0.05, pad = 1.0;
         const gw = Math.ceil((bb.x1 - bb.x0 + 2 * pad) / R), gh = Math.ceil((bb.y1 - bb.y0 + 2 * pad) / R);
@@ -5349,11 +5421,15 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             const all = sk.strokes.flatMap((s) => s.pts.map(skM)), bb = skBBox(all);
             bb.x0 -= 0.5; bb.y0 -= 0.5; bb.x1 += 0.5; bb.y1 += 0.5;
             // pen strokes are notes; small strokes of any brush are handwriting; zone lines only split areas
-            const small = sk.strokes.filter((s) => s.kind !== 'zone' && (s.kind === 'pen' || (() => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < SKR.SMALL_M; })()));
+            // v4.9: ANYTHING drawn is read -- pen lines too. Small strokes (under 0.6 m) are writing; the rest can be walls.
+            const small = sk.strokes.filter((s) => s.kind !== 'zone' && (() => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < SKR.SMALL_M; })());
+            // nothing long enough to be a wall (only zone lines or tiny marks) -> say so, nothing is sent or charged
+            if (!sk.strokes.some((s) => s.kind !== 'zone' && !small.includes(s))) { toast('Nothing to clean up yet — draw the walls of your room (any lines), then Clean up'); return; }
             // v4.4: short lines (tread lines, a door arc, a sketched sofa) are worth one read too
             const shortN = sk.strokes.filter((s) => s.kind !== 'zone' && !small.includes(s) && (() => { const b = skBBox(s.pts.map(skM)); return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < 1.6; })()).length;
             const fd = new FormData();
-            if (small.length || shortN >= 3) { const pg = await skSketchPng(bb, Math.min(80, 1800 / Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0))); fd.append('image', pg.blob, 'sketch.png'); }
+            const penDrawn = sk.strokes.some((s) => s.kind === 'pen' && !small.includes(s));   // v4.9: a pen sketch is always read (doors, furniture, sizes)
+            if (small.length || shortN >= 3 || penDrawn) { const pg = await skSketchPng(bb, Math.min(80, 1800 / Math.max(bb.x1 - bb.x0, bb.y1 - bb.y0))); fd.append('image', pg.blob, 'sketch.png'); }
             const r = await fetch(`${BASE()}/sketch/cleanup`, { method: 'POST', body: fd });
             const rd = await readReply(r, 'clean up');
             if (!r.ok) throw new Error(rd.error || 'Clean up did not run');
@@ -5376,13 +5452,25 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             const symBoxes = syms.filter((y) => y.kind !== 'railing').map((y) => y.b);
             const inText = (s) => { const b = skBBox(s.pts.map(skM)); return texts.some((t) => t.b && t.kind !== 'note' && b.x0 >= t.b.x0 - 0.15 && b.x1 <= t.b.x1 + 0.15 && b.y0 >= t.b.y0 - 0.15 && b.y1 <= t.b.y1 + 0.15); };
             // lines inside a drawn symbol (tread lines, a door arc, a sketched sofa, a floor hatch) are never walls
-            const wallStrokes = sk.strokes.filter((s) => !small.includes(s) && s.kind !== 'zone' && s.kind !== 'pen' && !inText(s) && !symBoxes.some((B) => inBox(s, B)));
+            const wallStrokes = sk.strokes.filter((s) => !small.includes(s) && s.kind !== 'zone' && !inText(s) && !symBoxes.some((B) => inBox(s, B)))
+                .map((s) => (s.kind === 'pen' ? Object.assign({}, s, { t: null }) : s));   // v4.9: a pen wall's thickness is chosen (outside 230 / inside 115)
             const symOpen = syms.filter((y) => /^(door|window|ventilator)$/.test(y.kind)).map((y) => {
                 const bw = y.b.x1 - y.b.x0, bh = y.b.y1 - y.b.y0;
                 return { kind: y.kind, x: (y.b.x0 + y.b.x1) / 2, y: (y.b.y0 + y.b.y1) / 2, w: Math.max(0.6, Math.min(y.kind === 'door' ? 1.8 : 3, Math.max(bw, bh))), reach: Math.max(bw, bh) * 0.8 + 0.25 };
             });
             const opens = sk.assets.filter(SK_OPEN).map((a) => ({ ...skM(a), w: a.w, a })).concat(symOpen);
-            const { walls, flags, inferred } = skCleanWalls(wallStrokes, opens);
+            const cwr = skCleanWalls(wallStrokes, opens);
+            // v4.9: a line that joins nothing at either end, with a size or a note written beside it, is a dimension /
+            // annotation line -- not a wall (arrow heads and ticks are small strokes and were never walls)
+            const annot = texts.filter((t) => t.b && (t.kind === 'dimension' || t.kind === 'note'));
+            const joinsAny = (W, p) => cwr.walls.some((B) => B !== W && (Math.hypot(B.a.x - p.x, B.a.y - p.y) < 0.06 || Math.hypot(B.b.x - p.x, B.b.y - p.y) < 0.06 || !!skOnWall([B], p, 0.06)));
+            const besideText = (W) => { const L = skLen(W); if (L < 0.3) return false; const ux = (W.b.x - W.a.x) / L, uy = (W.b.y - W.a.y) / L;
+                return annot.some((t) => { const cx = (t.b.x0 + t.b.x1) / 2 - W.a.x, cy = (t.b.y0 + t.b.y1) / 2 - W.a.y, al = cx * ux + cy * uy; return al > -0.3 && al < L + 0.3 && Math.abs(cy * ux - cx * uy) < 0.8; }); };
+            const dropped = cwr.walls.filter((W) => !skCurved(W) && !joinsAny(W, W.a) && !joinsAny(W, W.b) && besideText(W));
+            const nearDropped = (p, r) => dropped.some((W) => Math.hypot(W.a.x - p.x, W.a.y - p.y) < r || Math.hypot(W.b.x - p.x, W.b.y - p.y) < r);
+            const walls = cwr.walls.filter((W) => !dropped.includes(W)), flags = cwr.flags.filter((p) => !nearDropped(p, 0.12)),
+                inferred = cwr.inferred.filter((g) => !nearDropped(g, (g.w || 0) / 2 + 0.15));
+            skCleanUp.dropped = dropped.length;
             skCleanUp.last = { inferred, n: walls.length };                       // for checking (owner / tests)
             if (!walls.length) throw new Error('No walls found in the sketch — draw them as longer lines');
             // a written dimension overrides the grid scale (the sizes of dropped assets stay real)
@@ -5901,7 +5989,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             return;
         }
         if (s.kind === 'wall' && s.t && !sk.showWalls) { drawInk(c, s, toS, z); return; }
-        if (s.kind === 'pen') { drawInk(c, s, toS, z, '#232a3d'); return; }
+        if (s.kind === 'pen') { if (sk.showWalls && skPenLong(s)) { skDrawStroke(c, Object.assign({}, s, { kind: 'wall', t: 0.115 }), toS, z); return; } drawInk(c, s, toS, z, '#232a3d'); return; }
         if (s.kind === 'wall' && s.t) {
             c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
             c.strokeStyle = 'rgba(43,47,58,.30)'; c.lineWidth = Math.max(1.5, s.t * SK_M * z);
@@ -6017,12 +6105,18 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         ctx.restore();
     }
     // ---------- distances from the selected item to the walls around it (click one to type it) ----------
+    const skPenMemo = new WeakMap();
+    function skPenLong(s) {                                          // v4.9: a pen line long enough to be a wall (not writing)
+        const m = skPenMemo.get(s); if (m && m.n === s.pts.length) return m.v;
+        const b = skBBox(s.pts.map(skM)), v = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) >= SKR.SMALL_M;
+        skPenMemo.set(s, { n: s.pts.length, v }); return v;
+    }
     function skWallSegs() {
         const out = [];
         sk.strokes.forEach((s) => {
-            if (s.kind === 'pen' || s.kind === 'zone') return;
+            if (s.kind === 'zone' || (s.kind === 'pen' && !skPenLong(s))) return;
             const st = Math.max(1, Math.floor(s.pts.length / 60));
-            for (let i = 0; i < s.pts.length - 1; i += st) { const q = s.pts[Math.min(s.pts.length - 1, i + st)]; out.push({ a: s.pts[i], b: q, h: ((s.t || 0) * SK_M) / 2 }); }
+            for (let i = 0; i < s.pts.length - 1; i += st) { const q = s.pts[Math.min(s.pts.length - 1, i + st)]; out.push({ a: s.pts[i], b: q, h: ((s.kind === 'pen' ? 0.115 : (s.t || 0)) * SK_M) / 2 }); }
         });
         return out;
     }
@@ -8350,6 +8444,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         try { localStorage.setItem('designpad_stage', s); } catch (_) {}
         if (!keepPanels) gbClosePanels(); else gbMenu(false);
         if (s !== 'label') { try { saveLabels(true); } catch (_) {} }
+        if (prev === 'label' && s !== 'label' && f0().element) GB.labelSeen = true;
         if (s === 'sketch') {
             if (!sk.on) skOpen(true);
             try { setPan(false); } catch (_) {}
@@ -8366,7 +8461,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         document.body.dataset.stage = s;
         GB.statusUntil = 0;                                   // the new stage's own hint, not the last stage's message
         document.querySelectorAll('#gb-strip [data-stage]').forEach((b) => b.classList.toggle('on', b.dataset.stage === s));
-        gbTray(); gbHint(true);
+        gbTray(); gbHint(true); gbStartGuide();
         try { updateDock(); } catch (_) {}
         if (prev !== s && !quiet && (s === 'look' || s === 'render')) setTimeout(() => { const pt = E('prompt-text'); if (s === 'look' && pt && !gbTouch()) pt.focus(); }, 60);
     }
@@ -8375,17 +8470,24 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
     // what each stage's tray holds (3-5 tools) and what its More menu holds
     function gbTools(s) {
         const run = (fn) => () => { try { fn(); } catch (e) { console.warn(e); } gbTray(); };
+        const F = f0(), cleaned = gbDone('clean');
         if (s === 'sketch') return {
             tools: [
-                { k: 'pen', n: 'Pen', t: 'Pen: notes, arrows, dimension lines — never a wall (P)', on: () => sk.on && sk.tool === 'brush' && sk.brush === 'pen' && !panState.on, run: run(() => gbSk('brush', 'pen')) },
-                { k: 'wall', n: 'Wall', t: 'Wall brush — the line you draw is the centre of the wall (B) · thickness under More', on: () => sk.on && isWall(), run: run(() => gbSk('brush', (sk.brush !== 'pen' && sk.brush !== 'zone') ? sk.brush : GB.wallBrush)) },
+                { k: 'pen', n: 'Pen', t: 'Pen (P): draw anything — walls, doors, furniture, room names, sizes. Clean up reads it all', on: () => sk.on && sk.tool === 'brush' && sk.brush === 'pen' && !panState.on, run: run(() => gbSk('brush', 'pen')) },
                 { k: 'eraser', n: 'Eraser', t: 'Eraser (E) · size under More', on: () => sk.on && sk.tool === 'eraser' && !panState.on, run: run(() => gbSk('eraser')) },
-                { k: 'text', n: 'Text', t: 'Text (T): a room name or a size is read for free', on: () => sk.on && sk.tool === 'text' && !panState.on, run: run(() => gbSk('text')) },
+                { k: 'text', n: 'Text', t: 'Text (T): type a room name or a size — read for free', on: () => sk.on && sk.tool === 'text' && !panState.on, run: run(() => gbSk('text')) },
                 { k: 'furn', n: 'Furniture', t: 'Furniture, doors, windows, stairs — drag one onto the grid', on: () => GB.skv === 'furn', run: run(() => gbSkView(GB.skv === 'furn' ? null : 'furn')) },
             ],
+            next: gbUploaded()
+                ? { n: 'Next: fit your plan', t: 'Your uploaded plan: scale, crop, confirm', ready: () => true, run: () => stageGo('clean') }
+                : cleaned && GB.cleanSig === gbSkSig()
+                    ? { n: 'Next: Clean up', t: 'The clean plan is up to date with your sketch', ready: () => true, run: () => stageGo('clean') }
+                    : { n: cleaned ? 'Clean up again' : 'Clean up', ic: 'clean', t: 'Turn your sketch into a neat, measured plan · ' + ((E('sk-clean') && (E('sk-clean').textContent.match(/[\d.]+ credits?/) || [])[0]) || '0.5 credits'),
+                        ready: () => sk.strokes.length > 0 && !sk.busy, why: () => (sk.busy ? 'Cleaning up…' : 'Draw your room first — any lines with the pen'), run: () => { stageGo('clean'); if (!sk.on) skOpen(true); E('sk-clean').click(); } },
             more: [
-                { n: 'Zone line (splits an open plan)', on: () => sk.tool === 'brush' && sk.brush === 'zone', run: run(() => gbSk('brush', 'zone')) },
+                { n: 'Wall brush — lines of a set thickness (B)', on: () => sk.on && isWall(), run: run(() => gbSk('brush', GB.wallBrush)) },
                 { n: 'Wall thickness, eraser & text sizes…', run: run(() => gbSkView('set')) },
+                { n: 'Zone line (splits an open plan)', on: () => sk.tool === 'brush' && sk.brush === 'zone', run: run(() => gbSk('brush', 'zone')) },
                 { n: 'Snap to the grid (G)', on: () => !!sk.snap, run: run(() => { if (!sk.on) skOpen(true); E('sk-snap').click(); }) },
                 { n: 'Straight lines (Shift)', on: () => !!sk.straight, run: run(() => { if (!sk.on) skOpen(true); E('sk-straight').click(); }) },
                 { n: 'Trace a plan (a picture under your sketch)…', run: run(() => { gbSkView('set'); E('sk-trace').click(); }) },
@@ -8402,8 +8504,10 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
                 { k: 'plan', n: 'Plan', t: 'Position, size, opacity of your plan', on: () => E('dock-plan').classList.contains('on'), run: run(gbPlanPanel) },
                 { k: 'scale', n: 'Scale', t: 'Click two points of a length you know, then type it', run: run(() => { gbPlanPanel(); E('btn-pick-scale').click(); }) },
                 { k: 'crop', n: 'Crop', t: 'Crop to one room', run: run(() => { gbPlanPanel(); E('btn-crop').click(); }) },
-                { k: 'check', n: state.image.isLocked ? 'Confirmed' : 'Confirm', t: 'Confirm the plan — it is read once, for free', on: () => !!state.image.isLocked, run: run(() => { if (!state.image.isLocked) E('btn-lock-image').click(); else toast('The plan is confirmed — Plan to change it'); }) },
             ],
+            next: state.image.isLocked
+                ? { n: 'Next: Label', t: 'Check the names read from your plan', ready: () => true, run: () => { stageGo('label'); gbLabels(); } }
+                : { n: 'Confirm plan', ic: 'check', t: 'Confirm the plan — it is read once, for free', ready: () => true, run: () => E('btn-lock-image').click() },
             more: [
                 { n: 'Find the scale by itself', run: run(() => { gbPlanPanel(); E('btn-auto-scale').click(); }) },
                 { n: 'Align with the floor below', hide: () => state.floorIdx < 1, run: run(() => { gbPlanPanel(); E('btn-align').click(); }) },
@@ -8416,18 +8520,20 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         };
         if (s === 'clean') return {
             tools: [
-                { k: 'clean', n: 'Clean up', t: (E('sk-clean') && E('sk-clean').textContent) || 'Clean up', run: run(() => { if (!sk.on) skOpen(true); E('sk-clean').click(); }) },
-                { k: 'walls', n: 'Walls view', t: 'See every line at its real wall thickness (W)', on: () => !!sk.showWalls, run: run(() => { if (!sk.on) skOpen(true); E('sk-walls').click(); }) },
-                { k: 'pick', n: 'Edit walls', t: 'Click a wall: length, drag, thickness, curve · click a door or window to slide, resize or swap it', on: () => !!panState.on && !sk.addWall, run: run(() => { if (!sk.on) skOpen(true); sk.addWall = false; setPan(true); skSync(); }) },
-                { k: 'addwall', n: '+ Wall', t: 'Draw a new wall on the clean plan (Esc to stop)', on: () => !!sk.addWall, run: run(() => { if (!sk.on) skOpen(true); try { setPan(false); } catch (_) {} E('sk-addwall').click(); }) },
+                { k: 'walls', n: 'Walls view', t: 'See your lines as walls, at their thickness (W)', on: () => !!sk.showWalls, run: run(() => { if (!sk.on) skOpen(true); E('sk-walls').click(); }) },
+                { k: 'pick', n: 'Edit walls', t: 'Click a wall: length, drag, thickness, curve · click a door or window to slide, resize or swap it', dis: () => !cleaned, on: () => cleaned && !!panState.on && !sk.addWall, run: run(() => { if (!cleaned) { toast('Clean up first — then click any wall to change it'); return; } if (!sk.on) skOpen(true); sk.addWall = false; setPan(true); skSync(); }) },
+                { k: 'addwall', n: '+ Wall', t: 'Draw a new wall on the clean plan (Esc to stop)', dis: () => !cleaned, on: () => !!sk.addWall, run: run(() => { if (!cleaned) { toast('Clean up first — then add walls to the clean plan'); return; } if (!sk.on) skOpen(true); try { setPan(false); } catch (_) {} E('sk-addwall').click(); }) },
             ],
+            next: cleaned
+                ? { n: 'Next: Label', t: 'Check the names read from your plan', ready: () => true, run: () => { stageGo('label'); gbLabels(); } }
+                : { n: 'Clean up', ic: 'clean', t: 'Turn your sketch into a neat, measured plan', ready: () => sk.strokes.length > 0 && !sk.busy, why: () => (sk.busy ? 'Cleaning up…' : 'Sketch first — any lines with the pen'), run: () => { if (!sk.on) skOpen(true); E('sk-clean').click(); } },
             more: [
+                { n: 'Clean up again (after changing the sketch)', hide: () => !cleaned, run: run(() => { if (!sk.on) skOpen(true); E('sk-clean').click(); }) },
                 { n: 'Close the gaps', run: run(() => { if (!sk.on) skOpen(true); skCloseGaps(); }) },
                 { n: 'Curve the selected wall (◠ — then drag its ◆)', run: run(() => { if (!sk.on) skOpen(true); if (sk.wsel >= 0) E('sk-wcurve').click(); else { setPan(true); toast('Click a wall first, then Curve — or drag the ◆ in its middle'); } }) },
                 { n: 'Doors & windows: click one to slide, resize, swap or delete', run: run(() => { if (!sk.on) skOpen(true); setPan(true); toast('Click a door, window or ventilator on the clean plan'); }) },
                 { n: 'Plan settings (opacity, position, confirm)…', run: run(gbPlanPanel) },
                 { n: 'Fit the sketch and plan in view', run: run(() => { if (!sk.on) skOpen(true); E('sk-fit').click(); }) },
-                { n: 'Walls view (W)', on: () => !!sk.showWalls, run: run(() => E('sk-walls').click()) },
             ],
         };
         if (s === 'label') return {
@@ -8435,6 +8541,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
                 { k: 'labels', n: 'Labels', t: 'The names read from your plan: rename, remove, add, turn', on: () => !!state.labels, run: run(gbLabels) },
                 { k: 'refs', n: 'Reference pictures', t: 'A picture per item (each door can have its own)', on: () => E('dock-refs').classList.contains('on'), run: run(() => { const on = E('dock-refs').classList.contains('on'); gbClosePanels(); refsOpen(!on); }) },
             ],
+            next: { n: 'Next: Look', t: 'Describe the look you want', ready: () => !!F.element, why: () => 'Sketch and clean up first', run: () => stageGo('look') },
             more: [
                 { n: 'Library (every picture in this project)…', on: () => E('dock-lib').classList.contains('on'), run: run(() => libOpen(!E('dock-lib').classList.contains('on'))) },
             ],
@@ -8445,6 +8552,7 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
                 { k: 'pin', n: 'Board pictures', t: 'Pin pictures on the board — they go with every render (open the Library, drag a picture onto empty grid)', on: () => E('dock-lib').classList.contains('on'), run: run(() => { const on = E('dock-lib').classList.contains('on'); libOpen(!on); if (!on) toast('Drag a picture onto empty grid to pin it to the board'); }) },
                 { k: 'style', n: 'Project style', t: 'Lock one picture as the look of every camera', on: () => E('dock-style').classList.contains('on'), run: run(gbStylePanel) },
             ],
+            next: { n: 'Next: Render', t: 'Place a camera and Generate', ready: () => !!(E('prompt-text').value || '').trim(), why: () => 'Write the look first — or Auto-fill (More)', run: () => stageGo('render') },
             more: [
                 { n: 'Quick questions (?) about your plan', run: run(gbQuestions) },
                 { n: 'Prompt guide', run: run(() => { try { pgShowGuide(true); } catch (_) { const b = E('pg-help'); if (b) b.click(); } }) },
@@ -8456,10 +8564,10 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         const L = latestDone();
         return {
             tools: [
-                { k: 'gen', n: 'Generate', t: E('btn-generate').title || 'Generate', dis: () => E('btn-generate').disabled, run: run(() => { if (E('btn-generate').disabled) { toast(gbHintText()); return; } E('btn-generate').click(); }) },
                 { k: 'cam', n: 'Cameras', t: 'Pick, rename, move, lens, height — and Confirm camera', on: () => E('dock-cam').classList.contains('on'), run: run(gbCamPanel) },
                 { k: 'camadd', n: '+ Camera', t: 'A new camera next to this one', run: run(() => camAdd()) },
             ],
+            next: { n: 'Generate', ic: 'gen', t: E('btn-generate').title || 'Generate', ready: () => !E('btn-generate').disabled, why: () => gbHintText(), run: () => E('btn-generate').click() },
             more: [
                 { n: 'Render all cameras in the project style', run: run(() => { gbCamPanel(); E('cam-compile').click(); }) },
                 { n: 'Suggest views (free)', run: run(() => { gbCamPanel(); E('cam-suggest').click(); }) },
@@ -8470,6 +8578,29 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
                 { n: 'Owner: build the 3D room only', hide: () => E('btn-build3d').classList.contains('hidden'), run: run(() => E('btn-build3d').click()) },
             ],
         };
+    }
+    // ---------------- v4.9: a sense of direction -- what is done, what comes next ----------------
+    function gbSkSig() {
+        let n = 0, f = 0; sk.strokes.forEach((q) => { n += q.pts.length; if (q.pts[0]) f += q.pts[0].x * 3 + q.pts[0].y; });
+        return gbHash(sk.strokes.length + ':' + n + ':' + Math.round(f) + ':' + sk.assets.map((a) => [a.key, Math.round(a.x), Math.round(a.y), a.rot, a.w].join()).join('|') + ':' + sk.texts.map((t) => t.text + Math.round(t.x) + ',' + Math.round(t.y)).join('|'));
+    }
+    function gbDone(st) {
+        const F = f0();
+        if (st === 'sketch') return !!(sk.strokes.length || sk.assets.length || gbUploaded());
+        if (st === 'clean') return !!(F.element && (F.fromSketch ? F.sketchVec : state.image.isLocked));
+        if (st === 'label') return !!(F.labelItems || GB.labelSeen || latestDone());
+        if (st === 'look') return !!((E('prompt-text').value || '').trim() || latestDone());
+        return !!latestDone();
+    }
+    function gbNextStage() { return GB_STAGES.find((q) => !gbDone(q)) || null; }
+    function gbStrip() {
+        const nx = gbNextStage();
+        document.querySelectorAll('#gb-strip .gb-stages button[data-stage]').forEach((b, i) => {
+            const st = b.dataset.stage, done = gbDone(st), cur = st === GB.stage;
+            b.classList.toggle('on', cur); b.classList.toggle('done', done); b.classList.toggle('next', !cur && st === nx);
+            const n = b.querySelector('.n'), want = done ? '✓' : String(i + 1); if (n && n.textContent !== want) n.textContent = want;
+            b.title = (done ? 'Done — ' : st === nx ? 'Next — ' : '') + { sketch: 'draw your room with the pen', clean: 'turn the sketch into a neat plan', label: 'check the names on the plan', look: 'describe the look', render: 'place a camera and render' }[st] + ' (any stage, any time)';
+        });
     }
     function gbPlanPanel() { gbClosePanels(); if (sk.on) skOpen(false); if (state.image.isLocked) setMode('plan'); state.hideDock.plan = false; try { updateDock(); } catch (_) {} }
     function gbCamPanel() { const on = E('dock-cam').classList.contains('on'); gbClosePanels(); if (on) return; if (!f0().element) { toast('Sketch and clean up first'); return; } setMode('cam'); state.hideDock.cam = false; try { updateDock(); } catch (_) {} }
@@ -8513,11 +8644,21 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         const s = GB.stage; if (!s) return;
         if (sk.brush && sk.brush !== 'pen' && sk.brush !== 'zone') GB.wallBrush = sk.brush;
         const T = gbTools(s), el = E('gb-tools');
-        const sig = s + '|' + T.tools.map((t) => t.n + (t.on && t.on() ? '*' : '') + (t.dis && t.dis() ? '-' : '')).join(',') + '|' + (gbUploaded() ? 'u' : 's');
+        const N = T.next, ready = N ? !!N.ready() : false;
+        const sig = s + '|' + T.tools.map((t) => t.n + (t.on && t.on() ? '*' : '') + (t.dis && t.dis() ? '-' : '')).join(',') + '|' + (gbUploaded() ? 'u' : 's') + '|' + (N ? N.n + ready : '');
+        gbStrip();
         if (sig === gbTraySig && !force) return;
         gbTraySig = sig;
-        el.innerHTML = T.tools.map((t, i) => `<button data-t="${i}" class="${t.on && t.on() ? 'on' : ''}${t.dis && t.dis() ? ' dis' : ''}${t.k === 'gen' ? ' gen' : ''}" title="${escapeHtml(t.t || t.n)}">${gbSvg(t.k)}<span>${escapeHtml(t.n)}</span></button>`).join('');
+        el.innerHTML = T.tools.map((t, i) => `<button data-t="${i}" class="${t.on && t.on() ? 'on' : ''}${t.dis && t.dis() ? ' dis' : ''}" title="${escapeHtml(t.t || t.n)}">${gbSvg(t.k)}<span>${escapeHtml(t.n)}</span></button>`).join('');
         el._tools = T.tools;
+        // v4.9: the next step is always the orange button at the end of the tray
+        const nb = E('gb-next'); nb._next = N;
+        if (N) {
+            const arrow = /^Next/.test(N.n);
+            nb.innerHTML = `${N.ic ? gbSvg(N.ic) : ''}<span>${escapeHtml(gbTouch() ? N.n.replace(/^Next: /, '') : N.n)}</span>${arrow ? '<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : ''}`;
+            nb.title = ready ? (N.t || N.n) : (N.why ? N.why() : N.t || '');
+            nb.classList.toggle('wait', !ready); nb.classList.remove('hidden');
+        } else nb.classList.add('hidden');
         if (!E('gb-menu').classList.contains('hidden')) gbMenu(true);
     }
     function gbMenu(open) {
@@ -8533,19 +8674,24 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
     // ---------------- one line of guidance (and the passing status messages) ----------------
     function gbHintText() {
         const s = GB.stage, F = f0(), fs = flowState();
-        if (s === 'sketch') return !sk.strokes.length && !sk.assets.length ? (gbTouch() ? 'Draw your walls with a finger, then Clean up' : 'Draw your walls — Shift for straight lines — then Clean up') : (F.element && F.fromSketch ? 'Keep drawing — Clean up again when you are ready' : 'Draw your walls, then Clean up');
+        if (s === 'sketch') {
+            if (gbUploaded()) return 'You uploaded a plan — next: fit it in Clean up';
+            if (!sk.strokes.length && !sk.assets.length) return gbTouch() ? 'Draw your room with a finger — walls, doors, furniture, names' : 'Draw your room with the pen — walls, doors, furniture, names (Shift = straight)';
+            if (F.element && F.fromSketch) return GB.cleanSig === gbSkSig() ? 'Sketch and clean plan match — next: Clean up to fine-tune' : 'Sketch changed — press Clean up again to update the plan';
+            return 'Looks like a room — press Clean up when you are ready';
+        }
         if (s === 'clean') {
             if (gbUploaded()) return state.image.isLocked ? 'Plan confirmed — on to Label or Look' : (state.scale.calibrated ? 'Confirm the plan when it sits right' : 'Set the scale: click two points of a length you know');
             if (!sk.strokes.length && !F.element) return 'Sketch first, then Clean up turns it into a neat plan';
-            if (!(F.element && F.fromSketch)) return 'Press Clean up to turn your sketch into a neat plan';
-            return 'Click a wall to set its length, thickness or curve — bigger changes in Sketch';
+            if (!(F.element && F.fromSketch)) return 'Press Clean up — your pen lines become a neat, measured plan';
+            return 'Clean plan ready — click a wall to change it, or go on to Label';
         }
         if (s === 'label') {
             if (!F.element) return 'Sketch and clean up first — then the items are labelled for you';
             if (!labelsAvailable()) return 'Labels: your plan is read for free — press Labels';
             return state.labelsUnseen ? 'Plan read — check the labels, add a picture for any item' : 'Check the labels; add a reference picture for any item';
         }
-        if (s === 'look') return (E('prompt-text').value || '').trim() ? 'Looks good — on to Render when you are ready' : 'Write the look you want — or Auto-fill';
+        if (s === 'look') return (E('prompt-text').value || '').trim() ? 'Look written — next: Render' : 'Write the look you want (or Auto-fill under More)';
         if (!F.element) return 'Sketch and clean up first, then place a camera';
         if (!state.camera.active) return 'Place a camera, then Generate';
         if (!fs.done.style) return 'Write the look in the prompt, then Generate';
@@ -8725,6 +8871,13 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             if (e.target.closest('#gb-hist')) gbDrawer();
         });
         E('gb-tools').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const t = E('gb-tools')._tools[+b.dataset.t]; if (t) t.run(); });
+        E('gb-next').addEventListener('click', () => { const N = E('gb-next')._next; if (!N) return; if (!N.ready()) { toast(N.why ? N.why() : N.t); return; } try { N.run(); } catch (e) { console.warn(e); } gbTray(true); });
+        // the start guide on an empty board: drawing starts straight through it; its buttons are the other ways in
+        E('gs-upload').addEventListener('click', () => gbUpload());
+        E('gs-proj').addEventListener('click', () => { gbClosePanels(true); projPanel(true); });
+        document.addEventListener('pointerdown', (e) => { if (e.target === canvas) { GB.startHit = Date.now(); E('gb-start').classList.add('hidden'); } }, true);
+        // Clean up remembers which sketch it cleaned, so the Sketch tray can say "Clean up again" only when needed
+        E('sk-clean').addEventListener('click', () => { GB.cleanFrom = { sig: gbSkSig(), vec: f0().sketchVec }; }, true);
         E('gb-more').addEventListener('click', (e) => { e.stopPropagation(); gbMenu(E('gb-menu').classList.contains('hidden')); });
         E('gb-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; const x = E('gb-menu')._items[+b.dataset.m]; gbMenu(false); if (x) x.run(); });
         document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#gb-menu, #gb-more')) gbMenu(false); }, true);
@@ -8771,6 +8924,9 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
             const up = gbUploaded();
             if (up && !hadUpload && GB.stage === 'sketch') { state.hideDock.plan = false; stageGo('clean'); state.hideDock.plan = false; }
             hadUpload = up;
+            if (GB.cleanFrom && !sk.busy && f0().sketchVec && f0().sketchVec !== GB.cleanFrom.vec) { GB.cleanSig = GB.cleanFrom.sig; GB.cleanFrom = null; }
+            else if (GB.cleanFrom && !sk.busy && Date.now() - (GB.cleanFrom.t || (GB.cleanFrom.t = Date.now())) > 120000) GB.cleanFrom = null;
+            gbStartGuide();
             if (GB.wantLabels && (Date.now() - GB.wantLabels > 30000 || GB.stage !== 'label')) GB.wantLabels = 0;
             if (GB.wantLabels && !state.labels && labelsAvailable()) { GB.wantLabels = 0; try { setMode('labels'); } catch (_) {} }
             gbTray(); gbHint();
@@ -8795,12 +8951,18 @@ body.gb.gb-touch .bg-takes{overflow-x:auto;scrollbar-width:none}
         if (c) { const q = worldToScreen(c.x, c.y); if (q.x < 120 || q.x > innerWidth - 120 || q.y < 100 || q.y > innerHeight - 220) { state.viewport.x += innerWidth / 2 - 160 - q.x; state.viewport.y += innerHeight / 2 - 60 - q.y; } }
         const el = document.querySelector(`#card-layer .bgrp[data-cam="${cid}"]`); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
     }
+    function gbStartGuide() {
+        const F = f0(), show = GB.stage === 'sketch' && !sk.strokes.length && !sk.assets.length && !(sk.texts || []).length && !F.element && !sk.cur && !sk.busy;
+        if (!show) E('gb-start').classList.add('hidden');
+        else if (Date.now() - (GB.startHit || 0) > 2500) E('gb-start').classList.remove('hidden');
+    }
     function gbAutoStage() {
         const F = f0();
         let s = 'sketch';
         try { const saved = localStorage.getItem('designpad_stage'); if (saved && GB_STAGES.includes(saved) && (F.element || sk.strokes.length)) s = saved; } catch (_) {}
         if (!F.element && !sk.strokes.length && !sk.assets.length) s = 'sketch';
         else if (s === 'sketch' && latestDone()) s = 'render';
+        if (F.sketchVec && F.fromSketch) GB.cleanSig = gbSkSig();
         stageGo(s, true);
     }
     gbAutoStage();
