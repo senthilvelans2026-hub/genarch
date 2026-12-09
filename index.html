@@ -1107,9 +1107,9 @@ body.gb #gb-tray{display:flex}
 #gb-menu .ck{width:14px;flex:none;color:var(--accent);font-weight:700}
 #gb-menu button.danger{color:var(--danger)}
 .gm-sep{height:1px;background:var(--line);margin:4px 6px}
-/* the prompt bar floats up in Look and Render only */
+/* v5.1: the prompt bar floats up in Render only (Camera is for the camera) */
 #gb-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;z-index:24;width:min(620px,calc(100vw - 32px));display:none;flex-direction:column;gap:6px;align-items:stretch}
-body.gb[data-stage="look"] #gb-prompt,body.gb[data-stage="render"] #gb-prompt,body.gb.lib-drag #gb-prompt{display:flex}
+body.gb[data-stage="render"] #gb-prompt,body.gb.lib-drag #gb-prompt{display:flex}
 #gb-prompt #composer{padding:0}
 #gb-prompt .cbox{box-shadow:var(--shadow)}
 #gb-prompt{pointer-events:none}
@@ -1356,6 +1356,20 @@ body.gb.gb-touch #v5-gap{bottom:172px}
 body.gb.dock-left .dock.on{left:16px!important;right:auto!important;top:104px!important;bottom:96px!important;transform:none!important;max-height:none!important;width:340px!important;overflow:auto}
 body.gb.dock-left #dock-lib.on{left:372px!important}
 body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:120px!important}
+
+/* v5.1: the stair row of the item bar, the tracing bar, the floor chooser, what a view sees */
+#v5-fbar.stair{flex-wrap:wrap;max-width:min(620px,calc(100vw - 16px))}
+#v5-fbar .v51-st{flex-basis:100%;display:flex;align-items:center;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:5px;margin-top:2px}
+#v5-fbar .v51-st.hidden{display:none}
+#v5-fbar .v51-st .lb{padding:0 2px 0 8px;color:var(--ink-soft)}
+#v5-fbar .v51-st b{min-width:34px;text-align:center;font-weight:600}
+#v5-fbar .v51-st select{height:28px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px;padding:0 4px;background:var(--card)}
+#v5-fbar .v51-st .sh{color:var(--ink-soft);font-size:11px;padding-left:6px}
+#v5-fbar input.fr{width:52px}
+#v51-trace input[type=range]{width:90px;padding:0;border:0}
+#v51-level{top:110px}
+#v51-level button.on{background:var(--accent,#FF5A1F);color:#fff}
+.bc-view{font-size:11px;color:var(--ink-soft);padding:4px 10px 0;line-height:1.35}
 </style>
 </head>
 <body>
@@ -1385,7 +1399,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     <button id="chat-fab" title="Chat & renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
     <button id="lib-fab" title="Library — every picture in this project. Drag them onto items, the prompt box or the grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="11.5" r="1.5"/><path d="M17 17l-4-4-7 7"/></svg><b id="lib-count"></b></button>
     <aside id="chat">
-        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v5.0</span></div><span class="sp"></span>
+        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v5.1</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button><button id="chat-fold" title="Fold the chat into an icon — more room for the grid">⟨</button></div>
         <div id="flow"><div class="flow-steps">
             <button data-step="sketch"><i>1</i>Sketch</button><button data-step="clean"><i>2</i>Clean up</button><button data-step="camera"><i>3</i>Camera</button><button data-step="style"><i>4</i>Style &amp; refs</button><button data-step="render"><i>5</i>Render</button></div>
@@ -1611,7 +1625,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
 </div></div>
 <div id="menu" class="hidden"></div><div id="toast"></div>
 <button id="run-pill" title="Show the newest picture on the board"><i></i><span id="run-text">Rendering</span><b id="run-time"></b></button>
-<div id="gb-strip"><div class="gb-stages"><button data-stage="sketch"><b class="n">1</b>Sketch</button><i></i><button data-stage="clean"><b class="n">2</b>Clean up</button><i></i><button data-stage="label"><b class="n">3</b>Label</button><i></i><button data-stage="look"><b class="n">4</b>Look</button><i></i><button data-stage="render"><b class="n">5</b>Render</button></div><span id="gb-hint"></span><button id="gb-hist" title="History: every render and message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button></div>
+<div id="gb-strip"><div class="gb-stages"><button data-stage="sketch"><b class="n">1</b>Sketch</button><i></i><button data-stage="clean"><b class="n">2</b>Clean up</button><i></i><button data-stage="label"><b class="n">3</b>Label</button><i></i><button data-stage="look"><b class="n">4</b>Camera</button><i></i><button data-stage="render"><b class="n">5</b>Render</button></div><span id="gb-hint"></span><button id="gb-hist" title="History: every render and message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button></div>
 <div id="gb-prompt"></div>
 <div id="gb-busy" class="hidden"><span class="spin"></span><b id="gb-busy-t">Cleaning up…</b><small id="gb-busy-s"></small></div>
 <button id="gb-chat" title="Chat: every render and message (closed by default)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Chat</span></button>
@@ -2733,7 +2747,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             try { if (window.__projBoot) window.__projBoot(); } catch (_) {}
         } catch (_) {}
     }
-    const PAGE_VERSION = '5.0';
+    const PAGE_VERSION = '5.1';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -3590,7 +3604,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         if (!state.camera.isLocked) return;
         let seen = false;
         try { seen = localStorage.getItem('genarch_prompt_guide_seen') === '1'; localStorage.setItem('genarch_prompt_guide_seen', '1'); } catch (_) { seen = true; }
-        if (!seen && !document.body.classList.contains('gb')) pgShowGuide(true);   // v4.8: no pop-ups by themselves -- Look › More › Prompt guide, or ?
+        if (!seen && !document.body.classList.contains('gb')) pgShowGuide(true);   // v4.8: no pop-ups by themselves -- Render › More › Prompt guide, or ?
     });
     E('prompt-text').addEventListener('input', pgRender);
     pgRender();
@@ -4130,6 +4144,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     async function startRender(opts) {
         const floors = state.floors.filter((f) => f.element);
         if (!state.floors[0].element) { toast('Sketch your room (or upload a plan) first'); return; }
+        if (!opts.buildOnly && v51TooBig(true)) return;                 // v5.1: plans up to 500 m2 per floor
         if (!opts.buildOnly && !String(opts.prompt || '').trim()) { toast('Write what you want in the prompt box first — or press Auto-fill to get a suggestion'); E('prompt-text').focus(); return; }
         const running = state.generations.filter((g) => g.pending).length;
         if (running >= MAX_RUNNING) { toast('Two renders are already running — start this one when one of them finishes'); return; }
@@ -4162,6 +4177,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             if (opts.harmonize) spec.harmonize = true;               // v4.3: Render all cameras
             if (state.camera.autoSig && state.camera.autoSig === camSig()) spec.camera_auto = true;
             spec.prompt_missing = pgMissing(spec.prompt);
+            spec.plan_level = state.project.level || 0;               // v5.1: which floor the plan is (0 = ground)
             if (state.project.asked) spec.answers = state.project.answers;   // quick questions are asked once per plan
             state.project.asked = true;
             state.project.lastPrompt = spec.prompt;
@@ -4424,7 +4440,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         w150: { label: '150', t: 0.15, kind: 'wall', tip: 'Wall 150 mm' },
         w230: { label: '230', t: 0.23, kind: 'wall', tip: 'Wall 230 mm (outside wall)' },
         custom: { label: '…', t: null, kind: 'wall', tip: 'Wall of your own thickness' },
-        zone: { label: 'Zone', t: 0.03, kind: 'zone', tip: 'Zone line: splits an open plan into rooms for the areas (not a wall)' } };
+        zone: { label: 'Zone', t: 0.03, kind: 'zone', tip: 'Zone line: splits an open plan into rooms for the areas (not a wall)' },
+        note: { label: 'Note', t: 0.02, kind: 'note', tip: 'Note pen (grey): arrows, circulation, notes — never read by Clean up' } };   // v5.1
     const skBrushT = () => (sk.brush === 'custom' ? sk.customT : SK_BRUSHES[sk.brush].t);
     const skBrushKind = () => SK_BRUSHES[sk.brush].kind;
     const skVec = () => { const f = state.floors[0]; return f && f.fromSketch && f.sketchVec ? f.sketchVec : null; };
@@ -4557,7 +4574,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const ae = a0 + Math.PI * 1.7 - 0.08; head(Math.cos(ae) * rr, Math.sin(ae) * rr, ae + Math.PI / 2);
             label('UP', -R * 0.78, -R * 0.82); label(N + 'R', R * 0.78, R * 0.86);
         } else if (key === 'stairs_u') {
-            const well = Math.max(2, 0.06 * u), fw = (W - well) / 2, land = Math.min(fw, D * 0.4), N1 = Math.ceil(N / 2), N2 = N - N1;
+            const well = Math.max(2, 0.06 * u), fw = (W - well) / 2, N1 = Math.ceil(N / 2), N2 = N - N1;
+            const land = o && o.landing > 0.05 ? Math.min(D * 0.6, o.landing * u) : Math.min(fw, D * 0.4);      // v5.1: the landing can be set
             const T1 = N1 - 1, T2 = N2 - 1, Lf = D - land, g = Lf / Math.max(T1, T2, 1), ye = y0 + Lf;
             L([[x0 + fw, y0], [x0 + fw, ye]]); L([[x0 + fw + well, y0], [x0 + fw + well, ye]]); L([[x0, ye], [x0 + fw, ye]]); L([[-x0 - fw, ye], [-x0, ye]]);
             for (let i = 1; i <= T1; i++) L([[x0, y0 + g * i], [x0 + fw, y0 + g * i]]);
@@ -4579,6 +4597,15 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             dot(cx, y0 + g1 * 0.5); head(-x0 - g2 * 0.5, cy, 0);
             brk(x0, xl, y0 + L1 * 0.6);
             label('UP', cx, y0 + Math.min(L1 * 0.25, g1 * 2.2)); label(N + 'R', xl + L2 * 0.5, cy - fw * 0.32);
+        } else if (o && o.mid > 0.05) {                     // v5.1: a straight stair with a landing half way up
+            const mid = Math.min(D * 0.5, o.mid * u), T = Math.max(2, N - 2), T1 = Math.ceil(T / 2), T2 = Math.max(1, T - T1), h = (D - mid) / 2;
+            const g1 = h / T1, g2 = h / T2, ya = y0 + h, yb = ya + mid;
+            for (let i = 1; i < T1; i++) L([[x0, y0 + g1 * i], [-x0, y0 + g1 * i]]);
+            L([[x0, ya], [-x0, ya]]); L([[x0, yb], [-x0, yb]]);
+            for (let i = 1; i < T2; i++) L([[x0, yb + g2 * i], [-x0, yb + g2 * i]]);
+            L([[0, y0 + g1 * 0.5], [0, -y0 - g2 * 0.6]]); dot(0, y0 + g1 * 0.5); head(0, -y0 - g2 * 0.6, Math.PI / 2);
+            brk(x0, -x0, y0 + h * 0.6);
+            label('UP', W * 0.22, y0 + Math.min(h * 0.35, g1 * 2.2)); label(N + 'R', W * 0.22, ya + mid / 2);
         } else {
             const T = N - 1, g = D / T;
             for (let i = 1; i < T; i++) L([[x0, y0 + g * i], [-x0, y0 + g * i]]);
@@ -4741,8 +4768,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             }
         });
         // v4.4: the pen goes on top of the items -- you can write and draw over a bed or a counter
-        sk.strokes.forEach((s) => { if (s.kind === 'pen') skDrawStroke(ctx, s, toS, z); });
-        if (sk.cur && sk.cur.kind === 'pen') skDrawStroke(ctx, sk.cur, toS, z);
+        sk.strokes.forEach((s) => { if (s.kind === 'pen' || s.kind === 'note') skDrawStroke(ctx, s, toS, z); });
+        if (sk.cur && (sk.cur.kind === 'pen' || sk.cur.kind === 'note')) skDrawStroke(ctx, sk.cur, toS, z);
         if (sk.on) [sk.sel, sk.hoverA].filter((a, i, arr) => a && arr.indexOf(a) === i && skBig(a)).forEach(skDrawGrip);
         // the clean plan's walls: lengths, and the selected one
         const F = sk.on ? skCleanFrame() : null;
@@ -5090,11 +5117,12 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         if (arrows[e.key] && (sk.sel || sk.tsel) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopImmediatePropagation(); skNudge(...arrows[e.key], e.shiftKey); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const k = e.key.toLowerCase();
-        if ('betp'.includes(k) && k.length === 1) { try { setPan(false); } catch (_) {} }
+        if ('betpn'.includes(k) && k.length === 1) { try { setPan(false); } catch (_) {} }
         if (k === 'b') { sk.tool = 'brush'; skSync(); }
         else if (k === 'e') { sk.tool = 'eraser'; skSync(); }
         else if (k === 't') { sk.tool = 'text'; skSync(); }
         else if (k === 'p') { sk.tool = 'brush'; sk.brush = 'pen'; skSync(); }
+        else if (k === 'n') { sk.tool = 'brush'; sk.brush = 'note'; skSync(); }          // v5.1: the grey note pen
         else if (k === 'g') { sk.snap = !sk.snap; skSync(); skStore(); toast(sk.snap ? 'Snap to grid on' : 'Snap to grid off'); }
         else if (k === 'w') { skWallsView(); }
         else if ((e.key === 'Delete' || e.key === 'Backspace') && sk.tsel) { e.preventDefault(); e.stopImmediatePropagation(); skPush(); sk.texts = sk.texts.filter((q) => q !== sk.tsel); sk.tsel = null; }
@@ -5140,6 +5168,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     function skAddAsset(key, wx, wy) {
         const t = SK_BY[key];
         if (!t) return;
+        if (v51CleanAdd(key, wx, wy)) return;                      // v5.1: in Clean up it goes straight onto the clean plan
         skPush();
         const a = { id: 'a' + (sk.seq++), key, x: wx, y: wy, w: t.w, d: t.d, rot: 0, flip: false };
         sk.assets.push(a);
@@ -5552,9 +5581,10 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         try {
             // v5.0: what lies inside a scribble / art zone is not read at all
             const ZS = skOutsideZones(), STR = ZS.strokes, TXT = ZS.texts, AST = ZS.assets;
-            if (!STR.length) { toast('Everything you drew is inside scribble zones — draw the room outside them'); return; }
+            if (!STR.length) { toast(sk.strokes.some((q) => q.kind === 'note') ? 'Only grey notes so far — draw the room with the Pen; Clean up never reads notes' : 'Everything you drew is inside scribble zones — draw the room outside them'); return; }
             // e) the handwriting (small strokes) is read with one reasoning call; the clean-up itself is charged here
             const all = STR.flatMap((s) => s.pts.map(skM)), bb = skBBox(all);
+            if (v51SketchTooBig(bb)) return;                     // v5.1: checked before anything is charged
             bb.x0 -= 0.5; bb.y0 -= 0.5; bb.x1 += 0.5; bb.y1 += 0.5;
             // pen strokes are notes; small strokes of any brush are handwriting; zone lines only split areas
             // v4.9: ANYTHING drawn is read -- pen lines too. Small strokes (under 0.6 m) are writing; the rest can be walls.
@@ -5575,8 +5605,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const texts = (rd.texts || []).map((t) => Object.assign({}, t, t.box ? { b: { x0: toW([t.box[0], t.box[1]]).x, y0: toW([t.box[0], t.box[1]]).y, x1: toW([t.box[2], t.box[3]]).x, y1: toW([t.box[2], t.box[3]]).y } } : {}));
             TXT.forEach((tx) => {                          // v4.3: typed text is read directly (no AI)
                 const k = skParseText(tx.text), bx = skTextBox(tx);
-                if (k.kind === 'note') return;
-                texts.push(Object.assign({ text: tx.text, typed: true, b: { x0: bx.x0 / SK_M, y0: bx.y0 / SK_M, x1: bx.x1 / SK_M, y1: bx.y1 / SK_M } }, k));
+                if (k.kind === 'note' && !SK_ITEM_WORDS.test(String(tx.text || '').toLowerCase())) return;   // v5.1: a typed item name is read
+                texts.push(Object.assign({ text: tx.text, typed: true, b: { x0: bx.x0 / SK_M, y0: bx.y0 / SK_M, x1: bx.x1 / SK_M, y1: bx.y1 / SK_M } }, k.kind === 'note' ? { kind: 'item' } : k));
             });
             texts.forEach((t) => {                             // v4.4: words the model left as notes may still mean something
                 if (t.kind === 'dimension' || t.kind === 'north') return;
@@ -5587,6 +5617,23 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const syms = (rd.symbols || []).filter((y) => y.box).map((y) => Object.assign({}, y, { b: boxW(y.box) }));
             const inBox = (s, B) => { const b = skBBox(s.pts.map(skM)); return b.x0 >= B.x0 - 0.15 && b.x1 <= B.x1 + 0.15 && b.y0 >= B.y0 - 0.15 && b.y1 <= B.y1 + 0.15; };
             const symBoxes = syms.filter((y) => y.kind !== 'railing' && y.kind !== 'arrow').map((y) => y.b);
+            // v5.1: a thing NAMED in writing -- "SOFA" in a drawn box, "TV" on a wall, "FRIDGE" in a corner -- is that item.
+            // The shape round the word sizes it (else the item's usual size) and its lines are never walls.
+            const wordItems = [], mid = (b) => ({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 });
+            texts.forEach((t) => {
+                if (!t.b || !t.text) return;
+                const txt = String(t.text).trim(), lo = txt.toLowerCase(); if (txt.length > 28) return;
+                if (t.kind !== 'item' && t.kind !== 'note' && !(t.kind === 'room' && /^(bed|double bed|single bed|cot)$/.test(lo))) return;
+                if (!SK_ITEM_WORDS.test(lo)) return;
+                const c = mid(t.b);
+                if (syms.some((y) => y.kind === 'item' && c.x > y.b.x0 - 0.3 && c.x < y.b.x1 + 0.3 && c.y > y.b.y0 - 0.3 && c.y < y.b.y1 + 0.3)) return;
+                const roomWord = ROOM_WORDS.test(lo);
+                const box = skEnclosure(c, STR, t.b, roomWord ? 4 : 6.5);
+                if (roomWord && !box) { if (t.kind === 'item') t.kind = 'room'; return; }   // "BED" alone names a bedroom; drawn round, a bed
+                wordItems.push({ text: txt, lo, c, box });
+                if (box) symBoxes.push(box);
+                t.kind = 'item';                                 // not a room name, not a note
+            });
             // v5.0: an arrow (circulation, a leader, a level mark) is never a wall: strokes that run along its path are set aside
             const arrowPaths = syms.filter((y) => y.kind === 'arrow' && y.path && y.path.length >= 2).map((y) => y.path.map(toW));
             const onArrow = (s) => arrowPaths.some((P) => s.pts.every((q) => { const m = skM(q); let d = Infinity; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((m.x - a.x) * dx + (m.y - a.y) * dy) / L2)); d = Math.min(d, Math.hypot(a.x + t * dx - m.x, a.y + t * dy - m.y)); } return d < 0.3; }));
@@ -5660,6 +5707,10 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             let nDrawn = 0, nGap = 0;
             symOpen.forEach((o) => { if (placeOpen(markNear(S(o), o.kind), S(o), o.w * k, 1.2 * Math.max(1, k))) nDrawn++; });
             (inferred || []).filter((g) => !g.passage).forEach((g) => { if (placeOpen(markNear(S(g), g.kind), S(g), g.w * k, 0.25)) nGap++; });
+            marks.forEach((m) => {                               // v5.1: "D", "W", "door", "window" written by a wall, nothing drawn there
+                if (vec.openings.some((o) => Math.hypot(o.x - m.x, o.y - m.y) < 1.2)) return;
+                if (placeOpen(m.open, m, m.open === 'door' ? 0.9 : m.open === 'window' ? 1.2 : 0.6, 0.9)) nDrawn++;
+            });
             const SK_CLS = [[/stair|step/, 'stairs'], [/column|pillar/, 'column'], [/bed/, 'bed'], [/sofa|couch|settee/, 'sofa'], [/chair|stool/, 'chair'], [/table|desk/, 'table'],
                 [/wardrobe|closet/, 'closet'], [/cabinet|tv|shelf|unit|cupboard|rack/, 'cabinet'], [/counter|kitchen|platform/, 'counter'], [/sink|basin/, 'sink'],
                 [/\bwc\b|toilet|commode/, 'toilet'], [/tub|bath/, 'bathtub'], [/shower/, 'shower'], [/fridge|refrigerator|washing|washer|oven|hob|stove|dishwasher|microwave|appliance/, 'appliance'], [/rug|carpet/, 'rug']];
@@ -5688,6 +5739,16 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                     vec.furniture.push({ key: A ? A.key : 'item', rule: A ? (A.rule || A.key) : lo.replace(/[^a-z0-9]+/g, '_'), name: nm.charAt(0).toUpperCase() + nm.slice(1), cls: A ? A.cls : clsOf(lo),
                         x: c0.x, y: c0.y, w: Math.max(0.25, bw), d: Math.max(0.25, bh), rot: 0, flip: false });
                 } else if (y.kind === 'floor') floorNotes.push({ text: y.name || 'patterned floor (as drawn)', p: c0 });
+            });
+            wordItems.forEach((wi) => {                        // v5.1: items named in writing
+                const A = SK_ASSETS.find((a) => !a.kind && (wi.lo === a.name.toLowerCase() || a.name.toLowerCase().includes(wi.lo) || wi.lo.includes(a.name.toLowerCase())))
+                    || SK_ASSETS.find((a) => !a.kind && clsOf(wi.lo) !== 'object' && a.cls === clsOf(wi.lo));
+                const c0 = S(wi.box ? ctr(wi.box) : wi.c);
+                if (vec.furniture.some((q) => Math.hypot(q.x - c0.x, q.y - c0.y) < 0.5)) return;
+                const bw = wi.box ? (wi.box.x1 - wi.box.x0) * k : (A ? A.w : 0.8), bh = wi.box ? (wi.box.y1 - wi.box.y0) * k : (A ? A.d : 0.6);
+                const nm = wi.text.length <= 3 ? wi.text.toUpperCase() : wi.text.charAt(0).toUpperCase() + wi.text.slice(1).toLowerCase();
+                vec.furniture.push({ key: A ? A.key : 'item', rule: A ? (A.rule || A.key) : wi.lo.replace(/[^a-z0-9]+/g, '_'), name: nm, cls: A ? A.cls : clsOf(wi.lo),
+                    x: c0.x, y: c0.y, w: Math.max(0.25, bw), d: Math.max(0.25, bh), rot: 0, flip: false, from: 'word' });
             });
             texts.forEach((t) => { if (!t.b) return; if (t.kind === 'floor') floorNotes.push({ text: t.text, p: S(ctr(t.b)) }); else if (t.floor) floorNotes.push({ text: t.floor, p: S(ctr(t.b)) }); });
             vec.rooms = texts.filter((t) => (t.kind === 'room' || t.kind === 'stairs') && t.b && t.text && !/^(up|dn|down)$/i.test(t.text.trim())).map((t) => ({ text: t.text, ...S(ctr(t.b)) }));
@@ -5724,9 +5785,18 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 });
                 floorNotes.forEach((fn) => { const r = roomOf(fn.p); vec.notes.push({ kind: 'floor', room: r ? r.name : '', text: fn.text, x: fn.p.x, y: fn.p.y }); });
             } else floorNotes.forEach((fn) => vec.notes.push({ kind: 'floor', room: '', text: fn.text, x: fn.p.x, y: fn.p.y }));
+            const prevV = f0.fromSketch && f0.sketchVec ? f0.sketchVec : null;   // v5.1: what you placed on the clean plan stays
+            if (prevV) {
+                (prevV.furniture || []).filter((q) => q.from === 'user').forEach((q) => { if (!vec.furniture.some((o) => Math.hypot(o.x - q.x, o.y - q.y) < 0.3)) vec.furniture.push(q); });
+                (prevV.openings || []).filter((q) => q.from === 'user').forEach((q) => {
+                    const wl = skOnWall(vec.walls, q, 0.6);
+                    if (wl && !vec.openings.some((o) => Math.hypot(o.x - wl.x, o.y - wl.y) < 0.4)) vec.openings.push(Object.assign({}, q, { x: wl.x, y: wl.y, ang: wl.ang, t: wl.t }));
+                });
+            }
             if (f0.fromSketch && f0.sketchVec) sk.hist.push(skSave());          // undo brings back the previous clean plan
             gbPhase('Drawing the clean plan…');
             await skBuildPlan(vec, true);
+            v51AreaWarn(vec);
             sk.flags = flags.map((p) => ({ x: p.x * SK_M, y: p.y * SK_M }));
             state.floors[0].cleanFlags = flags.map(S);
             const bits = [`${vec.walls.length} wall${vec.walls.length > 1 ? 's' : ''}`];
@@ -5842,7 +5912,9 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 }
                 return o;
             }),
-            furniture: vec.furniture.map((q) => ({ key: q.rule, name: q.name, cls: q.cls, c: toPx(q), w: +(q.w * P).toFixed(1), d: +(q.d * P).toFixed(1), rot: q.rot })),
+            furniture: vec.furniture.map((q) => Object.assign({ key: q.rule, name: q.name, cls: q.cls, c: toPx(q), w: +(q.w * P).toFixed(1), d: +(q.d * P).toFixed(1), rot: q.rot },
+                q.cls === 'stairs' && /^stairs/.test(q.key || '') ? { stair: { key: q.key, flip: !!q.flip, risers: q.risers || Math.max(12, Math.round(SK_FLOOR_H / 0.17)),
+                    landing_px: q.landing > 0.05 ? +(q.landing * P).toFixed(1) : null, mid_px: q.mid > 0.05 ? +(q.mid * P).toFixed(1) : null } } : {})),
             rooms: vec.rooms.map((rr) => ({ text: rr.text, c: toPx(rr) })), north_deg: vec.north,
             parapets: vec.parapets.map((w) => Object.assign({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) }, skCurved(w) ? { pts: skWallPts(w, 0.05).map(toPx) } : {})),
             notes: vec.notes.map((q) => ({ kind: q.kind, room: q.room, text: q.text, c: toPx(q) })) };
@@ -6112,7 +6184,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     // 115, the pen finest), pressure / speed shade it, zoom thickens it a little like a nib. The true wall
     // thickness is a view you switch on (Walls, W) -- nothing is recomputed, so it is instant and free.
     function skInkW(s, q, z) {
-        const t = s.t || 0.115, base = s.kind === 'pen' ? 1.15 : 1.05 + t * 7;
+        const t = s.t || 0.115, base = s.kind === 'pen' ? 1.15 : s.kind === 'note' ? 1.25 : 1.05 + t * 7;
         const m = q.w && t ? Math.max(0.75, Math.min(1.25, q.w / (t * SK_M))) : 1;
         return base * m * Math.max(0.75, Math.min(1.7, Math.sqrt(z)));
     }
@@ -6146,6 +6218,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             c.beginPath(); s.pts.forEach((q, i) => { const p = toS(q); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.stroke(); c.restore();
             return;
         }
+        if (s.kind === 'note') { drawInk(c, s, toS, z, '#9AA1AD'); return; }            // v5.1: the grey note pen
         if (s.kind === 'wall' && s.t && !sk.showWalls) { drawInk(c, s, toS, z); return; }
         if (s.kind === 'pen') { if (sk.showWalls && skPenLong(s)) { skDrawStroke(c, Object.assign({}, s, { kind: 'wall', t: 0.115 }), toS, z); return; } drawInk(c, s, toS, z, '#232a3d'); return; }
         if (s.kind === 'wall' && s.t) {
@@ -6359,6 +6432,39 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     // typed text: a dimension ("4.2 m", "4200", "12'6\"") overrides the grid scale; a room word names a room
     const ROOM_WORDS = /\b(bed|bedroom|master|guest|kids?|living|lounge|hall|family|kitchen|pantry|dining|toilet|bath|bathroom|wc|washroom|powder|study|office|work|library|utility|laundry|store|storage|balcony|deck|terrace|foyer|entry|lobby|puja|pooja|prayer|dressing|closet|garage|porch|sit[- ]?out|verandah?|gym|media|play|nursery)\b/i;
     const FLOOR_WORDS = /\b(wood(en)?|oak|teak|walnut|laminate|parquet|planks?|marble|granite|tiles?|tiled|vitrified|ceramic|porcelain|carpet(ed)?|stone|slate|concrete|terrazzo|kota|athangudi|epoxy|mosaic|decking|vinyl|cement|ipt|floor(ing)?)\b/i;
+    // v5.1: words that name a thing (not a room) -- "SOFA", "TV unit", "fridge", "dining table"
+    const SK_ITEM_WORDS = /\b(sofa|couch|settee|divan|bed|cot|crib|table|desk|chair|stool|bench|ottoman|wardrobe|almirah|cabinet|cupboard|tv|television|shelf|shelves|bookcase|bookshelf|rack|sideboard|console|dresser|counter|island|sink|basin|fridge|refrigerator|washing machine|washer|dryer|oven|hob|stove|dishwasher|microwave|piano|plant|planter|rug|carpet|bathtub|shower|commode|recliner|armchair|swing|jhula)\b/;
+    // v5.1: the smallest closed drawn shape round point c (metres) -- the lines of a sofa drawn round "SOFA".
+    // The writing itself (strokes inside the word's box) and long lines (walls) are left out. Area <= maxA m2.
+    function skEnclosure(c, strokes, wordBox, maxA) {
+        const R = 0.05, H = 2.6, N = Math.round(2 * H / R), wb = wordBox;
+        const loc = strokes.filter((s) => {
+            if (s.kind === 'zone' || s.kind === 'note' || s.pts.length < 2) return false;
+            const b = skBBox(s.pts.map(skM));
+            if (wb && b.x0 >= wb.x0 - 0.08 && b.x1 <= wb.x1 + 0.08 && b.y0 >= wb.y0 - 0.08 && b.y1 <= wb.y1 + 0.08) return false;
+            return Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < 4.5 && b.x1 > c.x - H && b.x0 < c.x + H && b.y1 > c.y - H && b.y0 < c.y + H;
+        });
+        if (!loc.length) return null;
+        const cv = document.createElement('canvas'); cv.width = cv.height = N;
+        const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);
+        g.strokeStyle = '#000'; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+        loc.forEach((s) => { g.beginPath(); s.pts.forEach((q, i) => { const m = skM(q), x = (m.x - c.x + H) / R, y = (m.y - c.y + H) / R; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
+        const d = g.getImageData(0, 0, N, N).data, seen = new Uint8Array(N * N), white = (i) => d[i * 4] > 128;
+        let st = -1; const h = N >> 1;
+        for (let r = 0; r < 6 && st < 0; r++) for (let dy = -r; dy <= r && st < 0; dy++) for (let dx = -r; dx <= r; dx++) { const i = (h + dy) * N + h + dx; if (white(i)) { st = i; break; } }
+        if (st < 0) return null;
+        const q = [st]; seen[st] = 1; let n = 0, x0 = N, y0 = N, x1 = 0, y1 = 0;
+        while (q.length) {
+            const i = q.pop(), x = i % N, y = (i / N) | 0; n++;
+            if (x === 0 || y === 0 || x === N - 1 || y === N - 1) return null;          // open: not a shape round the word
+            if (n * R * R > maxA) return null;
+            if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+            for (const j of [i - 1, i + 1, i - N, i + N]) if (!seen[j] && white(j)) { seen[j] = 1; q.push(j); }
+        }
+        if (n * R * R < 0.06) return null;
+        const pad = 0.05;
+        return { x0: c.x - H + x0 * R - pad, y0: c.y - H + y0 * R - pad, x1: c.x - H + (x1 + 1) * R + pad, y1: c.y - H + (y1 + 1) * R + pad };
+    }
     function skParseText(s) {
         const t = String(s || '').trim().toLowerCase();
         let m = t.match(/^(\d+(?:\.\d+)?)\s*'\s*(\d+(?:\.\d+)?)?\s*(?:"|'')?$/);
@@ -6811,6 +6917,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         state.cams = state.cams.filter((c) => c.id !== id);
         if (state.camId === id) camUse(state.cams[0].id); else camList();
         projDirty();
+        try { delete GB.off[id]; GB.boardSig = ''; gbBoardSync(); } catch (_) {}         // v5.1: its cards leave the board
+        if (state.generations.some((g) => g.camId === id && g.finalUrl)) toast('Camera removed — its renders stay in History');
     }
     // the list in the Camera panel: name, how many renders, the last pictures (click one to see it in the chat)
     function camList() {
@@ -7255,7 +7363,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         const f = await libFile(id); if (!f) return;
         addRef(f, true);
         const B = document.body;
-        if (B.classList.contains('gb')) { if (state.gb && state.gb.stage !== 'look' && state.gb.stage !== 'render') state.stageGo('look', true, true); }   // v4.8: the prompt bar, not the chat
+        if (B.classList.contains('gb')) { if (state.gb && state.gb.stage !== 'render') state.stageGo('render', true, true); }   // v4.8: the prompt bar, not the chat
         else if (B.classList.contains('chat-min') && !B.classList.contains('chat-open')) E('chat-fab').click();
         toast('In the prompt box — a look reference for your next render');
     }
@@ -7516,7 +7624,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     const PROJ_FLOOR_KEYS = ['x', 'y', 'scale', 'rotation', 'opacity', 'isLocked', 'fromSketch', 'sketchVec', 'cleanPB', 'sketchData', 'sketchRooms', 'sketchNorth',
         'cleanAreas', 'cleanFlags', 'traceId', 'traceSig', 'labelItems', 'labelModel', 'labelsSeen', 'importId', 'importCrop', 'importSub', 'width', 'height'];
     const GEN_KEYS = ['prompt', 'resolution', 'payloadId', 'finalUrl', 'variants', 'variant', 'label', 'time', 'camId', 'camName', 'cost', 'likes', 'liked',
-        'glbUrl', 'zipUrl', 'glbK', 'labelsUsed', 'collections', 'run', 'compile', 'harmonized', 'gbSig'];
+        'glbUrl', 'zipUrl', 'glbK', 'labelsUsed', 'collections', 'run', 'compile', 'harmonized', 'gbSig', 'view'];   // v5.1: view = what the camera sees
     const projRel = (u) => (typeof u === 'string' && u.startsWith(BASE()) ? u.slice(BASE().length) : u);
     const projAbs = (u) => (typeof u === 'string' && u.startsWith('/') ? BASE() + u : u);
     function projDirty() {
@@ -7586,7 +7694,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                     areas: sk.areas.map((q) => Object.assign({}, q, { pending: false }, q.art ? { art: Object.assign({}, q.art, { url: projRel(q.art.url) }) } : {})) },
                 floors, camera: Object.assign({}, state.camera, { selected: false }), cams: state.cams, camId: state.camId,
                 prompt: E('prompt-text').value || '', resolution: state.resolution, refs, styleAnchor: state.styleAnchor ? { url: projRel(state.styleAnchor.url), name: state.styleAnchor.name, prompt: state.styleAnchor.prompt || '' } : null,
-                generations: gens, answers: state.project.answers, library, pins };
+                generations: gens, answers: state.project.answers, library, pins, level: state.project.level || 0, stack: !!GB.stack };
             const thumb = (gens[0] && gens[0].finalUrl) || null;
             const r = await fetch(`${BASE()}/projects/${state.projectId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name: state.projectName, thumb, views: gens.length, state: st }) });
@@ -7652,6 +7760,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 if (st.prompt) { const pt = E('prompt-text'); pt.value = st.prompt; pt.dispatchEvent(new Event('input')); }
                 state.resolution = st.resolution || state.resolution;
                 state.project.answers = st.answers || {};
+                state.project.level = +st.level || 0; GB.stack = !!st.stack;            // v5.1: the plan's floor; Tidy's stacked cards
                 for (const rf of st.refs || []) {
                     try { const b = await (await fetch(BASE() + rf.url)).blob(); state.itemRefs[rf.key] = { key: rf.key, name: rf.name, inst: rf.inst, blob: b, url: URL.createObjectURL(b), _url: rf.url }; } catch (_) {}
                 }
@@ -8028,6 +8137,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             variant: 0,
             jury: st.jury || [],
             cost: st.cost || null,
+            view: st.view || null,                                    // v5.1: floor, room, what each opening looks to
         });
         if (st.build_only) {
             gen.buildOnly = true;
@@ -8538,16 +8648,17 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     });
 
     // ======================= v4.8 GRID BOOK LAYOUT (layout only: every v4.7 feature, reached differently) =======================
-    // The grid is the screen. One stage strip (Sketch · Clean up · Label · Look · Render) -- not a wizard, any stage at any time.
+    // The grid is the screen. One stage strip (Sketch · Clean up · Label · Camera · Render) -- not a wizard, any stage at any time.
     // Each stage shows a small tool tray at the bottom (3-5 tools + More ⋯). The chat is a drawer, closed by default; renders sit
     // on the board next to the camera that made them. Panels open only when called (PR1 / PR2 still hold).
     const GB = { stage: null, skv: null, wallBrush: 'w115', statusUntil: 0, status: '', idx: {}, min: {}, off: {}, sigs: {}, boardSig: '', planSig: '', planSigT: 0, seenDone: 0 };
     state.gb = GB;
     const GB_STAGES = ['sketch', 'clean', 'label', 'look', 'render'];
-    const GB_NAME = { sketch: 'Sketch', clean: 'Clean up', label: 'Label', look: 'Look', render: 'Render' };
+    const GB_NAME = { sketch: 'Sketch', clean: 'Clean up', label: 'Label', look: 'Camera', render: 'Render' };   // v5.1: stage 4 is the camera
     const GBI = {
         pen: '<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z"/><path d="M13.8 7l3.2 3.2"/>',
         wall: '<path d="M3 15.5L15.5 3M8.5 21L21 8.5"/><path d="M3 15.5l5.5 5.5M15.5 3L21 8.5"/>',
+        note: '<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z" stroke-dasharray="2.6 2.2"/><path d="M14 20h6"/>',
         eraser: '<path d="M8 20h12"/><path d="M4.6 15.4l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7.2z"/>',
         text: '<path d="M5 6.5V4h14v2.5M12 4v16M9 20h6"/>',
         furn: '<path d="M5.5 11V8.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11"/><path d="M3.5 12.5a1.8 1.8 0 0 1 3.6 0V15h9.8v-2.5a1.8 1.8 0 0 1 3.6 0V18h-17z"/><path d="M5.5 18v2M18.5 18v2"/>',
@@ -8587,10 +8698,10 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         if (!sk.on) skOpen(true);
         try { setPan(false); } catch (_) {}
         sk.tool = tool; if (brush) sk.brush = brush;
-        if (tool === 'brush' && brush && brush !== 'pen' && brush !== 'zone') GB.wallBrush = brush;
+        if (tool === 'brush' && brush && brush !== 'pen' && brush !== 'zone' && brush !== 'note') GB.wallBrush = brush;
         skSync(); skStore(); gbTray();
     }
-    const isWall = () => sk.tool === 'brush' && sk.brush !== 'pen' && sk.brush !== 'zone' && !panState.on;
+    const isWall = () => sk.tool === 'brush' && sk.brush !== 'pen' && sk.brush !== 'zone' && sk.brush !== 'note' && !panState.on;
 
     // ---------------- panels: put away whatever is open (one panel at a time, PR1) ----------------
     // The Library is not one of them (MD1): it stays open beside the others until its ✕ or its button.
@@ -8624,14 +8735,14 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         } else {
             if (sk.on) skOpen(false);
             try { setPan(false); } catch (_) {}
-            if (s === 'render' && f0().element) { try { setMode('cam'); } catch (_) {} state.hideDock.cam = true; }
+            if ((s === 'render' || s === 'look') && f0().element) { try { setMode('cam'); } catch (_) {} state.hideDock.cam = true; }
         }
         document.body.dataset.stage = s;
         GB.statusUntil = 0;                                   // the new stage's own hint, not the last stage's message
         document.querySelectorAll('#gb-strip [data-stage]').forEach((b) => b.classList.toggle('on', b.dataset.stage === s));
         gbTray(); gbHint(true); gbStartGuide();
         try { updateDock(); } catch (_) {}
-        if (prev !== s && !quiet && (s === 'look' || s === 'render')) setTimeout(() => { const pt = E('prompt-text'); if (s === 'look' && pt && !gbTouch()) pt.focus(); }, 60);
+        if (prev !== s && !quiet && s === 'render') setTimeout(() => { const pt = E('prompt-text'); if (pt && !gbTouch() && !(pt.value || '').trim()) pt.focus(); }, 60);
     }
     state.stageGo = stageGo;
 
@@ -8642,6 +8753,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         if (s === 'sketch') return {
             tools: [
                 { k: 'pen', n: 'Pen', t: 'Pen (P): draw anything — walls, doors, furniture, room names, sizes. Clean up reads it all', on: () => sk.on && sk.tool === 'brush' && sk.brush === 'pen' && !panState.on, run: run(() => gbSk('brush', 'pen')) },
+                { k: 'note', n: 'Note pen', t: 'Note pen (N): grey lines for arrows, circulation and notes — Clean up never reads them', on: () => sk.on && sk.tool === 'brush' && sk.brush === 'note' && !panState.on, run: run(() => gbSk('brush', 'note')) },
                 { k: 'eraser', n: 'Eraser', t: 'Eraser (E) · size under More', on: () => sk.on && sk.tool === 'eraser' && !panState.on, run: run(() => gbSk('eraser')) },
                 { k: 'text', n: 'Text', t: 'Text (T): type a room name or a size — read for free', on: () => sk.on && sk.tool === 'text' && !panState.on, run: run(() => gbSk('text')) },
                 { k: 'furn', n: 'Furniture', t: 'Furniture, doors, windows, stairs — drag one onto the grid', on: () => GB.skv === 'furn', run: run(() => gbSkView(GB.skv === 'furn' ? null : 'furn')) },
@@ -8709,37 +8821,42 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 { k: 'labels', n: 'Labels', t: 'The names read from your plan: rename, remove, add, turn', on: () => !!state.labels, run: run(gbLabels) },
                 { k: 'refs', n: 'Reference pictures', t: 'A picture per item (each door can have its own)', on: () => E('dock-refs').classList.contains('on'), run: run(() => { const on = E('dock-refs').classList.contains('on'); gbClosePanels(); refsOpen(!on); }) },
             ],
-            next: { n: 'Next: Look', t: 'Describe the look you want', ready: () => !!F.element, why: () => 'Sketch and clean up first', run: () => stageGo('look') },
+            next: { n: 'Next: Camera', t: 'Place a camera — where you stand and what you look at', ready: () => !!F.element, why: () => 'Sketch and clean up first', run: () => stageGo('look') },
             more: [
                 { n: 'Library (every picture in this project)…', on: () => E('dock-lib').classList.contains('on'), run: run(() => libOpen(!E('dock-lib').classList.contains('on'))) },
             ],
         };
-        if (s === 'look') return {
+        if (s === 'look') return {                          // v5.1: stage 4 is the CAMERA -- nothing is rendered here
             tools: [
-                { k: 'go', n: 'Prompt', t: 'Write the look you want', run: run(() => E('prompt-text').focus()) },
-                { k: 'pin', n: 'Board pictures', t: 'Pin pictures on the board — they go with every render (open the Library, drag a picture onto empty grid)', on: () => E('dock-lib').classList.contains('on'), run: run(() => { const on = E('dock-lib').classList.contains('on'); libOpen(!on); if (!on) toast('Drag a picture onto empty grid to pin it to the board'); }) },
-                { k: 'style', n: 'Project style', t: 'Lock one picture as the look of every camera', on: () => E('dock-style').classList.contains('on'), run: run(gbStylePanel) },
+                { k: 'cam', n: 'Cameras', t: 'Pick, rename, move, lens, height — and Confirm camera', on: () => E('dock-cam').classList.contains('on'), run: run(gbCamPanel) },
+                { k: 'camadd', n: '+ Camera', t: 'A new camera in a room no camera stands in yet', dis: () => !F.element, run: run(() => { if (!F.element) { toast('Sketch and clean up first'); return; } camAdd(); }) },
+                { k: 'scale', n: 'Suggest views', t: 'Good camera spots for this plan (free)', dis: () => !F.element, run: run(() => { gbCamPanel(); E('cam-suggest').click(); }) },
             ],
-            next: { n: 'Next: Render', t: 'Place a camera and Generate', ready: () => !!(E('prompt-text').value || '').trim(), why: () => 'Write the look first — or Auto-fill (More)', run: () => stageGo('render') },
+            next: { n: 'Next: Render', t: 'Write the look and Generate', ready: () => !!(F.element && state.camera.active), why: () => (F.element ? 'Place a camera first — + Camera' : 'Sketch and clean up first'), run: () => stageGo('render') },
+            more: [
+                { n: 'Frame an item…', run: run(() => { gbCamPanel(); const s2 = E('cam-frame'); s2.focus(); try { s2.showPicker && s2.showPicker(); } catch (_) {} }) },
+                { n: 'This plan\'s floor (ground or upper)…', run: run(() => v51Level()) },
+                { n: 'Hand: move around the grid (H)', on: () => !!panState.on, run: run(() => setPan()) },
+            ],
+        };
+        // render -- v5.1: the look (prompt, board pictures, project style) and Generate live here, and only here
+        const L = latestDone();
+        return {
+            tools: [
+                { k: 'go', n: 'Prompt', t: 'Write the look you want — it goes with this camera\'s render', run: run(() => E('prompt-text').focus()) },
+                { k: 'pin', n: 'Board pictures', t: 'Pin pictures on the board — they go with every render (open the Library, drag a picture onto empty grid)', on: () => E('dock-lib').classList.contains('on'), run: run(() => { const on = E('dock-lib').classList.contains('on'); libOpen(!on); if (!on) toast('Drag a picture from the Library onto empty grid to pin it'); }) },
+                { k: 'style', n: 'Project style', t: 'Lock one picture as the look of every camera', on: () => E('dock-style').classList.contains('on'), run: run(gbStylePanel) },
+                { k: 'cam', n: 'Cameras', t: 'Which camera renders — pick, rename, move, lens, height', on: () => E('dock-cam').classList.contains('on'), run: run(gbCamPanel) },
+            ],
+            next: { n: 'Generate', ic: 'gen', t: E('btn-generate').title || 'Generate', ready: () => !E('btn-generate').disabled, why: () => gbHintText(), run: () => E('btn-generate').click() },
             more: [
                 { n: 'Quick questions (?) about your plan', run: run(gbQuestions) },
                 { n: 'Prompt guide', run: run(() => { try { pgShowGuide(true); } catch (_) { const b = E('pg-help'); if (b) b.click(); } }) },
                 { n: 'Attach a look picture (paper-clip)…', run: run(() => E('ref-loader').click()) },
                 { n: 'Auto-fill the gaps and a prompt', run: run(() => E('btn-auto').click()) },
-            ],
-        };
-        // render
-        const L = latestDone();
-        return {
-            tools: [
-                { k: 'cam', n: 'Cameras', t: 'Pick, rename, move, lens, height — and Confirm camera', on: () => E('dock-cam').classList.contains('on'), run: run(gbCamPanel) },
-                { k: 'camadd', n: '+ Camera', t: 'A new camera next to this one', run: run(() => camAdd()) },
-            ],
-            next: { n: 'Generate', ic: 'gen', t: E('btn-generate').title || 'Generate', ready: () => !E('btn-generate').disabled, why: () => gbHintText(), run: () => E('btn-generate').click() },
-            more: [
+                { sep: 1 },
+                { n: '+ Camera', run: run(() => { stageGo('look'); camAdd(); }) },
                 { n: 'Render all cameras in the project style', run: run(() => { gbCamPanel(); E('cam-compile').click(); }) },
-                { n: 'Suggest views (free)', run: run(() => { gbCamPanel(); E('cam-suggest').click(); }) },
-                { n: 'Frame an item…', run: run(() => { gbCamPanel(); const s2 = E('cam-frame'); s2.focus(); try { s2.showPicker && s2.showPicker(); } catch (_) {} }) },
                 { n: 'Get textures of the newest picture', hide: () => !L, run: run(() => { if (L) texStart(L); }) },
                 { n: '3D model of the newest picture', hide: () => !L, run: run(() => { if (L) { L.glbK = L.variant || 0; checkBefore3D(L); } }) },
                 { n: 'Your projects…', run: run(() => projPanel(true)) },
@@ -8749,15 +8866,15 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     }
     // ---------------- v4.9: a sense of direction -- what is done, what comes next ----------------
     function gbSkSig() {
-        let n = 0, f = 0; sk.strokes.forEach((q) => { n += q.pts.length; if (q.pts[0]) f += q.pts[0].x * 3 + q.pts[0].y; });
-        return gbHash(sk.strokes.length + ':' + n + ':' + Math.round(f) + ':' + sk.assets.map((a) => [a.key, Math.round(a.x), Math.round(a.y), a.rot, a.w].join()).join('|') + ':' + sk.texts.map((t) => t.text + Math.round(t.x) + ',' + Math.round(t.y)).join('|'));
+        let n = 0, f = 0; const SS = sk.strokes.filter((q) => q.kind !== 'note'); SS.forEach((q) => { n += q.pts.length; if (q.pts[0]) f += q.pts[0].x * 3 + q.pts[0].y; });
+        return gbHash(SS.length + ':' + n + ':' + Math.round(f) + ':' + sk.assets.map((a) => [a.key, Math.round(a.x), Math.round(a.y), a.rot, a.w].join()).join('|') + ':' + sk.texts.map((t) => t.text + Math.round(t.x) + ',' + Math.round(t.y)).join('|'));
     }
     function gbDone(st) {
         const F = f0();
         if (st === 'sketch') return !!(sk.strokes.length || sk.assets.length || gbUploaded());
         if (st === 'clean') return !!(F.element && (F.fromSketch ? F.sketchVec : state.image.isLocked));
         if (st === 'label') return !!(F.labelItems || GB.labelSeen || latestDone());
-        if (st === 'look') return !!((E('prompt-text').value || '').trim() || latestDone());
+        if (st === 'look') return !!(F.element && (state.camera.active || latestDone()));          // v5.1: a camera is placed
         return !!latestDone();
     }
     function gbNextStage() { return GB_STAGES.find((q) => !gbDone(q)) || null; }
@@ -8767,7 +8884,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const st = b.dataset.stage, done = gbDone(st), cur = st === GB.stage;
             b.classList.toggle('on', cur); b.classList.toggle('done', done); b.classList.toggle('next', !cur && st === nx);
             const n = b.querySelector('.n'), want = done ? '✓' : String(i + 1); if (n && n.textContent !== want) n.textContent = want;
-            b.title = (done ? 'Done — ' : st === nx ? 'Next — ' : '') + { sketch: 'draw your room with the pen', clean: 'turn the sketch into a neat plan', label: 'check the names on the plan', look: 'describe the look', render: 'place a camera and render' }[st] + ' (any stage, any time)';
+            b.title = (done ? 'Done — ' : st === nx ? 'Next — ' : '') + { sketch: 'draw your room with the pen', clean: 'turn the sketch into a neat plan', label: 'check the names on the plan', look: 'place a camera — where you stand and look', render: 'write the look and render' }[st] + ' (any stage, any time)';
         });
     }
     function gbPlanPanel() { gbClosePanels(); if (sk.on) skOpen(false); if (state.image.isLocked) setMode('plan'); state.hideDock.plan = false; try { updateDock(); } catch (_) {} }
@@ -8810,7 +8927,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     let gbTraySig = '';
     function gbTray(force) {
         const s = GB.stage; if (!s) return;
-        if (sk.brush && sk.brush !== 'pen' && sk.brush !== 'zone') GB.wallBrush = sk.brush;
+        if (sk.brush && sk.brush !== 'pen' && sk.brush !== 'zone' && sk.brush !== 'note') GB.wallBrush = sk.brush;
         const T = gbTools(s), el = E('gb-tools');
         const N = T.next, ready = N ? !!N.ready() : false;
         const sig = s + '|' + T.tools.map((t) => t.n + (t.on && t.on() ? '*' : '') + (t.dis && t.dis() ? '-' : '')).join(',') + '|' + (gbUploaded() ? 'u' : 's') + '|' + (N ? N.n + ready : '') + (sk.busy ? 'B' : '');
@@ -8850,7 +8967,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             return 'Looks like a room — press Clean up when you are ready';
         }
         if (s === 'clean') {
-            if (gbUploaded()) return state.image.isLocked ? 'Plan confirmed — on to Label or Look' : (state.scale.calibrated ? 'Confirm the plan when it sits right' : 'Set the scale: click two points of a length you know');
+            if (gbUploaded()) return state.image.isLocked ? 'Plan confirmed — on to Label or Camera' : (state.scale.calibrated ? 'Confirm the plan when it sits right' : 'Set the scale: click two points of a length you know');
             if (!sk.strokes.length && !F.element) return 'Sketch first, then Clean up turns it into a neat plan';
             if (!(F.element && F.fromSketch)) return 'Press Clean up — your pen lines become a neat, measured plan';
             return 'Clean plan ready — click a wall to change it, or go on to Label';
@@ -8860,9 +8977,9 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             if (!labelsAvailable()) return 'Labels: your plan is read for free — press Labels';
             return state.labelsUnseen ? 'Plan read — check the labels, add a picture for any item' : 'Check the labels; add a reference picture for any item';
         }
-        if (s === 'look') return (E('prompt-text').value || '').trim() ? 'Look written — next: Render' : 'Write the look you want (or Auto-fill under More)';
+        if (s === 'look') return !F.element ? 'Sketch and clean up first, then place a camera' : !state.camera.active ? 'Place a camera: + Camera, then drag it to where you stand' : 'Camera placed — drag it, turn it, or add another; next: Render';
         if (!F.element) return 'Sketch and clean up first, then place a camera';
-        if (!state.camera.active) return 'Place a camera, then Generate';
+        if (!state.camera.active) return 'Place a camera first — step 4, Camera';
         if (!fs.done.style) return 'Write the look in the prompt, then Generate';
         return 'Generate — the pictures appear next to their camera';
     }
@@ -8942,7 +9059,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         const h = `<div class="bcard" data-i="${i}" data-k="${k == null ? '' : k}">
             <div class="bc-img" style="aspect-ratio:${aspect(g.resolution)}"><img src="${escapeHtml(url)}" data-full="${escapeHtml(url)}" alt="">${old ? '<span class="bc-old" title="The plan, labels, look or this camera changed since this render — Generate to update it (nothing renders by itself)">Out of date</span>' : ''}${total > 1 ? `<span class="bc-take">Take ${kk + 1}</span>` : ''}${g.harmonized ? '<span class="bc-take bc-st">project style</span>' : ''}</div>
             <div class="bc-row"><button class="icon-btn ${g.liked ? 'on' : ''}" data-act="like" title="Like">${g.liked ? ICONS.likeOn : ICONS.like}</button><button class="icon-btn" data-act="download" title="Download">${ICONS.download}</button><button class="icon-btn" data-act="coll" title="Add to collection">${ICONS.collection}</button><button class="icon-btn" data-act="stylall" title="Use this look for every camera — locks the project style, then renders all cameras">${ICONS.palette}</button><span class="sp"></span><span class="mt">${g.took ? fmtTime(g.took) : ''}</span><button class="icon-btn" data-act="menu" title="More: edit with this image, labels, reuse the prompt…">${ICONS.dots}</button></div>
-            ${actsHtml(g, k)}${glb}${texRowHtml(g, k)}</div>`;
+            ${v51ViewHtml(g)}${actsHtml(g, k)}${glb}${texRowHtml(g, k)}</div>`;
         g.finalUrl = keepU; g.variant = keepV; g.liked = keepL;
         return h;
     }
@@ -8952,6 +9069,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         const groups = [];
         const cids = [...new Set(state.generations.filter((g) => g.kind !== 'note' && g.kind !== 'labels' && (g.pending || g.error || g.finalUrl)).map((g) => g.camId || '_'))];
         cids.forEach((cid) => {
+            if (cid !== '_' && (state.cams || []).length && !state.cams.some((c) => c.id === cid)) return;   // v5.1: a removed camera's cards go
             const gens = gbCamGens(cid === '_' ? null : cid); if (!gens.length) return;
             let n = GB.idx[cid] || 0; if (n >= gens.length) n = 0; GB.idx[cid] = n;
             groups.push({ cid, gens, n, g: gens[n] });
@@ -8979,7 +9097,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     function gbBoardPlace() {
         const layer = E('card-layer'); if (!layer) return;
         const v = state.viewport, F = f0();
-        const sig = `${GB.stage}|${E('gb-prompt').offsetHeight}|${v.x.toFixed(1)}|${v.y.toFixed(1)}|${v.zoom.toFixed(4)}|${state.camera.x}|${state.camera.y}|${state.camId}|${innerWidth}|${innerHeight}|${JSON.stringify(GB.off)}|${GB.boardSig.length}|${F.x}|${F.y}`;
+        const sig = `${GB.stack ? 'S' : ''}|${GB.stage}|${E('gb-prompt').offsetHeight}|${v.x.toFixed(1)}|${v.y.toFixed(1)}|${v.zoom.toFixed(4)}|${state.camera.x}|${state.camera.y}|${state.camId}|${innerWidth}|${innerHeight}|${JSON.stringify(GB.off)}|${GB.boardSig.length}|${F.x}|${F.y}`;
         if (sig === GB.boardPos) return;
         GB.boardPos = sig;
         // v4.9.1: the plan's rectangle on screen -- cards go beside it, so cameras and walls stay reachable
@@ -8991,10 +9109,15 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         }).sort((A, B) => (A.q ? A.q.y : 0) - (B.q ? B.q.y : 0));
         const bars = [];
         ['gb-tray', 'gb-prompt', 'gb-strip', 'gb-hint'].forEach((id) => { const r = E(id) && E(id).getBoundingClientRect(); if (r && r.height) bars.push(r); });
-        const top = gbTouch() ? 64 : 104, used = { r: top, l: top };
+        const top = gbTouch() ? 64 : 104, used = { r: top, l: top, s: top };
+        if (GB.stack) {                                       // v5.1 Tidy: one neat column on the left, in camera order
+            const ord = (cid) => { const k = (state.cams || []).findIndex((c) => c.id === cid); return k < 0 ? 999 : k; };
+            els.sort((A, B) => ord(A.cid) - ord(B.cid));
+        }
         els.forEach((G) => {
             let x, y, side = 'r';
-            if (R && G.q) {
+            if (GB.stack) { x = gbTouch() ? 8 : 16; y = used.s; side = 's'; }
+            else if (R && G.q) {
                 if (R.r + 28 + G.w <= innerWidth - 8) { side = 'r'; x = R.r + 28; } else if (R.l - 28 - G.w >= 8) { side = 'l'; x = R.l - 28 - G.w; } else { side = 'r'; x = innerWidth - G.w - 8; }
                 y = Math.max(G.q.y - 40, used[side]);
             } else if (G.q) { x = G.q.x + 42; y = G.q.y - 30; } else { x = innerWidth - G.w - 20; y = 110; }
@@ -9002,8 +9125,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             x = Math.max(8, Math.min(x, innerWidth - G.w - 8));
             let bot = innerHeight - 8;
             bars.forEach((r) => { if (x < r.right && x + G.w > r.left && r.top > innerHeight / 2) bot = Math.min(bot, r.top - 8); });
-            y = Math.max(top, Math.min(y, bot - G.h));
-            if (!G.off) used[side] = y + G.h + 10;
+            y = GB.stack && !G.off ? Math.max(top, y) : Math.max(top, Math.min(y, bot - G.h));
+            if (!G.off) used[side] = y + G.h + (GB.stack ? 8 : 10);
             G.el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
             G.x = x; G.y = y;
         });
@@ -9048,7 +9171,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         try { localStorage.setItem('genarch_chat_min', '1'); localStorage.setItem('genarch_tour_v44', '1'); } catch (_) {}
         const setTouch = () => B.classList.toggle('gb-touch', gbTouch());
         setTouch(); addEventListener('resize', setTouch);
-        // the prompt bar floats over the grid in Look and Render (the same composer, chips and buttons)
+        // the prompt bar floats over the grid in Render (the same composer, chips and buttons)
         const pb = E('gb-prompt');
         ['rerender-chip', 'cam-chip', 'style-pill', 'composer'].forEach((id) => { const n = E(id); if (n) pb.appendChild(n); });
         // the old ways in stay for the code that uses them, out of sight
@@ -9112,9 +9235,9 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         addEventListener('keydown', (e) => {
             if (sk.on || state.labels || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
             const k = (e.key || '').toLowerCase();
-            if (!'betpgw'.includes(k) || k.length !== 1) return;
+            if (!'betpgwn'.includes(k) || k.length !== 1) return;
             stageGo('sketch');
-            if (k === 'b') gbSk('brush', GB.wallBrush); else if (k === 'e') gbSk('eraser'); else if (k === 't') gbSk('text'); else if (k === 'p') gbSk('brush', 'pen');
+            if (k === 'b') gbSk('brush', GB.wallBrush); else if (k === 'e') gbSk('eraser'); else if (k === 't') gbSk('text'); else if (k === 'p') gbSk('brush', 'pen'); else if (k === 'n') gbSk('brush', 'note');
             else if (k === 'g') { sk.snap = !sk.snap; skSync(); skStore(); toast(sk.snap ? 'Snap to grid on' : 'Snap to grid off'); } else if (k === 'w') skWallsView();
         }, true);
         // a plan uploaded from Sketch › More: on to Clean up (fit, scale, confirm)
@@ -9168,10 +9291,12 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         gbMenu(false); E('bc-full').classList.add('hidden');
         try { E('modal').style.display = 'none'; } catch (_) {}
         document.querySelectorAll('#card-layer .bgrp').forEach((el) => { GB.min[el.dataset.cam] = true; });
-        GB.boardSig = ''; gbBoardSync();
+        GB.stack = true; GB.off = {};                         // v5.1: every render group folded, stacked down the left
+        try { localStorage.setItem('designpad_stack', '1'); } catch (_) {}
+        GB.boardSig = ''; GB.boardPos = ''; gbBoardSync(); try { projDirty(); } catch (_) {}
         try { const oh = E('owner-health'); if (oh) oh.classList.add('hidden'); } catch (_) {}
         try { sk.sel = null; state.camera.selected = false; } catch (_) {}
-        toast('Tidied — just the canvas and its tools');
+        toast('Tidied — renders stacked on the left; drag one out to move it');
     }
     function gbStartGuide() {
         const F = f0(), show = GB.stage === 'sketch' && !sk.strokes.length && !sk.assets.length && !(sk.texts || []).length && !F.element && !sk.cur && !sk.busy;
@@ -9356,7 +9481,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         text: { min: 0.1, max: 1.2, get: () => sk.textSize, set: (v) => { sk.textSize = v; if (sk.tsel) sk.tsel.size = v; }, fmt: (v) => Math.round(v * 100) + ' cm', name: 'Text' },
         wall: { min: 0.075, max: 0.45, get: () => skBrushT() || sk.customT, set: (v) => { sk.customT = v; sk.brush = 'custom'; }, fmt: (v) => Math.round(v * 1000) + ' mm', name: 'Wall' },
     };
-    const v5SizeKind = () => (!sk.on || GB.stage !== 'sketch' || panState.on ? null : sk.tool === 'eraser' ? 'eraser' : sk.tool === 'text' ? 'text' : sk.tool === 'brush' ? (sk.brush === 'pen' ? 'pen' : sk.brush === 'zone' ? null : 'wall') : null);
+    const v5SizeKind = () => (!sk.on || GB.stage !== 'sketch' || panState.on ? null : sk.tool === 'eraser' ? 'eraser' : sk.tool === 'text' ? 'text' : sk.tool === 'brush' ? (sk.brush === 'pen' ? 'pen' : (sk.brush === 'zone' || sk.brush === 'note') ? null : 'wall') : null);
     const lg = (v, a, b) => (Math.log(v) - Math.log(a)) / (Math.log(b) - Math.log(a)), ex = (t, a, b) => Math.exp(Math.log(a) + t * (Math.log(b) - Math.log(a)));
     function v5SizeSync() {
         const k = v5SizeKind(), w = E('v5-size');
@@ -9440,6 +9565,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         b.querySelector('.nm').textContent = o.name || 'Item';
         const iw = b.querySelector('.fw'), id = b.querySelector('.fd');
         if (document.activeElement !== iw) iw.value = (+o.w).toFixed(2); if (document.activeElement !== id) id.value = (+o.d).toFixed(2);
+        const ir = b.querySelector('.fr'); if (ir && document.activeElement !== ir) ir.value = Math.round(o.rot || 0);
+        v51StairRow(b, o);
         b.classList.remove('hidden');
         const F = skCleanFrame(); if (!F) return;
         const s = worldToScreen(...Object.values(F.W(o))), h = Math.max(o.w, o.d) * SK_M * state.viewport.zoom / 2;
@@ -9544,7 +9671,11 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         add(`<div id="zone-layer"></div>`);
         add(`<div id="v5-selbar" class="v5bar hidden"><span class="n"></span><button data-a="copy" title="Copy (Ctrl+C)">Copy</button><button data-a="dup" title="Duplicate (Ctrl+D)">Duplicate</button><button data-a="turn" title="Turn 90°">Turn 90°</button><button data-a="scribble" title="Clean up will not read this part">Scribble zone</button><button data-a="art" title="Turn this part into art">Art zone</button><button data-a="del" class="danger" title="Delete (Del)">Delete</button><button data-a="x" title="Deselect (Esc)">✕</button></div>`);
         add(`<div id="v5-size" class="hidden"><b>Pen</b><i></i><input type="range" min="0" max="100" step="1"><span></span></div>`);
-        add(`<div id="v5-fbar" class="v5bar hidden"><span class="nm"></span><input class="fw" type="number" step="0.05" min="0.2" title="Width (m)"><span>×</span><input class="fd" type="number" step="0.05" min="0.2" title="Depth (m)"><span>m</span><button data-f="turn" title="Turn 90°">⟳ 90°</button><button data-f="flip" title="Mirror it">⇋</button><button data-f="del" class="danger" title="Remove it (Del)">🗑</button><button data-f="x" title="Done">✕</button></div>`);
+        add(`<div id="v5-fbar" class="v5bar hidden"><span class="nm"></span><input class="fw" type="number" step="0.05" min="0.2" title="Width (m)"><span>×</span><input class="fd" type="number" step="0.05" min="0.2" title="Depth (m)"><span>m</span><input class="fr" type="number" step="5" title="Turn (degrees), then Enter"><span>°</span><button data-f="turn" title="Turn 90°">⟳ 90°</button><button data-f="flip" title="Mirror it">⇋</button><button data-f="dup" title="Duplicate (Ctrl+D)">⧉</button><button data-f="del" class="danger" title="Remove it (Del)">🗑</button><button data-f="x" title="Done">✕</button>`
+            + `<div class="v51-st hidden"><select class="stype" title="Kind of stair"><option value="stairs">Straight</option><option value="stairs_u">U (half landing)</option><option value="stairs_l">L (corner landing)</option><option value="stairs_spiral">Spiral</option></select>`
+            + `<span class="lb">Risers</span><button data-f="r-" title="One riser fewer">−</button><b class="sr">18</b><button data-f="r+" title="One riser more">+</button>`
+            + `<span class="lb ln">Landing</span><button class="lnb" data-f="l-" title="Shorter landing">−</button><b class="sl">auto</b><button class="lnb" data-f="l+" title="Longer landing (a straight stair gets one half way)">+</button>`
+            + `<button data-f="start" title="Start (the first step) from the other end">⇅ Start</button><span class="sh"></span></div></div>`);
         add(`<div id="v5-gap" class="v5bar hidden"><span>Space between sketch and plan</span><button data-g="-1">−</button><b>1.0 m</b><button data-g="1">+</button><button data-g="x">Done</button></div>`);
         v5Layout();
         requestAnimationFrame(v5Draw);
@@ -9562,8 +9693,13 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             if (f.f === 'turn') v5FurnEdit((v, o) => { o.rot = ((o.rot || 0) + 90) % 360; });
             else if (f.f === 'flip') v5FurnEdit((v, o) => { o.flip = !o.flip; });
             else if (f.f === 'del') { v5FurnEdit((v) => { v.furniture.splice(V5.fsel, 1); }); V5.fsel = -1; v5FBar(); }
+            else if (f.f === 'dup') v51FurnDup();
+            else if (v51StairAct(f.f)) { /* v5.1: risers, landing, start */ }
             else { V5.fsel = -1; v5FBar(); } });
-        fb.querySelectorAll('input').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const w = +fb.querySelector('.fw').value, d = +fb.querySelector('.fd').value; if (w >= 0.2 && d >= 0.2) v5FurnEdit((v, o) => { o.w = w; o.d = d; }); inp.blur(); } e.stopPropagation(); }));
+        fb.querySelector('.stype').addEventListener('change', (e) => v51StairType(e.target.value));
+        fb.addEventListener('pointerdown', (e) => e.stopPropagation());
+        fb.querySelectorAll('input').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const w = +fb.querySelector('.fw').value, d = +fb.querySelector('.fd').value, r = fb.querySelector('.fr').value;
+            if (w >= 0.2 && d >= 0.2) v5FurnEdit((v, o) => { o.w = w; o.d = d; if (r !== '' && isFinite(+r)) o.rot = ((Math.round(+r) % 360) + 360) % 360; }); inp.blur(); } e.stopPropagation(); }));
         // gap
         E('v5-gap').addEventListener('click', (e) => { const g = (e.target.closest('[data-g]') || {}).dataset; if (!g) return; if (g.g === 'x') { E('v5-gap').classList.add('hidden'); return; } const cur = v5Gap(); if (cur == null) return; v5SetGap(Math.max(0.2, Math.round((cur + 0.5 * +g.g) * 2) / 2)); });
         // zone tags
@@ -9663,6 +9799,213 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             document.body.classList.toggle('v5-area', sk.on && sk.tool === 'area');
         }, 300);
         addEventListener('resize', () => { v5BarPlace(); v5FBar(); });
+    })();
+
+    // ======================= v5.1: CLEAN-UP PLACING, STAIRS, NOTE PEN, TRACING, AREA CAP, FLOOR, VIEW, TIDY =======================
+    const V51 = { AREA: 500, levelOpen: false };
+    // ---------------- placing items, doors and windows straight onto the clean plan (as in the sketch) ----------------
+    function v51CleanAdd(key, wx, wy) {
+        if (GB.stage !== 'clean' || !f0().fromSketch || !gbDone('clean')) return false;
+        const F = skCleanFrame(); if (!F || !F.ok) return false;
+        const t = SK_BY[key]; if (!t) return true;
+        let p = F.L({ x: wx, y: wy }); const orig = JSON.stringify(F.v), v = JSON.parse(orig);
+        if (!t.kind && v.walls.length) {                      // a tile clicked with the plan off to one side: into the plan
+            const bb = skBBox(v.walls.flatMap((w) => [w.a, w.b]));
+            if (p.x < bb.x0 || p.x > bb.x1 || p.y < bb.y0 || p.y > bb.y1) p = { x: (bb.x0 + bb.x1) / 2, y: (bb.y0 + bb.y1) / 2 };
+        }
+        if (t.kind) {                                         // a door / window / ventilator snaps onto the nearest wall
+            const w = skOnWall(v.walls, p, 1.5);
+            if (!w) { toast('Drop a door or window onto a wall of the clean plan'); return true; }
+            const L = skCurved(v.walls[w.i]) ? 99 : skLen(v.walls[w.i]);
+            v.openings.push({ kind: t.kind, key, x: w.x, y: w.y, w: Math.max(0.4, Math.min(t.w, L - 0.1)), ang: w.ang, t: w.t, flip: false, from: 'user' });
+            skCommitVec(orig, v); V5.fsel = -1; v5FBar(); sk.wsel = -1; sk.osel = v.openings.length - 1;
+            toast(`${t.name} on the wall — drag it along, set its width, or ⇄ to change it`);
+        } else {
+            const o = { key, rule: t.rule || key, name: t.name, cls: t.cls, x: p.x, y: p.y, w: t.w, d: t.d, rot: 0, flip: false, from: 'user' };
+            if (/^stairs/.test(key)) Object.assign(o, { rule: 'stairs', cls: 'stairs', stair_type: { stairs_u: 'U', stairs_l: 'L', stairs_spiral: 'spiral' }[key] || 'straight',
+                risers: Math.max(12, Math.round(SK_FLOOR_H / 0.17)), floorH: SK_FLOOR_H });
+            v.furniture.push(o); skCommitVec(orig, v);
+            sk.wsel = -1; sk.osel = -1; V5.fsel = v.furniture.length - 1; v5FBar();
+            toast(`${t.name} placed — drag it, size it, turn it`);
+        }
+        try { if (!panState.on) setPan(true); } catch (_) {}
+        return true;
+    }
+    function v51FurnDup() {
+        const v0 = skVec(); if (!v0 || V5.fsel < 0 || !v0.furniture[V5.fsel]) return;
+        const orig = JSON.stringify(v0), v = JSON.parse(orig), o = Object.assign({}, v.furniture[V5.fsel]);
+        o.x += 0.5; o.y += 0.5; o.from = 'user'; v.furniture.push(o);
+        skCommitVec(orig, v); V5.fsel = v.furniture.length - 1; v5FBar();
+    }
+    // ---------------- a stair on the clean plan: its kind, risers, landing and where it starts ----------------
+    const v51IsStair = (o) => !!(o && (o.cls === 'stairs' || /^stairs/.test(o.key || '')));
+    function v51StairRow(b, o) {
+        const row = b.querySelector('.v51-st'); if (!row) return;
+        const on = v51IsStair(o); row.classList.toggle('hidden', !on); b.classList.toggle('stair', on);
+        if (!on) return;
+        const key = /^stairs(_u|_l|_spiral)?$/.test(o.key || '') ? o.key : 'stairs', N = o.risers || Math.max(12, Math.round(SK_FLOOR_H / 0.17));
+        const sel = row.querySelector('.stype'); if (document.activeElement !== sel) sel.value = key;
+        row.querySelector('.sr').textContent = N;
+        const ln = key === 'stairs_u' || key === 'stairs';
+        row.querySelectorAll('.ln, .lnb, .sl').forEach((n) => { n.style.display = ln ? '' : 'none'; });
+        row.querySelector('.ln').textContent = key === 'stairs' ? 'Mid landing' : 'Landing';
+        const lv = key === 'stairs' ? o.mid : o.landing;
+        row.querySelector('.sl').textContent = lv > 0.05 ? lv.toFixed(2) + ' m' : (key === 'stairs' ? 'none' : 'auto');
+        const rise = (SK_FLOOR_H / N);
+        row.querySelector('.sh').textContent = `${Math.round(rise * 1000)} mm each · ${SK_FLOOR_H} m up`;
+        b.querySelector('.fw').title = 'Width of the stair (m)'; b.querySelector('.fd').title = 'Length of the stair (m)';
+    }
+    function v51StairAct(a) {
+        if (!['r-', 'r+', 'l-', 'l+', 'start'].includes(a)) return false;
+        v5FurnEdit((v, o) => {
+            if (!v51IsStair(o)) return false;
+            const N = o.risers || Math.max(12, Math.round(SK_FLOOR_H / 0.17));
+            if (a === 'r-') o.risers = Math.max(8, N - 1);
+            else if (a === 'r+') o.risers = Math.min(30, N + 1);
+            else if (a === 'start') o.rot = ((o.rot || 0) + 180) % 360;
+            else {
+                const st = o.key === 'stairs' || !/^stairs_/.test(o.key || '');
+                const fw = (o.w - 0.06) / 2, cur = st ? (o.mid || 0) : (o.landing > 0.05 ? o.landing : Math.min(fw, o.d * 0.4));
+                let nv = a === 'l+' ? (st && !cur ? 0.9 : cur + 0.1) : cur - 0.1;
+                nv = Math.round(nv * 100) / 100;
+                if (st) o.mid = nv < 0.6 ? 0 : Math.min(o.d * 0.5, nv);
+                else o.landing = Math.max(0.6, Math.min(o.d * 0.6, nv));
+            }
+        });
+        return true;
+    }
+    function v51StairType(key) {
+        v5FurnEdit((v, o) => {
+            if (!v51IsStair(o)) return false;
+            const names = { stairs: 'Stairs', stairs_u: 'U stairs', stairs_l: 'L stairs', stairs_spiral: 'Spiral stairs' };
+            o.key = key; o.rule = 'stairs'; o.cls = 'stairs'; o.name = names[key];
+            o.stair_type = { stairs_u: 'U', stairs_l: 'L', stairs_spiral: 'spiral' }[key] || 'straight';
+            if (key === 'stairs_spiral') { const m = Math.max(1.4, Math.min(o.w, o.d)); o.w = o.d = m; }
+            if (key !== 'stairs') o.mid = 0;
+            if (key !== 'stairs_u') o.landing = 0;
+        });
+    }
+    // ---------------- the tracing picture: always reachable -- see-through, size, scale, lock / unlock, remove ----------------
+    function v51TraceBar() {
+        const b = E('v51-trace'); if (!b) return;
+        const u = sk.under, show = !!(u && sk.underImg && sk.on && (GB.stage === 'sketch' || GB.stage === 'clean'));
+        b.classList.toggle('hidden', !show); if (!show) return;
+        const op = b.querySelector('input'); if (document.activeElement !== op) op.value = u.opacity == null ? 0.45 : u.opacity;
+        b.querySelector('[data-t="lock"]').textContent = u.locked ? '🔒 Locked' : '🔓 Lock';
+        b.querySelector('[data-t="lock"]').title = u.locked ? 'Unlock to move it' : 'Lock it so you can draw over it';
+        const z = state.viewport.zoom, p = worldToScreen(u.x - u.w / 2, u.y - u.h / 2), bw = b.offsetWidth || 380, bh = b.offsetHeight || 40;
+        const x = Math.max(8, Math.min(p.x, innerWidth - bw - 8)), y = Math.max(64, Math.min(p.y - bh - 8, innerHeight - bh - 90));
+        b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
+        b.querySelector('.nm').textContent = `Tracing · ${(u.w / SK_M).toFixed(1)} × ${(u.h / SK_M).toFixed(1)} m` + (z ? '' : '');
+    }
+    function v51TraceAct(a) {
+        const u = sk.under; if (!u) return;
+        if (a === 'lock') { u.locked = !u.locked; toast(u.locked ? 'Tracing locked — draw over it' : 'Unlocked — drag the picture to move it'); }
+        else if (a === 'bigger' || a === 'smaller') { const k = a === 'bigger' ? 1.1 : 1 / 1.1; u.w *= k; u.h *= k; }
+        else if (a === 'scale') { try { E('sk-under-scale').click(); } catch (_) {} }
+        else if (a === 'del') { skSetUnder(null); toast('Tracing picture removed (it stays in your Library)'); }
+        try { skUnderUI(); } catch (_) {}
+        skStore(); v51TraceBar();
+    }
+    // ---------------- plan size: up to 500 m2 of rooms on a floor ----------------
+    function v51SketchTooBig(bb) {
+        const w = bb.x1 - bb.x0, h = bb.y1 - bb.y0;
+        if (w * h <= 900 && Math.max(w, h) <= 40) return false;
+        chatNote(`This sketch spans about ${Math.round(w)} × ${Math.round(h)} m. A plan can hold up to ${V51.AREA} m² of rooms (about ${Math.round(V51.AREA * 10.764).toLocaleString()} sq ft) on a floor — sketch one floor, or one part of the house. Nothing was charged.`, [], null, '✎');
+        toast(`Too big to clean up — up to ${V51.AREA} m² a floor`);
+        return true;
+    }
+    function v51PlanArea() {
+        const F = f0(); if (!F || !F.element) return 0;
+        if (F.fromSketch && F.sketchVec) { try { return (F.cleanAreas || skAreas(F.sketchVec)).reduce((a, r) => a + (+r.area || 0), 0); } catch (_) { return 0; } }
+        return 0;
+    }
+    function v51AreaWarn(vec) {
+        let a = 0; try { a = skAreas(vec).reduce((s, r) => s + (+r.area || 0), 0); } catch (_) {}
+        if (a > V51.AREA) chatNote(`The rooms on this plan add up to about ${Math.round(a)} m² — renders take plans up to ${V51.AREA} m² a floor. Remove a part (Remove on the tray) or sketch one floor at a time.`, [], null, '✎');
+    }
+    function v51TooBig(say) {
+        const F = f0(); if (!F || !F.element) return false;
+        let msg = '';
+        const a = v51PlanArea();
+        if (a > V51.AREA) msg = `This plan has about ${Math.round(a)} m² of rooms — renders take up to ${V51.AREA} m² a floor. Remove a part of it, or sketch one floor at a time.`;
+        else if (!F.fromSketch) {
+            const wm = F.width * F.scale / PIXELS_PER_METER, hm = F.height * F.scale / PIXELS_PER_METER;
+            if (wm * hm > 1000 || Math.max(wm, hm) > 45) msg = `This plan is about ${Math.round(wm)} × ${Math.round(hm)} m — renders take plans up to ${V51.AREA} m² a floor. Crop it to one floor or part of the house (Clean up › Crop).`;
+        }
+        if (msg && say) { toast('Plan too big to render — nothing was charged'); chatNote(msg, [], null, '✎'); }
+        return !!msg;
+    }
+    // ---------------- which floor the plan is: ground (the default) or an upper floor ----------------
+    function v51Level() {
+        const b = E('v51-level'); if (!b) return;
+        V51.levelOpen = !V51.levelOpen; b.classList.toggle('hidden', !V51.levelOpen); v51LevelSync();
+    }
+    function v51LevelSync() {
+        const b = E('v51-level'); if (!b) return;
+        const L = state.project.level || 0;
+        b.querySelectorAll('[data-l]').forEach((x) => x.classList.toggle('on', +x.dataset.l === L));
+        b.style.left = Math.round((innerWidth - (b.offsetWidth || 420)) / 2) + 'px';
+    }
+    // ---------------- the render card: what this view sees (floor, room, what each opening looks out to) ----------------
+    function v51ViewHtml(g) {
+        const v = g && g.view; if (!v || (!v.room && !(v.openings || []).length)) return '';
+        const fl = ['Ground floor', 'First floor', 'Second floor', 'Third floor'][v.floor || 0] || `Floor ${v.floor}`;
+        const to = (o) => (o.to === 'open_air' ? (o.name || 'balcony') : o.to === 'outdoors' ? 'outside' : (o.name || 'next room'));
+        const ops = (v.openings || []).slice(0, 4).map((o) => `${o.kind === 'window' ? 'window' : 'door'} → ${escapeHtml(to(o))}`);
+        const t = [fl, v.room ? escapeHtml(v.room) : '', ...ops, v.stairs ? 'stairs up' : ''].filter(Boolean).join(' · ');
+        return `<div class="bc-view" title="What this camera was told it sees — from your plan's rooms, doors and windows">👁 ${t}</div>`;
+    }
+    // ---------------- trays ----------------
+    const v51Base = v5Full;                                   // the trays before your own customising
+    v5Full = function (s) {
+        const T = v51Base(s);
+        if (s === 'clean' && !gbUploaded()) {
+            const done = gbDone('clean');
+            const furn = { k: 'furn', n: 'Furniture', t: 'Add furniture, doors, windows, stairs onto the clean plan — doors and windows snap onto a wall', dis: () => !done, on: () => GB.skv === 'furn',
+                run: () => { if (!done) { toast('Clean up first — then add items to the clean plan'); return; } gbSkView(GB.skv === 'furn' ? null : 'furn'); gbTray(true); } };
+            if (!T.tools.some((t) => t.n === 'Furniture')) T.tools.splice(Math.min(2, T.tools.length), 0, furn);
+            T.more.unshift({ n: 'This plan\'s floor (ground or upper)…', run: () => v51Level() });
+        }
+        if (s === 'sketch' && gbTouch()) {                    // phones: six tools do not fit -- Text goes under More
+            const i = T.tools.findIndex((t) => t.n === 'Text');
+            if (i >= 0) { const tx = T.tools.splice(i, 1)[0]; T.more.unshift({ n: 'Text — type a room name or a size (T)', on: tx.on, run: tx.run }); }
+        }
+        if (s === 'render' && GB.stack) T.more.push({ n: 'Render cards back beside their cameras', run: () => { GB.stack = false; GB.boardPos = ''; try { localStorage.removeItem('designpad_stack'); } catch (_) {} gbBoardPlace(); projDirty(); } });
+        return T;
+    };
+    // ---------------- set up ----------------
+    (function v51Init() {
+        const add = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; document.body.appendChild(n); return n; };
+        add(`<div id="v51-trace" class="v5bar hidden"><span class="nm">Tracing</span><span>See-through</span><input type="range" min="0.1" max="0.9" step="0.05" title="How see-through the picture is"><button data-t="smaller" title="Smaller">−</button><button data-t="bigger" title="Bigger">+</button><button data-t="scale" title="Click two ends of a length you know on it">Set scale</button><button data-t="lock">🔓 Lock</button><button data-t="del" class="danger" title="Take the picture off the grid">🗑 Remove</button></div>`);
+        add(`<div id="v51-level" class="v5bar hidden"><span class="nm">This plan is the</span><button data-l="0">Ground floor</button><button data-l="1">First floor</button><button data-l="2">Second floor</button><button data-l="3">Third floor</button><button data-l="x" title="Done">✕</button></div>`);
+        const tb = E('v51-trace');
+        tb.addEventListener('pointerdown', (e) => e.stopPropagation());
+        tb.addEventListener('click', (e) => { const a = (e.target.closest('[data-t]') || {}).dataset; if (a && a.t) v51TraceAct(a.t); });
+        tb.querySelector('input').addEventListener('input', (e) => { if (sk.under) { sk.under.opacity = +e.target.value; try { skUnderUI(); } catch (_) {} skStore(); } });
+        const lv = E('v51-level');
+        lv.addEventListener('pointerdown', (e) => e.stopPropagation());
+        lv.addEventListener('click', (e) => {
+            const a = (e.target.closest('[data-l]') || {}).dataset; if (!a || a.l == null) return;
+            if (a.l === 'x') { V51.levelOpen = false; lv.classList.add('hidden'); return; }
+            state.project.level = +a.l; projDirty(); v51LevelSync();
+            toast(+a.l ? `Upper floor — windows look out from about ${(+a.l * 3.2).toFixed(1)} m up` : 'Ground floor — the outdoors is at ground level, stairs go up');
+            try { GB.boardSig = ''; gbBoardSync(); } catch (_) {}
+        });
+        // the grey notes are never read: Clean up sees the sketch without them
+        const soz = skOutsideZones;
+        skOutsideZones = function () { const r = soz.apply(this, arguments); return Object.assign({}, r, { strokes: r.strokes.filter((q) => q.kind !== 'note') }); };
+        try { GB.stack = GB.stack || localStorage.getItem('designpad_stack') === '1'; } catch (_) {}
+        let sig = '';
+        (function loop() {
+            const u = sk.under, z = state.viewport;
+            const s2 = [u ? [u.x, u.y, u.w, u.h, u.locked, u.opacity].join() : '', sk.on, GB.stage, z.x.toFixed(1), z.y.toFixed(1), z.zoom.toFixed(4), innerWidth, innerHeight, !!sk.underImg].join('|');
+            if (s2 !== sig) { sig = s2; v51TraceBar(); }
+            if (GB.stage !== 'clean' && GB.stage !== 'look' && V51.levelOpen) { V51.levelOpen = false; lv.classList.add('hidden'); }
+            requestAnimationFrame(loop);
+        })();
+        addEventListener('resize', v51LevelSync);
+        try { gbTray(true); } catch (_) {}
     })();
 
     renderGenerations();
