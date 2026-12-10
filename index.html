@@ -1370,6 +1370,12 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
 #v51-level{top:110px}
 #v51-level button.on{background:var(--accent,#FF5A1F);color:#fff}
 .bc-view{font-size:11px;color:var(--ink-soft);padding:4px 10px 0;line-height:1.35}
+
+/* v5.2: the wall bar's thickness and height, the room-name box */
+#sk-wallbar{flex-wrap:wrap;max-width:min(760px,calc(100vw - 16px))}
+#v52-wtmm{width:58px}#v52-whx{width:58px}#v52-whx.hidden,#v52-tin.hidden{display:none}
+#v52-wh{height:28px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px;padding:0 4px;background:var(--card)}
+#v52-tin{position:fixed;z-index:60;width:180px;height:34px;padding:0 10px;border:2px solid var(--accent,#FF5A1F);border-radius:10px;font:500 15px Inter,system-ui,sans-serif;background:#fff;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -1399,7 +1405,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     <button id="chat-fab" title="Chat & renders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
     <button id="lib-fab" title="Library — every picture in this project. Drag them onto items, the prompt box or the grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="11.5" r="1.5"/><path d="M17 17l-4-4-7 7"/></svg><b id="lib-count"></b></button>
     <aside id="chat">
-        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v5.1</span></div><span class="sp"></span>
+        <div class="chat-head"><button id="chat-close" title="Back to the grid">✕</button><div class="brand-mark"><b>DesignPad</b><span class="beta-chip" title="Beta: full launch coming soon, with refinements">Beta</span><span class="version-chip">v5.2</span></div><span class="sp"></span>
             <button id="btn-reset" class="btn btn-ghost btn-small" title="Start over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg> Reset</button><button id="chat-fold" title="Fold the chat into an icon — more room for the grid">⟨</button></div>
         <div id="flow"><div class="flow-steps">
             <button data-step="sketch"><i>1</i>Sketch</button><button data-step="clean"><i>2</i>Clean up</button><button data-step="camera"><i>3</i>Camera</button><button data-step="style"><i>4</i>Style &amp; refs</button><button data-step="render"><i>5</i>Render</button></div>
@@ -1448,7 +1454,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     <div id="sk-wallbar" class="sk-bar hidden"><span id="sk-wname">Wall</span><input id="sk-wlen" type="number" step="0.05" min="0.3" title="Type the length, then Enter"><span>m</span><span id="sk-warc"></span>
         <button id="sk-wcurve" title="Curve this wall (then drag the ◆) / make it straight">◠</button>
         <button id="sk-grow-a" title="Grow / shrink at this end">◀</button><button id="sk-grow-b" class="on" title="Grow / shrink at this end">▶</button>
-        <button id="sk-wt" title="Outside 230 mm / inside 115 mm">230 mm</button><button id="sk-split" title="Split this wall in two where you clicked it">✂</button><button id="sk-follow" title="Move everything with it: the whole side shifts and joined walls go along (off = only this wall moves; walls joined at its corners just stretch to meet it)">🔗</button><button id="sk-wdel" title="Delete this wall">🗑</button></div>
+        <button id="sk-wt" title="Outside 230 mm / inside 115 mm">230 mm</button><input id="v52-wtmm" type="number" step="5" min="50" max="600" title="Thickness in mm, then Enter"><span>mm</span><select id="v52-wh" title="Height of this wall"><option value="">Full height</option><option value="2.1">2.1 m high</option><option value="1.5">1.5 m high</option><option value="1.2">1.2 m high</option><option value="0.9">0.9 m high</option><option value="0.75">0.75 m parapet</option><option value="x">Other height…</option></select><input id="v52-whx" type="number" step="0.05" min="0.3" max="2.35" title="Height in metres, then Enter" class="hidden"><button id="sk-split" title="Split this wall in two where you clicked it">✂</button><button id="sk-follow" title="Move everything with it: the whole side shifts and joined walls go along (off = only this wall moves; walls joined at its corners just stretch to meet it)">🔗</button><button id="sk-wdel" title="Delete this wall">🗑</button></div>
     <div id="sk-openbar" class="sk-bar hidden"><span id="sk-oname"></span><input id="sk-owid" type="number" step="0.05" min="0.3" title="Width in metres, then Enter"><span>m</span>
         <button id="sk-otype" title="Change it: door → window → ventilator">⇄</button><button id="sk-oswing" title="Swing / face the other side">⇅</button><button id="sk-ohinge" title="Hinge on the other side">⇋</button><button id="sk-odel" title="Delete">🗑</button></div>
     <input id="sk-textin" type="text" maxlength="80" spellcheck="false" autocomplete="off">
@@ -2747,7 +2753,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             try { if (window.__projBoot) window.__projBoot(); } catch (_) {}
         } catch (_) {}
     }
-    const PAGE_VERSION = '5.1';
+    const PAGE_VERSION = '5.2';
     (async function startAccounts() {
         await configReady;
         if (!onServer && !API_BASE_URL) { setGate(true, 'The studio is offline right now. Please try again later.'); return; }
@@ -4887,6 +4893,14 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             E('sk-wcurve').textContent = cv ? '— Straight' : '◠ Curve';
             ['sk-grow-a', 'sk-grow-b', 'sk-follow'].forEach((id) => { E(id).style.display = cv ? 'none' : ''; });
             E('sk-wt').textContent = w.t > 0.17 ? '230 mm' : '115 mm';
+            const tm = E('v52-wtmm'); if (document.activeElement !== tm) tm.value = Math.round(w.t * 1000);       // v5.2: thickness and height
+            const hs = E('v52-wh'), hx = E('v52-whx');
+            if (document.activeElement !== hs && document.activeElement !== hx) {
+                const hv = skLow(w) ? String(+(+w.h).toFixed(2)) : '';
+                hs.value = [...hs.options].some((o) => o.value === hv) ? hv : 'x';
+                hx.classList.toggle('hidden', hs.value !== 'x'); if (hs.value === 'x') hx.value = (+w.h).toFixed(2);
+            }
+            E('sk-wname').textContent = cv ? 'Curve  R' : (skLow(w) ? (w.bal ? 'Parapet' : 'Low wall') : 'Wall');
             const dx = Math.abs(w.b.x - w.a.x) >= Math.abs(w.b.y - w.a.y);
             E('sk-grow-a').textContent = dx ? '◀' : '▲'; E('sk-grow-b').textContent = dx ? '▶' : '▼';
             E('sk-grow-a').classList.toggle('on', sk.grow === 'a'); E('sk-grow-b').classList.toggle('on', sk.grow === 'b');
@@ -5407,11 +5421,65 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         updateStatus(skCurved(w) ? `Curved wall · R ${skFmt(skArc(w).r)} · ${skFmt(skArc(w).len)} along the curve (Shift = free)` : 'Straight wall', '#FF5A1F');
     }
     // a) cluster strokes into centrelines  b) snap to grid + 0/45/90  c) join corners, close / flag gaps  d) thickness
+    // v5.2 EMPHASIS. A line drawn again and again -- over a mistake, or to stress it -- is one wall:
+    //  - its emphasis = ink laid per metre of its length (each pass x the pen's weight), against the sketch's usual line
+    //  - a weaker line lying along a stronger one (within 0.3 m, under 12 deg, mostly beside it) is part of it
+    //  - where a line was drawn twice or more, a tail drawn only once that runs on into nothing is the slip: trimmed
+    function skEmphasis(cl, dirOf, angDiff) {
+        const span = (c) => Math.max(0.05, c.t1 - c.t0);
+        cl.forEach((c) => { c.E = c.ink / span(c); });
+        const ref = cl.filter((c) => span(c) >= 1).map((c) => c.E).sort((a, b) => a - b);
+        const med = ref.length ? ref[ref.length >> 1] : (cl.map((c) => c.E).sort((a, b) => a - b)[cl.length >> 1] || 0.02);
+        // a weaker line along a stronger one joins it
+        const order = cl.slice().sort((u, v) => v.E * span(v) - u.E * span(u)), gone = new Set();
+        const endsOf = (c) => { const d = dirOf(c.ang), n = { x: -d.y, y: d.x }; return [c.t0, c.t1].map((t) => ({ x: n.x * c.off + d.x * t, y: n.y * c.off + d.y * t })); };
+        order.forEach((S, i) => {
+            if (gone.has(S)) return;
+            const d = dirOf(S.ang), n = { x: -d.y, y: d.x };
+            for (let j = i + 1; j < order.length; j++) {
+                const C = order[j]; if (gone.has(C) || C.E * span(C) > S.E * span(S) || angDiff(S.ang, C.ang) > 12) continue;
+                const pts = endsOf(C), along = pts.map((p) => p.x * d.x + p.y * d.y), across = pts.map((p) => Math.abs(p.x * n.x + p.y * n.y - S.off));
+                if (Math.max(...across) > 0.3) continue;
+                const lo = Math.min(...along), hi = Math.max(...along), ov = Math.min(hi, S.t1 + 0.3) - Math.max(lo, S.t0 - 0.3);
+                if (ov < 0.7 * (hi - lo)) continue;
+                S.ink += C.ink; S.parts = S.parts.concat(C.parts.map((q) => ({ t0: Math.max(S.t0, Math.min(lo, hi)), t1: Math.min(S.t1, Math.max(lo, hi)), sid: q.sid })));
+                S.wsum += C.wsum; S.tw += C.tw; S.tl += C.tl; gone.add(C);
+            }
+        });
+        cl = cl.filter((c) => !gone.has(c));
+        // a tail drawn once, past the part drawn over, running into nothing: trimmed back
+        const nearLine = (p, self) => cl.some((o) => {
+            if (o === self) return false;
+            const d = dirOf(o.ang), n = { x: -d.y, y: d.x }, t = p.x * d.x + p.y * d.y;
+            return Math.abs(p.x * n.x + p.y * n.y - o.off) <= SKR.JOIN_M && t >= o.t0 - SKR.JOIN_M && t <= o.t1 + SKR.JOIN_M;
+        });
+        cl.forEach((c) => {
+            const ids = new Set(c.parts.map((q) => q.sid)); if (ids.size < 2) return;
+            const B = 0.05, n0 = Math.ceil(span(c) / B), cov = new Array(n0).fill(0);
+            ids.forEach((id) => {
+                const hit = new Uint8Array(n0);
+                c.parts.filter((q) => q.sid === id).forEach((q) => { for (let k = Math.max(0, Math.floor((q.t0 - c.t0) / B)); k < Math.min(n0, Math.ceil((q.t1 - c.t0) / B)); k++) hit[k] = 1; });
+                hit.forEach((h, k) => { cov[k] += h; });
+            });
+            const k0 = cov.findIndex((v) => v >= 2), k1 = n0 - 1 - cov.slice().reverse().findIndex((v) => v >= 2);
+            if (k0 < 0 || (k1 - k0 + 1) * B < 0.5) return;
+            const d = dirOf(c.ang), n = { x: -d.y, y: d.x }, P = (t) => ({ x: n.x * c.off + d.x * t, y: n.y * c.off + d.y * t });
+            const lim = Math.min(1.5, 0.4 * span(c));
+            const head = k0 * B, tail = (n0 - 1 - k1) * B;
+            if (head >= 0.15 && head <= lim && !nearLine(P(c.t0), c)) c.t0 += head;
+            if (tail >= 0.15 && tail <= lim && !nearLine(P(c.t1), c)) c.t1 -= tail;
+        });
+        cl.forEach((c) => { c.E = c.ink / span(c); c.em = Math.round(c.E / Math.max(1e-6, med) * 100) / 100; });
+        return cl;
+    }
+    const SK_FULL_H = 2.4;                                       // v5.2: a wall below this is a low wall (parapet, half wall)
+    const skLow = (w) => !!(w && w.h != null && +w.h < SK_FULL_H);
     function skCleanWalls(strokes, openings) {
         const segs = [], arcsRaw = [];
         strokes.forEach((s) => {
             const fit = skFitStroke(s.pts.map(skM));                  // v4.5: curves become curved walls
             fit.arcs.forEach((q) => arcsRaw.push(Object.assign(q, { t: s.t || null })));
+            const ink = s.pts.length ? s.pts.reduce((a, q) => a + (+q.w || 0), 0) / s.pts.length / SK_M : 0.02;   // v5.2: the line's own weight (m)
             fit.straight.forEach((Q) => {
                 const p = skRDP(Q, SKR.RDP_M);
                 for (let i = 0; i < p.length - 1; i++) {
@@ -5420,7 +5488,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                     let ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 180) % 180;
                     const snapTo = [0, 45, 90, 135, 180].find((t) => Math.abs(ang - t) <= SKR.SNAP_DEG);
                     if (snapTo !== undefined) ang = snapTo % 180;
-                    segs.push({ ang, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, L, a, b, t: s.t || null });
+                    segs.push({ ang, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, L, a, b, t: s.t || null, sid: s.id, ink: Math.max(0.004, ink) });
                 }
             });
         });
@@ -5428,7 +5496,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         const dirOf = (ang) => ({ x: Math.cos(ang * Math.PI / 180), y: Math.sin(ang * Math.PI / 180) });
         let cl = segs.sort((u, v) => v.L - u.L).map((s) => {
             const d = dirOf(s.ang), n = { x: -d.y, y: d.x }, ta = s.a.x * d.x + s.a.y * d.y, tb = s.b.x * d.x + s.b.y * d.y;
-            return { ang: s.ang, off: s.mid.x * n.x + s.mid.y * n.y, t0: Math.min(ta, tb), t1: Math.max(ta, tb), wsum: s.L, tw: s.t ? s.t * s.L : 0, tl: s.t ? s.L : 0 };
+            return { ang: s.ang, off: s.mid.x * n.x + s.mid.y * n.y, t0: Math.min(ta, tb), t1: Math.max(ta, tb), wsum: s.L, tw: s.t ? s.t * s.L : 0, tl: s.t ? s.L : 0,
+                ink: s.L * s.ink, parts: [{ t0: Math.min(ta, tb), t1: Math.max(ta, tb), sid: s.sid }] };
         });
         const angDiff = (p, q) => { const d = Math.abs(p - q) % 180; return Math.min(d, 180 - d); };
         for (let pass = 0; pass < 4; pass++) {
@@ -5443,11 +5512,13 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 if (m) {
                     const W = m.wsum + c.wsum;
                     m.off = (m.off * m.wsum + c.off * c.wsum) / W; m.t0 = Math.min(m.t0, c.t0); m.t1 = Math.max(m.t1, c.t1); m.wsum = W; m.tw += c.tw; m.tl += c.tl; merged = true;
+                    m.ink += c.ink; m.parts = m.parts.concat(c.parts);
                 } else out.push(Object.assign({}, c));
             });
             cl = out;
             if (!merged) break;
         }
+        cl = skEmphasis(cl, dirOf, angDiff);                    // v5.2: lines drawn over and over are one wall
         // b) grid
         const g = (v) => Math.round(v / SKR.GRID_M) * SKR.GRID_M;
         let walls = cl.map((c) => {
@@ -5455,7 +5526,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const axis = c.ang % 90 === 0;
             const off = axis ? g(c.off) : c.off, t0 = axis ? g(c.t0) : c.t0, t1 = axis ? g(c.t1) : c.t1;
             const P = (t) => ({ x: n.x * off + d.x * t, y: n.y * off + d.y * t });
-            return { a: P(t0), b: P(t1), tt: c.tl ? Math.round(c.tw / c.tl * 200) / 200 : null };   // drawn thickness, to 5 mm
+            return { a: P(t0), b: P(t1), tt: c.tl ? Math.round(c.tw / c.tl * 200) / 200 : null, em: c.em || 1 };   // drawn thickness, to 5 mm; v5.2 emphasis
         }).filter((w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) >= SKR.MIN_SEG_M);
         // c) collinear pieces: close small gaps (or any gap a door / window sits in); flag the rest
         const flags = [];
@@ -5478,7 +5549,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 const cov = coveredByOpening(P(mid));
                 if (gap > SKR.CLOSE_M && !cov) gaps.push(Object.assign(P(mid), { w: gap }));
                 {
-                    walls[i] = { a: P(Math.min(ia[0], ib[0])), b: P(Math.max(ia[1], ib[1])), tt: A.tt || B.tt || null };
+                    walls[i] = { a: P(Math.min(ia[0], ib[0])), b: P(Math.max(ia[1], ib[1])), tt: A.tt || B.tt || null, em: Math.max(A.em || 1, B.em || 1) };
                     walls.splice(j, 1); changed = true; break outer;
                 }
             }
@@ -5658,7 +5729,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const heads = small.map((q) => { const b = skBBox(q.pts.map(skM)); return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, s: Math.hypot(b.x1 - b.x0, b.y1 - b.y0) }; }).filter((h) => h.s < 0.55);
             const headAt = (p) => heads.filter((h) => Math.hypot(h.x - p.x, h.y - p.y) < 0.4).length;
             const arrowLike = (W) => headAt(W.a) >= 1 && !texts.some((t) => t.b && t.kind !== 'note' && W.a.x > t.b.x0 - 0.2 && W.a.x < t.b.x1 + 0.2 && W.a.y > t.b.y0 - 0.2 && W.a.y < t.b.y1 + 0.2) || headAt(W.b) >= 1 && !texts.some((t) => t.b && t.kind !== 'note' && W.b.x > t.b.x0 - 0.2 && W.b.x < t.b.x1 + 0.2 && W.b.y > t.b.y0 - 0.2 && W.b.y < t.b.y1 + 0.2);
-            const dropped = cwr.walls.filter((W) => !joinsAny(W, W.a) && !joinsAny(W, W.b) && ((!skCurved(W) && besideText(W)) || arrowLike(W)));
+            const dropped = cwr.walls.filter((W) => (W.em || 1) < 1.6 && !joinsAny(W, W.a) && !joinsAny(W, W.b) && ((!skCurved(W) && besideText(W)) || arrowLike(W)));   // v5.2: a line drawn hard is meant
             const nearDropped = (p, r) => dropped.some((W) => Math.hypot(W.a.x - p.x, W.a.y - p.y) < r || Math.hypot(W.b.x - p.x, W.b.y - p.y) < r);
             const walls = cwr.walls.filter((W) => !dropped.includes(W)), flags = cwr.flags.filter((p) => !nearDropped(p, 0.12)),
                 inferred = cwr.inferred.filter((g) => !nearDropped(g, (g.w || 0) / 2 + 0.15));
@@ -5684,7 +5755,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             const k = factors.length ? factors[Math.floor(factors.length / 2)] : 1;
             const o = { x: bb.x0, y: bb.y0 }, S = (p) => ({ x: o.x + (p.x - o.x) * k, y: o.y + (p.y - o.y) * k });
             walls.forEach((w) => { w.a = S(w.a); w.b = S(w.b); if (w.s) w.s *= k; });
-            const vec = { walls: walls.map((w) => (skCurved(w) ? { a: w.a, b: w.b, t: w.t, s: Math.round(w.s * 1000) / 1000 } : { a: w.a, b: w.b, t: w.t })), openings: [], furniture: [], rooms: [], north: rd.north_deg, parapets: [], notes: [] };
+            const vec = { walls: walls.map((w) => Object.assign(skCurved(w) ? { a: w.a, b: w.b, t: w.t, s: Math.round(w.s * 1000) / 1000 } : { a: w.a, b: w.b, t: w.t }, w.em && w.em !== 1 ? { em: w.em } : {})), openings: [], furniture: [], rooms: [], north: rd.north_deg, parapets: [], notes: [] };
             AST.forEach((a) => {
                 const t = SK_BY[a.key], p = S(skM(a));
                 if (t.kind) {
@@ -5763,17 +5834,44 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 // a BALCONY (terrace, sit-out, deck, verandah): its walls that face the outside are 0.75 m parapets
                 const balIds = new Set(ar.filter((r) => /balcon|terrace|sit[- ]?out|\bdeck\b|verand/i.test(r.name)).map((r) => r.id));
                 if (balIds.size) {
-                    const keep = [];
+                    // v5.2: only the PART of a wall that has the balcony on one side and the outdoors on the other is a parapet
+                    // (a long line that also closes a toilet stays a full wall there); a line drawn hard stays a full wall
+                    const keep = [], low = [];
+                    const faces = (w, f) => { const o = w.t / 2 + 2 * G.R, m = skWallAt(w, f), s1 = G.at({ x: m.x + m.nx * o, y: m.y + m.ny * o }), s2 = G.at({ x: m.x - m.nx * o, y: m.y - m.ny * o });
+                        return (balIds.has(s1) && G.out(s2)) || (balIds.has(s2) && G.out(s1)); };
                     vec.walls.forEach((w) => {
-                        const o = w.t / 2 + 2 * G.R;
-                        let votes = 0;
-                        [0.2, 0.5, 0.8].forEach((f) => {
-                            const m = skWallAt(w, f), n = { x: m.nx, y: m.ny }, s1 = G.at({ x: m.x + n.x * o, y: m.y + n.y * o }), s2 = G.at({ x: m.x - n.x * o, y: m.y - n.y * o });
-                            if ((balIds.has(s1) && G.out(s2)) || (balIds.has(s2) && G.out(s1))) votes++;
+                        if ((w.em || 1) >= 1.6) { keep.push(w); return; }
+                        if (skCurved(w)) {
+                            const votes = [0.2, 0.5, 0.8].filter((f) => faces(w, f)).length;
+                            if (votes >= 2) low.push(Object.assign({}, w, { t: Math.min(w.t, 0.15), h: 0.75, bal: true })); else keep.push(w);
+                            return;
+                        }
+                        const L = skLen(w), n = Math.max(3, Math.round(L / 0.2)), on = [];
+                        for (let k = 0; k < n; k++) on.push(faces(w, (k + 0.5) / n));
+                        const runs = []; let k0 = null;
+                        on.forEach((v, k) => { if (v && k0 === null) k0 = k; if ((!v || k === n - 1) && k0 !== null) { runs.push([k0, v ? k + 1 : k]); k0 = null; } });
+                        const parts = runs.map(([u, v]) => [u / n * L, v / n * L]).filter(([u, v]) => v - u >= 0.4);
+                        if (!parts.length) { keep.push(w); return; }
+                        const d = { x: (w.b.x - w.a.x) / L, y: (w.b.y - w.a.y) / L }, P = (t) => ({ x: w.a.x + d.x * t, y: w.a.y + d.y * t });
+                        // ends within 0.3 m of the wall's own end reach it; a split within 0.35 m of a crossing wall moves onto it
+                        const cuts = [];
+                        vec.walls.forEach((x) => {
+                            if (x === w || skCurved(x)) return;
+                            const r = { x: x.b.x - x.a.x, y: x.b.y - x.a.y }, den = d.x * r.y - d.y * r.x; if (Math.abs(den) < 1e-6) return;
+                            const t = ((x.a.x - w.a.x) * r.y - (x.a.y - w.a.y) * r.x) / den, v = ((x.a.x - w.a.x) * d.y - (x.a.y - w.a.y) * d.x) / den;
+                            if (t > 0 && t < L && v >= -0.05 && v <= 1.05) cuts.push(t);
                         });
-                        if (votes >= 2) vec.parapets.push(Object.assign({ a: w.a, b: w.b, t: Math.min(w.t, 0.15) }, skCurved(w) ? { s: w.s } : {})); else keep.push(w);
+                        const snapT = (u) => { const c = cuts.filter((t) => Math.abs(t - u) <= 0.35).sort((p1, p2) => Math.abs(p1 - u) - Math.abs(p2 - u))[0]; return c != null ? c : u; };
+                        parts.forEach((q) => { q[0] = q[0] < 0.3 ? 0 : snapT(q[0]); q[1] = L - q[1] < 0.3 ? L : snapT(q[1]); });
+                        let t = 0;
+                        parts.forEach(([u, v]) => {
+                            if (u - t >= 0.25) keep.push(Object.assign({}, w, { a: P(t), b: P(u) }));
+                            low.push(Object.assign({}, w, { a: P(u), b: P(v), t: Math.min(w.t, 0.15), h: 0.75, bal: true }));
+                            t = v;
+                        });
+                        if (L - t >= 0.25) keep.push(Object.assign({}, w, { a: P(t), b: w.b }));
                     });
-                    if (vec.parapets.length) { vec.openings = vec.openings.filter((o) => !vec.parapets.some((pw) => skOnWall([pw], o, 0.12))); vec.walls = keep; }
+                    if (low.length) { vec.openings = vec.openings.filter((o) => !low.some((pw) => skOnWall([pw], o, 0.12))); vec.walls = keep.concat(low); }
                 }
                 // "stairs" written in a small closed space: the stairs fill it
                 texts.filter((t) => t.kind === 'stairs' && t.b).forEach((t) => {
@@ -5809,7 +5907,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             if (nGap) bits.push(`${nGap} door${nGap > 1 ? 's / windows' : ' / window'} read from the gaps you left`);
             if (nDrawn) bits.push(`${nDrawn} drawn door${nDrawn > 1 ? 's / windows' : ' / window'}`);
             const nSt = vec.furniture.filter((q) => q.cls === 'stairs').length; if (nSt) bits.push(`${nSt} stair${nSt > 1 ? 's' : ''}`);
-            if (vec.parapets.length) bits.push('balcony: 0.75 m parapet, slab and edge beam over it');
+            if (vec.walls.some((w) => w.bal)) bits.push('balcony: 0.75 m parapet, slab and edge beam over it');
             if (vec.notes.length) bits.push('floor: ' + vec.notes.map((q) => (q.room ? q.room + ' — ' : '') + q.text).join('; '));
             updateStatus('Clean plan ready — small fixes on it, bigger ones in your sketch (then Clean up again)', '#2f9e5b');
             chatNote(`Clean plan ready · ${bits.join(' · ')}. Small fixes right on the clean plan: click a wall to type its length or drag it, click a door or window to slide, resize, change or delete it. For bigger changes go back to your sketch, tweak it and press Clean up again — your sketch is always kept.`
@@ -5840,6 +5938,10 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         try { skClearCorners(vec); } catch (_) {}                 // v4.3: openings keep clear of the corners
         const f = state.floors[0], oldFrame = !isNew ? skCleanFrame() : null, oldOpacity = f.opacity;
         vec.parapets = vec.parapets || []; vec.notes = vec.notes || [];
+        if (vec.parapets.length) {                                  // v5.2: a parapet is a wall with a height (0.75 m) -- editable like any wall
+            vec.parapets.forEach((w) => vec.walls.push(Object.assign({}, w, { h: 0.75, bal: true }))); vec.parapets = [];
+        }
+        const LOW = vec.walls.filter(skLow);
         const pb = skBBox(vec.walls.concat(vec.parapets).flatMap((w) => skWallPts(w)).concat(vec.furniture.map((q) => ({ x: q.x, y: q.y }))));
         pb.x0 -= SKR.MARGIN_M; pb.y0 -= SKR.MARGIN_M; pb.x1 += SKR.MARGIN_M; pb.y1 += SKR.MARGIN_M;
         const P = SKR.PPM, W = Math.round((pb.x1 - pb.x0) * P), H = Math.round((pb.y1 - pb.y0) * P);
@@ -5848,6 +5950,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         const X = (p) => ({ x: (p.x - pb.x0) * P, y: (p.y - pb.y0) * P });
         c.fillStyle = '#16181D';
         vec.walls.forEach((w) => {
+            if (skLow(w)) return;                                   // v5.2: low walls are drawn as hatched bands below
             if (skCurved(w)) {                                      // v4.5: a curved wall; round ends sit inside the corner
                 c.save(); c.strokeStyle = '#16181D'; c.lineWidth = w.t * P; c.lineCap = 'round'; c.lineJoin = 'round';
                 c.beginPath(); skWallPts(w, 0.03).forEach((p0, i) => { const q = X(p0); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }); c.stroke(); c.restore();
@@ -5862,7 +5965,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             [[-ha, h], [L + hb, h], [L + hb, -h], [-ha, -h]].forEach(([s, nn], i) => { const x = a.x + d.x * s - d.y * nn, y = a.y + d.y * s + d.x * nn; i ? c.lineTo(x, y) : c.moveTo(x, y); });
             c.closePath(); c.fill();
         });
-        vec.parapets.forEach((w) => {                              // v4.4: a balcony parapet -- a light, hatched band
+        LOW.forEach((w) => {                                       // v4.4: a balcony parapet -- a light, hatched band (v5.2: any low wall)
             if (skCurved(w)) {                                      // v4.5: a curved parapet, outlined
                 const pts = skWallPts(w, 0.03).map(X), t = Math.max(6, w.t * P), path = () => { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y))); };
                 c.save(); c.lineCap = 'butt'; c.strokeStyle = '#16181D'; c.lineWidth = t + 3; path(); c.stroke(); c.strokeStyle = '#d9dbe0'; c.lineWidth = t; path(); c.stroke(); c.restore();
@@ -5902,7 +6005,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         c.fillStyle = '#6b6f7a'; c.font = `600 ${Math.round(0.22 * P)}px Inter, system-ui, sans-serif`; c.textAlign = 'center';
         // v4.3: room names and areas are shown over the plan (not burnt into the picture the AI reads)
         const sketchData = { plan_w: W, plan_h: H, px_per_m: P,
-            walls: vec.walls.map((w) => Object.assign({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) },
+            walls: vec.walls.filter((w) => !skLow(w)).map((w) => Object.assign({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) },
                 skCurved(w) ? { s: +(w.s * P).toFixed(2), r: +(skArc(w).r * P).toFixed(1), pts: skWallPts(w, 0.05).map(toPx) } : {})),
             openings: vec.openings.map((q) => {
                 const o = { kind: q.kind, c: toPx(q), w: +(q.w * P).toFixed(1), ang: +q.ang.toFixed(2), t: +(q.t * P).toFixed(1) }, cw = onCurve(q);
@@ -5916,7 +6019,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 q.cls === 'stairs' && /^stairs/.test(q.key || '') ? { stair: { key: q.key, flip: !!q.flip, risers: q.risers || Math.max(12, Math.round(SK_FLOOR_H / 0.17)),
                     landing_px: q.landing > 0.05 ? +(q.landing * P).toFixed(1) : null, mid_px: q.mid > 0.05 ? +(q.mid * P).toFixed(1) : null } } : {})),
             rooms: vec.rooms.map((rr) => ({ text: rr.text, c: toPx(rr) })), north_deg: vec.north,
-            parapets: vec.parapets.map((w) => Object.assign({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1) }, skCurved(w) ? { pts: skWallPts(w, 0.05).map(toPx) } : {})),
+            parapets: LOW.map((w) => Object.assign({ a: toPx(w.a), b: toPx(w.b), t: +(w.t * P).toFixed(1), h: +(+w.h).toFixed(2), bal: !!w.bal }, skCurved(w) ? { pts: skWallPts(w, 0.05).map(toPx) } : {})),
             notes: vec.notes.map((q) => ({ kind: q.kind, room: q.room, text: q.text, c: toPx(q) })) };
         const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
         const file = new File([blob], `sketch_${Date.now()}.png`, { type: 'image/png' });
@@ -6543,6 +6646,12 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             ctx.fillText(String(r.name).toUpperCase(), p.x, p.y - fs * 0.55);
             ctx.font = `${fs * 0.9}px ${HAND}`; ctx.fillStyle = 'rgba(60,64,76,.85)';
             ctx.fillText(`≈ ${r.area.toFixed(1)} m²`, p.x, p.y + fs * 0.55);
+        });
+        (skVec() && skVec().walls || []).filter(skLow).forEach((w) => {              // v5.2: a low wall says how high it is
+            const m = skWallAt(w, 0.5), p = worldToScreen(...Object.values(F.W({ x: m.x + m.nx * (w.t / 2 + 0.16), y: m.y + m.ny * (w.t / 2 + 0.16) })));
+            const fs = Math.max(9, Math.min(13, 0.2 * SK_M * z));
+            ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`; ctx.fillStyle = 'rgba(60,64,76,.9)';
+            ctx.fillText(`↕ ${(+w.h).toFixed(2)} m`, p.x, p.y);
         });
         (skVec() && skVec().zones || []).forEach((zl) => {
             const a = worldToScreen(...Object.values(F.W(zl.a))), b = worldToScreen(...Object.values(F.W(zl.b)));
@@ -7794,7 +7903,9 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             camSuggest({ u: worldToU(state.floors[0], it.p), facing: it.facing == null ? null : it.facing });
         });
         E('cam-compile').addEventListener('click', camCompile);
-        E('cam-pick').addEventListener('change', (e) => { const v = e.target.value; e.target.blur(); if (v === '__new') camAdd(); else if (v) camUse(v); });
+        E('cam-pick').addEventListener('change', (e) => { const v = e.target.value; e.target.blur();
+            if (v === '__new') { if (state.gb && GB.stage === 'render') stageGo('look'); camAdd(); }          // v5.2: a new camera is placed in stage 4
+            else if (v) { camUse(v); if (state.gb && GB.stage === 'render' && state.camera.active && !state.camera.isLocked) E('btn-lock-camera').click(); } });
         E('style-clear').addEventListener('click', () => { state.styleAnchor = null; styleUI(); camList(); projDirty(); toast('Project style unlocked'); });
         E('proj-name').addEventListener('click', () => { const n = prompt('Project name', state.projectName || ''); if (n && n.trim()) { state.projectName = n.trim().slice(0, 80); projUI(); projDirty(); } });
         E('proj-new').addEventListener('click', async () => { if (!confirm('Start a new project? This one is saved first.')) return; await projSave(); try { localStorage.removeItem('genarch_project'); localStorage.removeItem('genarch_sketch'); localStorage.removeItem('genarch_sketch_under'); } catch (_) {} location.href = location.pathname; });
@@ -8137,7 +8248,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             variant: 0,
             jury: st.jury || [],
             cost: st.cost || null,
-            view: st.view || null,                                    // v5.1: floor, room, what each opening looks to
+            view: st.view ? Object.assign({}, st.view, { house: st.house || null }) : (st.house ? { house: st.house } : null),   // v5.1 view; v5.2 3D built / reused
         });
         if (st.build_only) {
             gen.buildOnly = true;
@@ -8145,9 +8256,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         }
         // v3.9: the server may have moved the camera to get a clear view
         const cc = st.camera_check;
-        if (cc && cc.moved_m && cc.rel_x != null) {
-            moveCameraToRel(+cc.rel_x, +cc.rel_y);
-            toast(`Camera moved ${cc.moved_m} m to get a clear view`);
+        if (cc && cc.moved_m && cc.rel_x != null) {            // v5.2: your camera stays where you put it; only this render stood back
+            toast(`This render stood ${cc.moved_m} m back for a clear view — your camera stays where you put it`);
         }
         renderGenerations();
         refreshMe();
@@ -8735,7 +8845,17 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         } else {
             if (sk.on) skOpen(false);
             try { setPan(false); } catch (_) {}
-            if ((s === 'render' || s === 'look') && f0().element) { try { setMode('cam'); } catch (_) {} state.hideDock.cam = true; }
+            if (s === 'look' && f0().element) { try { setMode('cam'); } catch (_) {} state.hideDock.cam = true; }
+            if (s === 'render' && f0().element) {             // v5.2: Render never moves the camera -- it is held where stage 4 left it
+                try {
+                    if (!state.camera.active || !state.image.isLocked) {             // no camera yet: one is placed, as stage 4 would
+                        const had = state.camera.active; setMode('cam');
+                        if (!had && state.camera.active) toast('A camera was placed for you — move it in step 4, Camera');
+                    }
+                    if (state.camera.active && !state.camera.isLocked) E('btn-lock-camera').click(); state.camera.selected = false;
+                } catch (_) {}
+                state.hideDock.cam = true;
+            }
         }
         document.body.dataset.stage = s;
         GB.statusUntil = 0;                                   // the new stage's own hint, not the last stage's message
@@ -8846,7 +8966,7 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
                 { k: 'go', n: 'Prompt', t: 'Write the look you want — it goes with this camera\'s render', run: run(() => E('prompt-text').focus()) },
                 { k: 'pin', n: 'Board pictures', t: 'Pin pictures on the board — they go with every render (open the Library, drag a picture onto empty grid)', on: () => E('dock-lib').classList.contains('on'), run: run(() => { const on = E('dock-lib').classList.contains('on'); libOpen(!on); if (!on) toast('Drag a picture from the Library onto empty grid to pin it'); }) },
                 { k: 'style', n: 'Project style', t: 'Lock one picture as the look of every camera', on: () => E('dock-style').classList.contains('on'), run: run(gbStylePanel) },
-                { k: 'cam', n: 'Cameras', t: 'Which camera renders — pick, rename, move, lens, height', on: () => E('dock-cam').classList.contains('on'), run: run(gbCamPanel) },
+                { k: 'cam', n: 'Move camera', t: 'Cameras are placed and moved in stage 4 — pick which one renders in the prompt bar', run: run(() => stageGo('look')) },
             ],
             next: { n: 'Generate', ic: 'gen', t: E('btn-generate').title || 'Generate', ready: () => !E('btn-generate').disabled, why: () => gbHintText(), run: () => E('btn-generate').click() },
             more: [
@@ -9189,7 +9309,8 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
         viewportEl.addEventListener('mousedown', (e) => {
             if (e.button !== 0 || sk.on || state.labels) return;
             const hit = state.cams.find((c) => c.id !== state.camId && c.x != null && (() => { const q = worldToScreen(c.x, c.y); return Math.hypot(q.x - e.clientX, q.y - e.clientY) < 14; })());
-            if (hit) { camUse(hit.id); if (state.camera.isLocked) E('btn-lock-camera').click(); state.camera.selected = true; }
+            if (hit) { camUse(hit.id); if (GB.stage === 'render') { if (!state.camera.isLocked) E('btn-lock-camera').click(); }   // v5.2: Render only picks
+                else { if (state.camera.isLocked) E('btn-lock-camera').click(); state.camera.selected = true; } }
             try { if (hitCamera({ x: e.clientX, y: e.clientY })) E('card-layer').classList.add('thru'); } catch (_) {}
         }, true);
         addEventListener('mouseup', () => E('card-layer').classList.remove('thru'));
@@ -9949,11 +10070,11 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
     }
     // ---------------- the render card: what this view sees (floor, room, what each opening looks out to) ----------------
     function v51ViewHtml(g) {
-        const v = g && g.view; if (!v || (!v.room && !(v.openings || []).length)) return '';
+        const v = g && g.view; if (!v || (!v.room && !(v.openings || []).length && !v.house)) return '';
         const fl = ['Ground floor', 'First floor', 'Second floor', 'Third floor'][v.floor || 0] || `Floor ${v.floor}`;
         const to = (o) => (o.to === 'open_air' ? (o.name || 'balcony') : o.to === 'outdoors' ? 'outside' : (o.name || 'next room'));
         const ops = (v.openings || []).slice(0, 4).map((o) => `${o.kind === 'window' ? 'window' : 'door'} → ${escapeHtml(to(o))}`);
-        const t = [fl, v.room ? escapeHtml(v.room) : '', ...ops, v.stairs ? 'stairs up' : ''].filter(Boolean).join(' · ');
+        const t = [fl, v.room ? escapeHtml(v.room) : '', ...ops, v.stairs ? 'stairs up' : '', v.house === 'reused' ? '3D house reused' : ''].filter(Boolean).join(' · ');
         return `<div class="bc-view" title="What this camera was told it sees — from your plan's rooms, doors and windows">👁 ${t}</div>`;
     }
     // ---------------- trays ----------------
@@ -10005,6 +10126,108 @@ body.gb.dock-left #owner-health{left:auto!important;right:16px!important;bottom:
             requestAnimationFrame(loop);
         })();
         addEventListener('resize', v51LevelSync);
+        try { gbTray(true); } catch (_) {}
+    })();
+
+    // ======================= v5.2: WALL HEIGHT AND THICKNESS, NAMES ON THE CLEAN PLAN =======================
+    const V52 = { ctext: false, edit: null };
+    // ---------------- a wall's height and thickness (the wall bar) ----------------
+    function v52WallSet(fn) {
+        const v0 = skVec(); if (!v0 || sk.wsel < 0 || !v0.walls[sk.wsel]) return;
+        const orig = JSON.stringify(v0), v = JSON.parse(orig), w = v.walls[sk.wsel];
+        if (fn(v, w) === false) return;
+        skCommitVec(orig, v);
+    }
+    function v52Height(val) {
+        const h = val === '' || val == null ? null : +val;
+        if (h != null && !(h >= 0.3)) return;
+        v52WallSet((v, w) => {
+            if (h == null || h >= SK_FULL_H) { delete w.h; delete w.bal; }
+            else { w.h = Math.round(h * 100) / 100; if (h > 1.3) delete w.bal; }
+            if (h != null && h < SK_FULL_H) v.openings = v.openings.filter((o) => !skOnWall([w], o, 0.12));   // no door in a low wall
+        });
+        toast(h == null || h >= SK_FULL_H ? 'Full-height wall' : `Low wall, ${h.toFixed(2)} m high — built that high, with the room open above it`);
+    }
+    function v52Thick(mm) {
+        const t = Math.round(Math.max(50, Math.min(600, +mm || 0)) / 5) * 5 / 1000;
+        if (!(t > 0)) return;
+        v52WallSet((v, w) => { const v0 = skVec(); w.t = t; v.openings.forEach((o) => { if (skOnThisWall(v0, sk.wsel, o)) o.t = t; }); });
+    }
+    // ---------------- names on the clean plan: click a room to name it, click a name to change it ----------------
+    function v52RoomAt(wx, wy) {
+        const F = skCleanFrame(); if (!F || !F.ok) return null;
+        const p = F.L({ x: wx, y: wy }), ar = skAreas(F.v, true); if (!ar || !ar._g) return null;
+        const id = ar._g.at(p), r = ar.find((q) => q.id === id);
+        return r ? { r, ar, F, p } : null;
+    }
+    function v52NameEdit(wx, wy) {
+        const hit = v52RoomAt(wx, wy);
+        if (!hit) { toast('Click inside a room of the clean plan'); return false; }
+        const { r, F } = hit, inp = E('v52-tin');
+        const auto = /^Room \d+$/.test(r.name);
+        const s0 = worldToScreen(...Object.values(F.W({ x: r.x, y: r.y })));
+        V52.edit = { x: r.x, y: r.y, id: r.id };
+        inp.value = auto ? '' : r.name; inp.placeholder = 'Name this room';
+        inp.style.left = Math.round(s0.x - 90) + 'px'; inp.style.top = Math.round(s0.y - 18) + 'px';
+        inp.classList.remove('hidden'); setTimeout(() => { inp.focus(); inp.select(); }, 0);
+        return true;
+    }
+    function v52NameCommit() {
+        const inp = E('v52-tin'), ed = V52.edit; inp.classList.add('hidden'); V52.edit = null;
+        if (!ed) return;
+        const txt = inp.value.trim().slice(0, 40), v0 = skVec(); if (!v0) return;
+        const orig = JSON.stringify(v0), v = JSON.parse(orig), ar = skAreas(v, true); if (!ar || !ar._g) return;
+        v.rooms = v.rooms || [];
+        const mine = v.rooms.filter((rr) => ar._g.at(rr) === ed.id);
+        if (!txt) { if (!mine.length) return; v.rooms = v.rooms.filter((rr) => !mine.includes(rr)); }
+        else if (mine.length) { mine[0].text = txt; v.rooms = v.rooms.filter((rr) => !mine.slice(1).includes(rr)); }
+        else v.rooms.push({ text: txt, x: ed.x, y: ed.y });
+        if (JSON.stringify(v) === orig) return;
+        skCommitVec(orig, v);
+        const bal = /balcon|terrace|sit[- ]?out|\bdeck\b|verand/i.test(txt);
+        toast(!txt ? 'Name removed' : bal ? `Named “${txt}” — its outside edge can be a parapet: click that wall › height 0.75 m` : `Named “${txt}”`);
+    }
+    // ---------------- trays ----------------
+    const v52Base = v5Full;
+    v5Full = function (s) {
+        const T = v52Base(s);
+        if (s === 'clean' && !gbUploaded()) {
+            const done = gbDone('clean');
+            const tx = { k: 'text', n: 'Names', t: 'Name a room or change a name: click inside the room (or double-click a name)', dis: () => !done, on: () => V52.ctext,
+                run: () => { if (!done) { toast('Clean up first'); return; } V52.ctext = !V52.ctext; if (V52.ctext) { try { if (panState.on) setPan(false); } catch (_) {} toast('Click inside a room to name it — Enter to keep, empty to remove'); } gbTray(true); } };
+            if (!T.tools.some((t) => t.k === 'text')) T.tools.splice(Math.min(3, T.tools.length), 0, tx);
+        }
+        if (s !== 'clean') V52.ctext = false;
+        return T;
+    };
+    (function v52Init() {
+        const add = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; document.body.appendChild(n); return n; };
+        add(`<input id="v52-tin" class="hidden" type="text" maxlength="40" spellcheck="false" autocomplete="off">`);
+        const inp = E('v52-tin');
+        inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); v52NameCommit(); } else if (e.key === 'Escape') { V52.edit = null; inp.classList.add('hidden'); } });
+        inp.addEventListener('blur', () => { if (V52.edit) v52NameCommit(); });
+        inp.addEventListener('pointerdown', (e) => e.stopPropagation());
+        // wall bar: thickness in mm, height
+        const tm = E('v52-wtmm'), hs = E('v52-wh'), hx = E('v52-whx');
+        tm.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); v52Thick(tm.value); tm.blur(); } if (e.key === 'Escape') tm.blur(); });
+        hs.addEventListener('change', () => { if (hs.value === 'x') { hx.classList.remove('hidden'); hx.focus(); return; } v52Height(hs.value); hs.blur(); });
+        hx.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); v52Height(Math.min(2.35, +hx.value)); hx.blur(); } if (e.key === 'Escape') hx.blur(); });
+        [tm, hs, hx].forEach((n) => n.addEventListener('pointerdown', (e) => e.stopPropagation()));
+        // names: the Names tool takes a click; a double-click on the clean plan works any time in Clean up
+        const vp = viewportEl;
+        const cleanOn = () => GB.stage === 'clean' && f0().fromSketch && gbDone('clean') && sk.on;
+        vp.addEventListener('pointerdown', (e) => {                 // before the sketch's own pointer handling
+            if (!V52.ctext || !cleanOn() || e.button !== 0) return;
+            const r = vp.getBoundingClientRect(), w = screenToWorld(e.clientX - r.left, e.clientY - r.top);
+            if (v52RoomAt(w.x, w.y)) { e.preventDefault(); e.stopPropagation(); v52NameEdit(w.x, w.y); }
+        }, true);
+        vp.addEventListener('dblclick', (e) => {
+            if (!cleanOn() || V52.ctext) return;
+            const r = vp.getBoundingClientRect(), w = screenToWorld(e.clientX - r.left, e.clientY - r.top), hit = v52RoomAt(w.x, w.y);
+            if (!hit) return;
+            const s0 = worldToScreen(...Object.values(hit.F.W({ x: hit.r.x, y: hit.r.y })));
+            if (Math.abs(s0.x - (e.clientX - r.left)) < 90 && Math.abs(s0.y - (e.clientY - r.top)) < 28) { e.preventDefault(); e.stopPropagation(); v52NameEdit(w.x, w.y); }
+        }, true);
         try { gbTray(true); } catch (_) {}
     })();
 
